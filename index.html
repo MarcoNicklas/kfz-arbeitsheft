@@ -221,6 +221,171 @@ const SEITEN = [
     ]}
   ]
 }
+,{
+  id: "kraftstofffoerderung-1",
+  kapitel: "Kraftstoffförderung",
+  titel: "Kraftstoffförderung – Fehlerbeispiel I",
+  seiten: "Arbeitsheft S. 161–162",
+  situation: "Der Motor eines Fahrzeugs startet nicht. Sie vermuten einen Fehler in der Kraftstoffversorgungsanlage. Im Fahrzeug ist das schematisch dargestellte Kraftstofffördersystem verbaut.",
+  bloecke: [
+    { titel: "1 Aufbau des Kraftstofffördersystems", aufgaben: [
+      { nr:"1", frage:"Benennen Sie das Kraftstofffördersystem.", ref:"S. 246",
+        hinweise:["Schau dir das Bild genau an: Führt eine zweite Leitung vom Motor zurück in den Tank?","Es gibt nur eine Leitung vom Tank zur Verteilerleiste – es fließt kein Kraftstoff zurück."],
+        loesung:`Rücklauf-Freies-System bzw. Ein-Leitungs-System.` },
+      { nr:"2", frage:"Benennen Sie die mit Ziffern versehenen Bauteile des Kraftstofffördersystems und geben Sie deren jeweilige Aufgabe an (Tabelle).", ref:"S. 269",
+        hinweise:["Folge dem Kraftstoff: Pumpe im Tank (1) → Filter (2) → Leiste mit den Einspritzventilen (3).","Die Bauteile 4, 5, 6 und 7 gehören zur Tankentlüftung: Kraftstoffdämpfe werden aufgefangen, gespeichert und später vom Motor angesaugt.","Bauteil 6 sitzt oben am Tank und schließt bei Überschlag – Bauteil 7 nimmt den sich ausdehnenden Kraftstoff auf."],
+        loesung:`<div class="tablewrap"><table><tr><th>Nr.</th><th>Bauteil</th><th>Aufgabe</th></tr>
+<tr><td>1</td><td>Kraftstoffpumpe</td><td>Sie baut Druck auf, fördert Kraftstoff.</td></tr>
+<tr><td>2</td><td>Kraftstofffilter</td><td>Er hält Verunreinigungen im Kraftstoff zurück.</td></tr>
+<tr><td>3</td><td>Verteilerleiste</td><td>Sie versorgt die Einspritzventile mit Kraftstoff.</td></tr>
+<tr><td>4</td><td>Regenerierventil</td><td>Es verbindet Aktivkohlebehälter und Saugrohr.</td></tr>
+<tr><td>5</td><td>Aktivkohlebehälter</td><td>Er speichert Kraftstoffdämpfe.</td></tr>
+<tr><td>6</td><td>Schwerkraftventil</td><td>Verhindert bei Überschlag, dass Kraftstoff ausfließt.</td></tr>
+<tr><td>7</td><td>Ausgleichsbehälter</td><td>Sie nehmen den sich ausdehnenden Kraftstoff auf.</td></tr></table></div>` },
+      { nr:"3", frage:"Bei Systemen, die in das Saugrohr einspritzen, führt ein starker Saugrohrunterdruck zu einer größeren Einspritzmenge als durch das Steuergerät vorberechnet. Wie wird der Fehler korrigiert?",
+        hinweise:["Beim Rücklauf-freien System gibt es keinen Druckregler, der den Druck an den Saugrohrdruck anpasst.","Das Steuergerät muss also wissen, wie groß der Unterdruck im Saugrohr ist – woher bekommt es diese Information?"],
+        loesung:`Der Saugrohrdruck wird durch einen Sensor erfasst. Das Steuergerät korrigiert je nach Unterdruck die ursprünglich berechnete Einspritzdauer.` }
+    ]},
+    { titel: "2 Fehlersuchplan", aufgaben: [
+      { nr:"4", frage:"Um den Fehler einzugrenzen, führen Sie Überprüfungen durch. Ergänzen Sie den Fehlersuchplan (Kraftstoff im Behälter? – Läuft die Pumpe? – Funktioniert das Pumpenrelais?).",
+        hinweise:["Fang mit dem Einfachsten an: Ist überhaupt Kraftstoff im Tank? Wenn nein – was ist dann zu tun?","Ob die Pumpe läuft, kann man hören – dazu muss der Tank offen sein und jemand den Starter betätigen.","Läuft die Pumpe nicht, prüft man das Relais, indem man es mit einer abgesicherten Leitung überbrückt."],
+        loesung:`<b>Ist genügend Kraftstoff im Behälter?</b> Kraftstoffstand prüfen. → nein: Kraftstoff tanken.<br>
+<b>Läuft die Kraftstoffpumpe?</b> Tankverschluss öffnen, Starter betätigen und hören, ob Pumpe läuft. → ja: Geführte Fehlersuche beginnen.<br>
+<b>Funktioniert das Kraftstoffpumpenrelais?</b> Kraftstoffpumpenrelais mit gesicherter Leitung überbrücken. → Pumpe läuft jetzt: Kraftstoffpumpenrelais ersetzen. → Pumpe läuft nicht: Geführte Fehlersuche beginnen.` }
+    ]},
+    { titel: "3 Prüfen mit dem Schaltplan", aufgaben: [
+      { nr:"5.1", frage:"Im Fehlerspeicher ist kein Fehler hinterlegt. Auf welchen Strompfaden finden Sie das Kraftstoffpumpenrelais?",
+        hinweise:["Die Strompfade sind unten im Schaltplan nummeriert (50 … 65).","Suche das Relais K1.2 und lies ab, zwischen welchen Strompfaden es eingezeichnet ist."],
+        loesung:`Strompfade 52 … 59.` },
+      { nr:"5.2", frage:"Wie wird das Relais mit Spannung (plus) versorgt?",
+        hinweise:["Verfolge die Leitung von oben (Kl. 30 bzw. 15) zum Relais.","Auf dem Weg liegen zwei Sicherungen – lies ihre Bezeichnungen ab."],
+        loesung:`Von Kl. 88 über F3.2, F2.4.` },
+      { nr:"5.3", frage:"Sie kontrollieren die Spannungsversorgung am Relaissockel. Beschreiben Sie die Messung (Einstellung, Sollwert, Messleitungen).",
+        hinweise:["Es wird eine Spannung im Bordnetz gemessen – Gleich- oder Wechselspannung?","Die schwarze Messleitung kommt immer an Masse (welche Klemme?). Die rote an den Plus-Kontakt im Sockel."],
+        loesung:`Einstellung am Messgerät: U (DC)<br>Sollwert: ca. 12 V<br>Messleitung schwarz auf: gesicherte Masse, Kl. 31<br>Messleitung rot auf: Kl. 88 am Sockel` },
+      { nr:"5.4", frage:"Sie erhalten als Messwert 12,3 V. Beurteilen Sie das Ergebnis.",
+        hinweise:["Vergleiche den Messwert mit deinem Sollwert aus 5.3."],
+        loesung:`Die Spannungsversorgung ist i. O.` },
+      { nr:"5.5", frage:"Unter welchen Bedingungen schaltet das Kraftstoffpumpenrelais dauerhaft den Arbeitsstrom der Kraftstoffpumpe ein?",
+        hinweise:["Zwei Steuergeräte müssen die Kraftstoffförderung „erlauben“ – eines davon schützt vor Diebstahl, das andere ist für Unfälle zuständig.","Außerdem muss das Motorsteuergerät erkennen, dass der Motor dreht bzw. gestartet wird."],
+        loesung:`Wegfahrsperre und Airbagsteuergerät geben die Kraftstoffförderung frei.<br>Das Motorsteuergerät erhält ein Drehzahlsignal oder ein Signal von Kl. 50.` },
+      { nr:"5.6", frage:"Um die Kraftstoffpumpe mit Spannung zu versorgen, überbrücken Sie mit einer abgesicherten Leitung den Arbeitsstromkreis des Relais. Welche Klemmen sind zu verbinden?",
+        hinweise:["Überbrückt wird der Arbeitsstromkreis – nicht der Steuerstromkreis (85/86).","Am Relaissockel: Eingang Plus und Ausgang zur Pumpe."],
+        loesung:`Kl. 88 mit Kl. 88a.` }
+    ]},
+    { titel: "4 Prüfen an der Kraftstoffpumpe", aufgaben: [
+      { nr:"6.1", frage:"Sie ziehen den Stecker an der Kraftstoffpumpe ab und prüfen bei überbrücktem Relais die Spannungsversorgung (plus und minus). Ergänzen Sie die Tabelle.",
+        hinweise:["Plusversorgung: Wie in 5.3 – schwarz an sichere Masse, rot an den Plus-PIN des Pumpensteckers.","Minus: Jetzt bleibt rot am Plus-PIN – schwarz kommt auf den Masse-PIN des Steckers (siehe Schaltplan Y3)."],
+        loesung:`<div class="tablewrap"><table><tr><th>Messung</th><th>Plusversorgung</th><th>Minus</th></tr>
+<tr><td>Einstellung am Messgerät</td><td>U (DC)</td><td>U (DC)</td></tr>
+<tr><td>Messleitung schwarz auf</td><td>gesicherte Masse, Kl. 31</td><td>Stecker von Y3, PIN 5</td></tr>
+<tr><td>Messleitung rot auf</td><td>Stecker von Y3, PIN 2</td><td>Stecker von Y3, PIN 2</td></tr>
+<tr><td>Sollwert</td><td>ca. 12 V</td><td>ca. 12 V</td></tr></table></div>` },
+      { nr:"6.2", frage:"Als Messwert erhalten Sie in beiden Fällen 12,3 V. Beurteilen Sie das Ergebnis.",
+        hinweise:["Vergleiche mit den Sollwerten aus 6.1 – sowohl Plus als auch Masse kommen am Stecker an."],
+        loesung:`Die Spannungsversorgung der Kraftstoffpumpe ist i. O.` },
+      { nr:"6.3", frage:"Sie stecken die Pumpe wieder an. Sie läuft nicht. Welchen Schluss ziehen Sie? Was ist zu tun?",
+        hinweise:["Plus und Masse sind in Ordnung – trotzdem läuft die Pumpe nicht. Wo kann der Fehler dann nur noch liegen?"],
+        loesung:`Die Kraftstoffpumpe ist defekt. Sie muss erneuert werden.` }
+    ]}
+  ]
+}
+,{
+  id: "kraftstofffoerderung-2",
+  kapitel: "Kraftstoffförderung",
+  titel: "Kraftstoffförderung – Fehlerbeispiel II",
+  seiten: "Arbeitsheft S. 163–164",
+  situation: "Ein Fahrzeug mit einer Laufleistung von 168 000 km soll laut Aussage seines Besitzers bei Volllast nur noch über eine stark eingeschränkte Motorleistung verfügen. Eine Probefahrt bestätigt dies. Im Fehlerspeicher finden Sie folgenden Eintrag: „0008 – Elektrokraftstoffpumpe – Verdacht zu geringe Pumpenleistung.“",
+  bloecke: [
+    { titel: "1 Kraftstoffdrucksensor prüfen", aufgaben: [
+      { nr:"1.1", frage:"Welches Bauteil ist für den Eintrag im Fehlerspeicher der Motorsteuerung zuständig?",
+        hinweise:["Woher „weiß“ das Steuergerät, dass die Pumpe zu wenig leistet? Es braucht einen Messwert.","Schau in die Legende: Welches Bauteil misst den Kraftstoffdruck?"],
+        loesung:`Der Kraftstoffdrucksensor B18.1.` },
+      { nr:"1.2", frage:"Sie prüfen den Kraftstoffdrucksensor. An welchen PINs des Sensors messen Sie, um das Signal zu erhalten?",
+        hinweise:["Der Sensor B18.1 hat drei PINs: Versorgung (+), Signal und Masse.","Schwarz an Masse (Kl. 31), rot an die Signalleitung – folge im Schaltplan den Leitungen zum Steuergerät."],
+        loesung:`Messleitung schwarz: PIN 3 von B18.1 (Kl. 31)<br>Messleitung rot: PIN 2 von B18.1` },
+      { nr:"1.3", frage:"Welchem Druck in bar entsprechen 380 kPa?",
+        hinweise:["1 bar = 100 kPa."],
+        loesung:`380 kPa = 3,8 bar` },
+      { nr:"1.4", frage:"Sollwert bei Leerlauf: 1,95 V … 2,15 V. Gemessen: 2,0 V; beim kurzen Gasstoß steigt die Spannung auf 2,4 V und fällt wieder ab. Beurteilen Sie das Ergebnis.",
+        hinweise:["Liegt der Leerlaufwert im Sollbereich?","Ändert sich das Signal, wenn sich der Druck ändert (Gasstoß)?"],
+        loesung:`Der Sensor reagiert und dürfte i. O. sein.` }
+    ]},
+    { titel: "2 Ansteuerung der Kraftstoffpumpe", aufgaben: [
+      { nr:"2.1", frage:"Überprüfung mit dem Multimeter: Worauf deuten unterschiedliche Spannungen bei verschiedenen Betriebszuständen hin?",
+        hinweise:["Die Pumpe wird über ein eigenes Steuergerät (A18.4) angesteuert – nicht einfach über ein Relais."],
+        loesung:`Die Kraftstoffpumpe wird mit unterschiedlicher Spannung versorgt.` },
+      { nr:"2.2", frage:"Warum werden Kraftstoffpumpen auf diese Weise angesteuert?",
+        hinweise:["Im Leerlauf braucht der Motor viel weniger Kraftstoff als bei Volllast.","Was passiert mit Energie und Verschleiß, wenn die Pumpe nicht ständig mit voller Leistung läuft?"],
+        loesung:`Weniger Energieverbrauch, längere Lebensdauer der Pumpe.` },
+      { nr:"3.1", frage:"Mit dem Oszilloskop erhalten Sie das abgebildete Bild (T = 0,01 ms/DIV; U = 2 V/DIV). Beschreiben Sie die Ansteuerung: Art, Tastverhältnis, Periodendauer, Frequenz.", ref:"S. 96",
+        hinweise:["Ein Rechtecksignal, bei dem sich die Einschaltdauer ändern lässt, heißt …-Signal.","Zähle die Kästchen für eine Periode (an + aus) und multipliziere mit 0,01 ms. Tastverhältnis = Einschaltzeit : Periodendauer.","Frequenz f = 1 / T (T in Sekunden!)."],
+        loesung:`Art der Ansteuerung: PWM-Signal<br>Tastverhältnis: ca. 50 %<br>Periodendauer: T = 0,05 ms = 0,00005 s<br>Frequenz: f = 1 / 0,00005 s = 20 000 Hz` },
+      { nr:"3.2", frage:"Zeichnen Sie den Spannungsverlauf für eine Periode während des Gasstoßes (U = 9 V) in das Bild ein, wenn die Pumpe masseseitig geschaltet ist.",
+        hinweise:["Die Pumpe soll im Mittel 9 V von 12 V bekommen: 9 V : 12 V = ? % Einschaltdauer.","Masseseitig geschaltet: Wenn die Pumpe läuft, zieht das Steuergerät die Leitung auf 0 V. Gemessen siehst du also „unten“, wenn die Pumpe an ist."],
+        loesung:`Periodendauer bleibt 0,05 ms (5 Kästchen).<br>Tastverhältnis der Pumpe: 9 V : 12 V = 75 %.<br>Da masseseitig geschaltet wird, liegt das Signal ca. 25 % der Periode (ca. 0,0125 ms) auf ca. 12 V (Pumpe aus) und ca. 75 % (ca. 0,0375 ms) auf 0 V (Pumpe an).` }
+    ]},
+    { titel: "3 Spannungsabfälle messen", aufgaben: [
+      { nr:"4.1", frage:"Sie wollen die Spannungsabfälle an den Leitungen und der Pumpe messen (Stellgliedtest: Pumpe 25 s mit Bordspannung). Welche vorbereitenden Arbeiten haben Sie zu treffen?",
+        hinweise:["Gemessen wird unter Last – die Pumpe muss also angeschlossen bleiben, aber du brauchst Zugang zu den PINs.","Welches Hilfsmittel erlaubt es, an einem gesteckten Stecker zu messen? Wo brauchst du es überall?"],
+        loesung:`Der Stecker an der Kraftstoffpumpe ist abzuziehen und die Kraftstoffpumpe mithilfe von Y-Kabeln wieder anzuschließen.<br>Am Elektrokraftstoffpumpen-Steuergerät müssen ebenfalls Y-Kabel angebracht werden.` },
+      { nr:"4.2", frage:"Nach Aktivierung des Stellgliedtests messen Sie die Spannungsabfälle. Ergänzen Sie die Tabelle (Plusleitung, Minusleitung, Pumpe).",
+        hinweise:["Spannungsabfall an einer Leitung: an beiden Enden derselben Leitung messen (Steuergerät-PIN ↔ Pumpen-PIN).","Eine intakte Leitung hat fast keinen Widerstand – welcher Spannungsabfall ist dann zu erwarten? Und an der Pumpe selbst?"],
+        loesung:`<div class="tablewrap"><table><tr><th>Messung</th><th>Plusleitung</th><th>Minusleitung</th><th>Pumpe</th></tr>
+<tr><td>Einstellung am Messgerät</td><td colspan="3">U (DC)</td></tr>
+<tr><td>Messleitung schwarz auf</td><td>PIN A-4 von A18.4</td><td>PIN 3 von Y3</td><td>PIN 3 von Y3</td></tr>
+<tr><td>Messleitung rot auf</td><td>PIN 1 von Y3</td><td>PIN A-3 von A18.4</td><td>PIN 1 von Y3</td></tr>
+<tr><td>Sollwert</td><td>ca. 0 V</td><td>ca. 0 V</td><td>ca. 12 V</td></tr></table></div>` },
+      { nr:"4.3", frage:"Alle Messergebnisse entsprechen den Sollwerten. Welchen Schluss ziehen Sie aus den bisherigen Prüfungen?",
+        hinweise:["Sensor, Ansteuerung, Leitungen und Spannung an der Pumpe sind geprüft – was davon ist „elektrisch“?"],
+        loesung:`Das Kraftstofffördersystem ist elektrisch i. O.` }
+    ]},
+    { titel: "4 Fördermenge messen", aufgaben: [
+      { nr:"5.1", frage:"Die Messung der Kraftstofffördermenge ergibt statt 500 cm³ … 800 cm³ pro 25 s nur 370 cm³. Welchen Schluss ziehen Sie?",
+        hinweise:["Elektrisch ist alles in Ordnung (4.3) – trotzdem kommt zu wenig Kraftstoff.","Hinweis aus dem Heft: Der Druck wird abgesenkt, damit der Druckregler nicht öffnet – die Menge kommt also direkt von der Pumpe."],
+        loesung:`Die Kraftstoffpumpe hat eine zu geringe Fördermenge und muss ersetzt werden.` },
+      { nr:"5.2", frage:"Welche Fehler können vorliegen, wenn der Sollwert von 500 cm³ … 800 cm³ bei der Messung erreicht wird?",
+        hinweise:["Die Pumpe fördert genug – also liegt das Problem auf dem Weg des Kraftstoffs oder bei der Druckregelung.","Denke an Bauteile, die verstopfen, abknicken oder falsch regeln können."],
+        loesung:`Verstopfter Kraftstofffilter, geknickte Kraftstoffleitung, Kraftstoffdruckregler defekt.` }
+    ]}
+  ]
+}
+,{
+  id: "kraftstofffoerderung-3",
+  kapitel: "Kraftstoffförderung",
+  titel: "Kraftstoffförderung – Fehlerbeispiel III",
+  seiten: "Arbeitsheft S. 164–165",
+  situation: "In einem Fahrzeug leuchtet die Motorkontrollleuchte MIL auf. Im Fehlerspeicher der Motorsteuerung finden Sie den Eintrag „P0443 – Kraftstoffverdunstungs-Regenerierventil“.",
+  bloecke: [
+    { titel: "1 Be- und Entlüftungsanlage", aufgaben: [
+      { nr:"1", frage:"Zu welchem Teilsystem der Kraftstoffförderanlage gehört das Regenerierventil?", ref:"S. 272",
+        hinweise:["Das Regenerierventil leitet Kraftstoffdämpfe aus dem Aktivkohlebehälter ins Saugrohr.","Es geht um das „Atmen“ des Tanks."],
+        loesung:`Zum Be- und Entlüftungssystem.` },
+      { nr:"2", frage:"Wozu wird eine Be- und Entlüftungsanlage des Kraftstoffbehälters benötigt?", ref:"S. 277",
+        hinweise:["Wird der Tank warm, verdunstet Kraftstoff und der Druck steigt – wird Kraftstoff verbraucht, entsteht Unterdruck.","Beim Tanken muss die Luft aus dem Behälter entweichen können."],
+        loesung:`Sie wird benötigt, um im Behälter einen Druckausgleich schaffen zu können und ein störungsfreies Betanken zu ermöglichen.` },
+      { nr:"3", frage:"Benennen Sie die mit Ziffern versehenen Bauteile der Be- und Entlüftungsanlage und geben Sie deren Aufgaben an (Tabelle).",
+        hinweise:["Bauteil 1 kennst du schon aus Fehlerbeispiel I – es schließt bei Überschlag.","Das dicke Rohr (4) führt zum Tankstutzen. Bauteil 5 ist der Speicher, aus dem das Regenerierventil die Dämpfe holt.","Zwischen 2 und dem Speicher verläuft die Leitung (3), die die Dämpfe dorthin leitet."],
+        loesung:`<div class="tablewrap"><table><tr><th>Nr.</th><th>Bauteil</th><th>Aufgabe</th></tr>
+<tr><td>1</td><td>Schwerkraftventil</td><td>Es verschließt die Leitung zum Aktivkohlebehälter.</td></tr>
+<tr><td>2</td><td>Entlüftungsventil</td><td>Es verhindert, dass Kraftstoffdämpfe austreten.</td></tr>
+<tr><td>3</td><td>Entlüftungsleitung</td><td>Sie leitet Kraftstoffdämpfe zum Aktivkohlebehälter.</td></tr>
+<tr><td>4</td><td>Betankungsrohr</td><td>Es leitet Kraftstoff zum Kraftstoffbehälter.</td></tr>
+<tr><td>5</td><td>Aktivkohlebehälter</td><td>Er speichert Kraftstoffdämpfe.</td></tr></table></div>` }
+    ]},
+    { titel: "2 Regenerierventil prüfen", aufgaben: [
+      { nr:"4", frage:"Bei der Stellglieddiagnose mit dem Motortester hören Sie kein klickendes Geräusch. Welche Fehler können vorliegen?",
+        hinweise:["Damit das Ventil klickt, muss zweierlei stimmen: das Ventil selbst und das Signal, das es bekommt."],
+        loesung:`Ventil defekt, keine Ansteuerung des Ventils.` },
+      { nr:"5", frage:"Am Regenerierventil oszilloskopieren Sie das Gutbild (T = 0,05 s/DIV; U = 2 V/DIV). Ermitteln Sie Versorgungsspannung, Tastverhältnis und Frequenz.",
+        hinweise:["Spannung: Zähle die Kästchen von 0 bis zur oberen Linie × 2 V.","Eine Periode = einmal oben + einmal unten. Zähle die Kästchen × 0,05 s → T. Dann f = 1 / T.","Tastverhältnis = Zeit „oben“ : Periodendauer × 100 %."],
+        loesung:`Versorgungsspannung: U = 12 V<br>Tastverhältnis: v(T) ≈ 65 %<br>Frequenz: f = 10 Hz` },
+      { nr:"6", frage:"Nachdem die Ansteuerung in Ordnung ist, prüfen Sie den Widerstand des Ventils. Sie erhalten als Ergebnis „o. L.“. Beurteilen Sie das Ergebnis.",
+        hinweise:["„o. L.“ (open loop / Overload) bedeutet: unendlich großer Widerstand.","Was ist mit der Magnetspule im Ventil los, wenn kein Strom fließen kann?"],
+        loesung:`Das Ventil ist defekt (Unterbrechung in der Spule).` }
+    ]}
+  ]
+}
 /* ---- neue Seiten hier anhängen:  ,{ id:"...", kapitel:"...", titel:"...", ... } ---- */
 ];
 
