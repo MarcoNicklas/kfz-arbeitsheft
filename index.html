@@ -64,6 +64,50 @@ td:first-child,th:first-child{text-align:left}
 .progress{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:12px 0;font-size:.9rem}
 .reset{margin-top:24px;font-size:.85rem}
 footer{text-align:center;color:var(--muted);font-size:.8rem;padding:24px 16px}
+/* ---- Simulationen ---- */
+.simcard{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--blue);border-radius:12px;padding:10px 12px;margin-bottom:12px}
+.simbtn{border-color:var(--blue);font-weight:600}
+.simbtn.on{background:var(--blue);color:#fff}
+.simbody{margin-top:10px}
+.simbody h4{margin:16px 0 6px;font-size:.95rem}
+.simnote{font-size:.88rem;color:var(--muted);margin:4px 0 8px}
+.simsvg{width:100%;max-width:520px;height:auto;display:block;margin:6px auto}
+.simcv{width:100%;max-width:520px;height:auto;display:block;margin:8px auto;background:var(--chip);border-radius:8px}
+.simrow{display:flex;gap:8px 14px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.simrow input[type=range]{flex:1;min-width:140px}
+.simgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px 14px;margin:8px 0}
+.simgrid label{display:block;font-size:.88rem}
+.simgrid label input,.simgrid label select{display:block;width:100%;margin-top:3px}
+.simgrid input,.simgrid select,.simrow select{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
+.chk{display:inline-flex;gap:5px;align-items:center;font-size:.9rem}
+.simout{background:var(--chip);border-radius:8px;padding:8px 12px;margin:8px 0;font-size:.93rem;min-height:1.6em}
+.simlegend{font-size:.8rem;color:var(--muted);display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.simlog{font-size:.85rem;max-height:160px;overflow:auto;padding-left:1.2em;margin:6px 0}
+.simkfz{font-size:.85rem;color:var(--muted);margin:0 0 12px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.kfzlink{background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--blue);text-decoration:none}
+.kfzlink:hover{border-color:var(--blue)}
+.kl .flow{fill:none;stroke-width:7;stroke-linecap:round}
+.kl .hd{stroke:var(--red);opacity:.75}.kl .nd{stroke:var(--blue);opacity:.75}
+.kl .bt rect{fill:var(--card);stroke:var(--line);stroke-width:2}.kl .bt text,.kl .zone text{font-size:12px;text-anchor:middle;fill:var(--ink)}
+.kl .zone circle{fill:#e8b04a;stroke:var(--card);stroke-width:2}.kl .zone text{font-weight:700;fill:#1d2530}
+.kl .bt,.kl .zone{cursor:pointer}.kl .on rect,.kl .on circle{stroke:var(--accent);stroke-width:4}
+.kl .lbl{font-size:11px;fill:var(--muted);text-anchor:middle}
+.gauges{display:flex;gap:12px;justify-content:center}.gauges svg{width:150px;height:150px}
+.gt{font-size:8px;fill:var(--muted);text-anchor:middle}.gn{font-size:11px;font-weight:700;text-anchor:middle}
+.matrix td,.matrix th{padding:4px}.matrix td:first-child{font-size:.85rem;min-width:200px}
+.cell{width:2.2em;height:2em;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);font-weight:700}
+.cell.ok{background:var(--sol);border-color:var(--sol-b)}.cell.bad{background:#f6d5d1;border-color:var(--red);color:#7a1d12}
+.fhwrap{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start}.fhsvg{width:160px;flex:none}.fhctl{flex:1;min-width:220px}
+.dwacar{font-size:2.6rem;text-align:center;padding:10px;border-radius:10px;background:var(--chip);position:relative}
+.dwacar .blk{font-size:1.2rem;color:#e67e22;opacity:.2;vertical-align:middle}.dwacar .sir{font-size:1.4rem;margin-left:10px}
+.dwacar.alarm{animation:dwa 1s steps(2) infinite}.dwacar.alarm .blk{animation:blk .5s steps(2) infinite}
+@keyframes dwa{50%{background:#f6d5d1}}@keyframes blk{50%{opacity:1}}
+.wfs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.wbox{background:var(--chip);border-radius:8px;padding:8px 10px;font-size:.88rem;min-height:5.5em;font-family:ui-monospace,Menlo,monospace}
+.wbox b{font-family:system-ui,sans-serif}
+.mm{display:flex;align-items:baseline;gap:6px;justify-content:center;background:#2b3a2b;border-radius:10px;padding:10px;max-width:240px;margin:6px auto}
+.mmdisp{font-family:ui-monospace,Menlo,monospace;font-size:2.2rem;color:#b8f5a0;min-width:5ch;text-align:right}.mmunit{color:#b8f5a0;font-size:1.2rem}
+@media (prefers-color-scheme: dark){ .cell.bad{background:#4a2420;color:#f2c1bb} @keyframes dwa{50%{background:#4a2420}} }
 </style>
 </head>
 <body>
@@ -386,8 +430,1098 @@ const SEITEN = [
     ]}
   ]
 }
+,{
+  id: "lf9-airbag",
+  kapitel: "Lernfeld 9 – Komfort- und Sicherheitssysteme",
+  titel: "Airbag, Gurtstraffer",
+  seiten: "Arbeitsblätter LF 9 · S. 5–9 (Blatt 1–5)",
+  situation: "Bei einem AUDI A6 löste bei einem Auffahrunfall der Fahrerairbag aus. Dieser ist zu ersetzen. Außerdem sind alle pyrotechnisch arbeitenden Insassenschutzsysteme zu überprüfen und bei Bedarf ebenfalls zu erneuern.",
+  bloecke: [
+    { titel: "Blatt 1 – Insassenschutz im Überblick", aufgaben: [
+      { nr:"1", frage:"Ordnen Sie den sicherheitstechnischen Einrichtungen im Schema die Ziffern 1–21 richtig zu.", ref:"Fachkunde S. 588 · Tabellenbuch S. 426",
+        hinweise:["Beginne mit den eindeutigen Bauteilen: Lenkrad, Armaturenbrett Beifahrerseite, Sitze, Dachrahmen, Kombiinstrument.","Die Kontrollleuchten im Kombiinstrument: Airbag-Symbol (Person mit Kreis) und Gurt-Symbol. Die Zünder (Blitz-Symbol) sitzen direkt an Airbag bzw. Gurtaufroller."],
+        loesung:`<ul>
+<li><b>Kombiinstrument:</b> 20 Kontrollleuchte Airbag, 19 Kontrollleuchte Gurtwarnung</li>
+<li><b>vorn am Stoßfänger links/rechts:</b> 2 Crashsensoren Frontairbag</li>
+<li>9 Motorsteuergerät · 8 Diagnoseanschluss · 18 Gateway</li>
+<li>14 Kontrollleuchte PASSENGER AIRBAG OFF · 15 Schlüsselschalter Abschaltung Airbag Beifahrerseite</li>
+<li><b>Lenkrad:</b> 1 Fahrerairbag · <b>Armaturenbrett rechts:</b> 4 Beifahrerairbag · 13 Zünder für Airbags</li>
+<li><b>Mitte/Tunnel:</b> 7 Airbagsteuergerät</li>
+<li><b>Dachrahmen:</b> 5 Kopfairbags · <b>Sitzlehnen:</b> 3 Seitenairbags</li>
+<li><b>B-Säule/Tür:</b> 6 Crashsensoren für Seiten-/Kopfairbags</li>
+<li><b>Vordersitze:</b> 10 Gurtschlossschalter, 11 Sitzpositionssensor, 17 Sitzbelegungssensor Beifahrerseite</li>
+<li><b>Rücksitzbank:</b> 12 Gurtschlossschalter hintere Sitzreihe · <b>Gurtaufroller:</b> 16 Zünder für Gurtstraffer</li>
+<li>21 Relais Batterieabschaltung</li></ul>` },
+      { nr:"2", frage:"Welche Aufgabe haben Systeme und konstruktive Maßnahmen der passiven Sicherheit?",
+        hinweise:["„Passiv“ heißt: Sie wirken erst, wenn der Unfall schon passiert.","Sie können den Unfall nicht verhindern – aber was können sie verringern?"],
+        loesung:`Sie dienen der Verminderung von Unfallfolgen.` },
+      { nr:"3", frage:"Geben Sie vier Beispiele für Systeme und konstruktive Maßnahmen der aktiven Sicherheit an.",
+        hinweise:["Aktive Sicherheit soll einen Unfall verhindern – vor allem Fahrerassistenz- und Regelsysteme.","Denke auch an Dinge, die den Fahrer fit und aufmerksam halten (Klima, Sitz)."],
+        loesung:`z. B. ABS, ESP, ACC, aktive Lenkung, Reifendruckkontrollsystem, Klimaanlage, ergonomische Fahrersitzgestaltung …` },
+      { nr:"4", frage:"Unter welchen Voraussetzungen ist man berechtigt, selbstständig an pyrotechnisch arbeitenden Gurtstraffern und Airbags zu arbeiten?",
+        hinweise:["Es gibt eine Altersgrenze.","Zusätzlich braucht man einen besonderen Nachweis (Schulung)."],
+        loesung:`Man muss mindestens 18 Jahre alt sein und für diese Systeme eine entsprechende Zusatzqualifikation (Sachkundenachweis) haben.` }
+    ]},
+    { titel: "Blatt 2 – Sicherheit, Schaltplan, Unfallablauf", sim:"airbag",
+      simkfz:[["K40","Zeitlicher Ablauf einer Airbagfunktion bei einem Frontcrash"],["D244","Schultergurtstraffer mit Kolben"]], aufgaben: [
+      { nr:"5", frage:"Nennen Sie vier Sicherheitsvorschriften/Regeln für den Umgang mit pyrotechnischen Systemen.", ref:"Tabellenbuch S. 427",
+        hinweise:["Eine Regel betrifft die Spannungsversorgung, eine das Liegenlassen.","Zwei Regeln betreffen Arbeitsunterbrechungen und die Lagerung nicht gezündeter Airbags (Welche Seite zeigt nach oben?)."],
+        loesung:`<ul><li>Spannungsversorgung trennen, wenn daran gearbeitet wird.</li><li>Airbags und Gurtstraffer nicht unbeaufsichtigt liegen lassen.</li><li>Bei Arbeitsunterbrechungen die ausgebaute Gurtstraffereinheit/den Airbag im Transportbehälter ablegen.</li><li>Nicht gezündete Frontairbags so lagern, dass die Austrittsfläche/Polsterfläche nach oben zeigt.</li></ul>` },
+      { nr:"6 a/b", frage:"Kennzeichnen Sie im Schaltplan a) die Sensoren für die Auslösung des Fahrerairbags grün, b) die Leitungen vom Airbag-Steuergerät zum Frontairbag Fahrerseite rot und zum Gurtstraffer Fahrerseite vorne blau.",
+        hinweise:["Sensoren für einen Frontcrash: die beiden Frontalaufprallsensoren (B9.xx) – zusätzlich misst das Steuergerät A4.1 selbst die Verzögerung.","Zum Fahrerairbag geht es nicht direkt: Die Leitungen laufen über die Wickelfeder E10 im Lenkrad zu den beiden Zündkreisen."],
+        loesung:`<b>grün:</b> B9.59 Frontalaufprallsensor Fahrerseite und B9.39 Frontalaufprallsensor Beifahrerseite (+ Beschleunigungssensor im Steuergerät A4.1)<br>
+<b>rot:</b> A4.1 → Wickelfeder E10 → A35.1 Frontairbag Fahrerseite mit den Zündkreisen A36.1 (Stufe 1) und A37.1 (Stufe 2)<br>
+<b>blau:</b> A4.1 → A33.20 Gurtstraffer Fahrerseite vorne` },
+      { nr:"6 c", frage:"Der Frontairbag Fahrerseite hat zwei Zündstufen. Welche Aufgabe haben die beiden Zündstufen?",
+        hinweise:["Nicht jeder Unfall ist gleich schwer.","Wird nur eine oder werden beide Stufen gezündet, ändert sich das Gasvolumen …"],
+        loesung:`Je nach Unfallschwere ist das Aufblasvolumen des Airbags größer oder kleiner.` },
+      { nr:"7 a", frage:"Tragen Sie auf dem Zeitpfeil die Zeiteinheit, den Beginn der Airbagzündung und die Zeit bis zur vollständigen Airbagentfaltung ein.",
+        hinweise:["Der ganze Unfall dauert etwa so lange wie ein Wimpernschlag – die Einheit ist also sehr klein.","Probiere die Simulation unten: Bei welcher Zeit wird gezündet, wann ist der Airbag ganz aufgeblasen?"],
+        loesung:`Zeiteinheit: <b>ms</b> · Airbagzündung: <b>15 ms</b> · vollständige Entfaltung: <b>50 ms</b> (danach Eintauchphase ab ca. 80 ms, Unfallende ca. 150 ms)` },
+      { nr:"7 b", frage:"Bei einem schrägen Frontalaufprall kommt es nur innerhalb eines begrenzten Winkels zur Auslösung. Messen Sie den Winkel aus.",
+        hinweise:["Gemessen wird jeweils von der Fahrzeuglängsachse nach links bzw. rechts."],
+        loesung:`Je <b>30°</b> nach links und nach rechts von der Fahrzeuglängsachse.` }
+    ]},
+    { titel: "Blatt 3 – Steuergerät, Auslösung, Bauteile", simkfz:[["D245","Aufbau eines Frontairbags"]], aufgaben: [
+      { nr:"8", frage:"Kreuzen Sie an, welche Systemkomponenten Eingangsinformationen (E) liefern und welche angesteuert (A) werden.",
+        hinweise:["Sensoren und Schalter melden etwas → E. Alles, was gezündet, eingeschaltet oder abgeschaltet wird → A.","Das Motorsteuergerät wird nach einem Crash informiert, um die Kraftstoffpumpe abzuschalten."],
+        loesung:`<div class="tablewrap"><table><tr><th>Komponente</th><th>E/A</th><th>Komponente</th><th>E/A</th></tr>
+<tr><td>Motorsteuergerät</td><td>A</td><td>Drucksensoren Seitenairbag</td><td>E</td></tr>
+<tr><td>Fahrer-/Beifahrer-/Kopfairbag</td><td>A</td><td>Seitenairbags</td><td>A</td></tr>
+<tr><td>Batterieleitungsunterbrechung</td><td>A</td><td>Gurtstraffer</td><td>A</td></tr>
+<tr><td>Crashsensoren Frontairbags</td><td>E</td><td>Airbag-/Gurtstrafferkontrollleuchte</td><td>A</td></tr>
+<tr><td>Gurtschlossschalter</td><td>E</td><td>Crashsensoren Seitenairbag</td><td>E</td></tr></table></div>` },
+      { nr:"9", frage:"Beschreiben Sie den Auslösevorgang und ergänzen Sie das Flussdiagramm.",
+        hinweise:["Ein Beschleunigungsaufnehmer misst beim Aufprall eine starke … (Geschwindigkeitsabnahme).","Im Funktionsschema: Mikroprozessor → zwei „Endstufen“ (+ und −) → zusätzlich ein Schalter (Reed-Kontakt) als zweite Sicherheit → Zündpille."],
+        loesung:`Crashsensor erfasst <b>Fahrzeugverzögerung</b> → Airbagsteuergerät wertet das Spannungssignal mit Kennfeldern aus → <b>Endstufen</b> werden angesteuert → ein <b>Sicherheitsschalter</b> schließt den Stromkreis → die Zündpillen im <b>Airbag/Gurtstraffer</b> werden gezündet.` },
+      { nr:"10", frage:"Ordnen Sie den Bauteilen des abgebildeten Fahrerairbags die richtigen Ziffern zu.",
+        hinweise:["Linkes Bild (Lenkrad): außen Abdeckkappe, darunter Airbag und Gasgenerator; zum Steuergerät führt die Wickelfeder im Rückstellringgehäuse.","Rechtes Bild (Schnitt Gasgenerator): Mitte Brückenzünder, darum Treibsatz-Tabletten, außen der Filter."],
+        loesung:`Lenkrad: <b>1</b> Abdeckkappe (Cover), <b>3</b> Airbag, <b>5</b> Gasgenerator, <b>7</b> Wickelfeder, <b>4</b> Rückstellringgehäuse<br>Gasgenerator: <b>2</b> Brückenzünder mit Zündpille, <b>6</b> Feststofftreibsatz, <b>8</b> Metallfilter` },
+      { nr:"11", frage:"Warum wurde bei dem Auffahrunfall der Beifahrerairbag nicht ausgelöst?",
+        hinweise:["Welche zwei Bauteile aus Aufgabe 1 können den Beifahrerairbag „stilllegen“?"],
+        loesung:`Der Beifahrersitz war nicht belegt (Sitzbelegungserkennung) oder der Airbag auf der Beifahrerseite war über den Schlüsselschalter abgeschaltet.` },
+      { nr:"12", frage:"Welche Systemkomponenten sind aufgrund des Unfalls zu tauschen? Geben Sie die Bezeichnung lt. Schaltplan (Aufgabe 6) an.",
+        hinweise:["Lies die Reparaturhinweise: Steuergerät bei Fahrer-/Beifahrerairbag-Auslösung, bei Fahrerairbag zusätzlich Rückstellring mit Schleifring und beide Frontsensoren.","Suche die Kennzeichen im Schaltplan: Steuergerät A…, Frontairbag Fahrer A…, Wickelfeder E…, Frontalaufprallsensoren B…"],
+        loesung:`A4.1 (Airbag-Steuergerät), A35.1 (Frontairbag Fahrerseite), E10 (Wickelfeder/Rückstellring mit Schleifring), B9.39 und B9.59 (Frontalaufprallsensoren)` }
+    ]},
+    { titel: "Blatt 4 – Instandsetzung", aufgaben: [
+      { nr:"13", frage:"Ordnen Sie die Arbeitsschritte zum Ausbau des Rückstellrings mit Schleifring (Wickelfeder E10) in die richtige Reihenfolge.",
+        hinweise:["Vorher: Batterie-Minuspol abklemmen. Zuerst muss der Airbag aus dem Lenkrad, erst dann kann das Lenkrad ab.","Vor dem Abziehen: Lenkrad gerade stellen, Schraube lösen und markieren. Erst dann kommen Verkleidung, Lenksäulenelektronik und zum Schluss die Wickelfeder."],
+        loesung:`<ol><li>Abdeckkappen links und rechts unterhalb des Lenkrads ausclipsen.</li><li>Befestigungsschrauben auf der Rückseite des Fahrerairbags (5) herausschrauben.</li><li>Fahrerairbag anheben, Steckanschlüsse (4) entriegeln und abziehen.</li><li>Fahrerairbag entfernen (nicht ausgelöste Airbags mit der Entfaltungsseite nach oben ablegen).</li><li>Lenkrad in Mittelstellung bringen (Räder geradeaus).</li><li>Befestigungsschraube (3) am Lenkrad lösen.</li><li>Lenkrad (2) und Lenksäule mit Filzstift zueinander markieren.</li><li>Lenkrad abziehen und ablegen.</li><li>Obere und untere Lenksäulenverkleidung entfernen.</li><li>Lenksäulenelektronik A41.15 ausbauen (Schraube 6 lösen, Haltenasen 7 und 8 entriegeln).</li><li>Wickelfeder E10 ausclipsen und durch eine neue ersetzen.</li></ol>Einbau in umgekehrter Reihenfolge.` },
+      { nr:"14", frage:"Warum ist ein unbeaufsichtigtes Liegenlassen von Airbageinheiten nicht zulässig?",
+        hinweise:["Denke an elektrostatische Aufladung: Was kann passieren, wenn jemand die Steckkontakte berührt?"],
+        loesung:`Es kann bei unsachgemäßer Berührung zu einer Selbstauslösung des Airbags kommen (z. B. wenn sich die Person vorher nicht geerdet hat).` },
+      { nr:"15", frage:"Warum wird bei einem Unfall die Batterie vom Bordnetz getrennt?",
+        hinweise:["Bei einem Crash können Leitungen gequetscht oder durchgescheuert werden."],
+        loesung:`Damit Kurzschlüsse vermieden werden, die zu einem Fahrzeugbrand führen könnten.` },
+      { nr:"16", frage:"Nach dem Erneuern schalten Sie die Zündung ein und klemmen den Minuspol an. Welche Sicherheitsvorschrift ist zu beachten?",
+        hinweise:["Falls beim Anklemmen doch ein Airbag auslöst – wo darf dann niemand sein?"],
+        loesung:`Es darf sich keine Person im Fahrzeuginnenraum aufhalten.` },
+      { nr:"17", frage:"Fehlermeldung „B1061B – Zündkreis Gurtstraffer Fahrerseite vorne Widerstand zu groß“: a) Welche Ursache vermuten Sie? b) Welche Aufgabe haben Gurtstraffer?",
+        hinweise:["Ein gezündeter Zünder ist „durchgebrannt“ – welcher Widerstand ergibt sich dann?","Gurtstraffer ziehen den Gurt in den ersten Millisekunden straff – was wird dadurch beseitigt?"],
+        loesung:`a) Der Gurtstraffer wurde aufgrund des Unfalls gezündet.<br>b) Sie bewirken ein optimales Anliegen des Gurtes bei einem Unfall (Gurtlose wird beseitigt, Vorverlagerung verringert).` }
+    ]},
+    { titel: "Blatt 5 – Gurtstraffer, Berechnung, Entsorgung", aufgaben: [
+      { nr:"18", frage:"a) Nach welchem Prinzip arbeitet der abgebildete Gurtstraffer? b) Wie wird die Gurtstraffung bewirkt?",
+        hinweise:["Der Rotor im Bild hat eine Form wie beim Kreiskolbenmotor.","Mehrere Treibsätze zünden nacheinander und drehen den Rotor weiter."],
+        loesung:`a) Wankelrotor-Prinzip<br>b) Drei Treibsätze zünden nacheinander und setzen den Rotor in Drehbewegung, wodurch der Gurt gestrafft wird.` },
+      { nr:"19 a/b", frage:"Diagramm (Aufprall mit 50 km/h): a) Kennzeichnen Sie die Zündung von Gurtstraffer/Airbag und die vollständige Airbagentfaltung. b) Wie groß ist die Vorverlagerung mit und ohne Gurtstraffersystem?", ref:"Rechenbuch S. 76",
+        hinweise:["Die Zeiten kennst du aus Aufgabe 7: Zündung und volle Entfaltung.","Rechte y-Achse (cm) ablesen, wenn die Geschwindigkeit gegen null geht (ca. 120–150 ms)."],
+        loesung:`a) Zündung bei ca. 15 ms, vollständige Entfaltung bei ca. 50 ms<br>b) mit Gurtstraffer ≈ <b>20 cm</b>, ohne Gurtstraffer ≈ <b>80 cm</b>` },
+      { nr:"19 c", frage:"Berechnen Sie die mittlere Fahrzeugverzögerung zwischen Aufprallbeginn und Unfallende. In welchem Verhältnis steht sie zur Erdbeschleunigung (1 g = 9,81 m/s²)?",
+        hinweise:["Geschwindigkeit in m/s umrechnen: km/h : 3,6. Die Zeit bis zum Stillstand liest du ab (ca. 150 ms = 0,15 s).","a = v / t, danach a : 9,81 m/s²."],
+        loesung:`geg.: v = 50 km/h = 13,89 m/s; t = 150 ms = 0,15 s<br>a = v / t = 13,89 m/s : 0,15 s ≈ <b>92,6 m/s²</b><br>a : g = 92,6 : 9,81 ≈ <b>9,4</b> → etwa das 9,4-fache der Erdbeschleunigung` },
+      { nr:"19 d", frage:"Welche mittlere Kraft wirkt auf den Gurt bei einem Personengewicht von 75 kg?",
+        hinweise:["Newton: F = m · a – nimm die Verzögerung aus 19 c."],
+        loesung:`F = m · a = 75 kg · 92,6 m/s² ≈ <b>6945 N</b> (ca. 7 kN)` },
+      { nr:"20", frage:"a) Wie sind Airbag und Gurtstraffer zu entsorgen, wenn nicht sicher ist, dass alle Treibsätze gezündet haben? b) Und wenn sicher alle gezündet haben?",
+        hinweise:["Nicht gezündet = immer noch Sprengstoff → Transport nur in einer bestimmten Verpackung.","Gezündet = nur noch Metall/Gewebe."],
+        loesung:`a) In der Originalverpackung (Transportbehälter) einer ordnungsgemäßen Verwertung zuführen.<br>b) Sie dürfen mit dem Gewerbemüll entsorgt werden.` },
+      { nr:"21", frage:"Welche Arbeiten sind abschließend noch durchzuführen?",
+        hinweise:["Das Lenkrad war ab und das Steuergerät neu – welcher Sensor muss seine Nullstellung neu lernen?","Nach dem Abklemmen der Batterie verlieren manche Systeme ihre Codes/Anlernwerte."],
+        loesung:`Den Lenkwinkelsensor anlernen, ggf. Codes für Multimediasysteme programmieren und die elektrischen Fensterheber anlernen.` },
+      { nr:"22", frage:"Der Kunde wünscht Schonbezüge. Worauf ist bei der Auswahl zu achten?",
+        hinweise:["Wo sitzen die Seitenairbags? Was passiert, wenn ein Bezug die Naht nicht aufreißen lässt?"],
+        loesung:`Es dürfen nur Sitzbezüge/Rücksitzbezüge verwendet werden, die für Seitenairbags freigegeben sind.` }
+    ]}
+  ]
+}
+,{
+  id: "lf9-sitzbelegung",
+  kapitel: "Lernfeld 9 – Komfort- und Sicherheitssysteme",
+  titel: "Sitzbelegungserkennung",
+  seiten: "Arbeitsblätter LF 9 · S. 10",
+  situation: "Im Rahmen eines Service bei einem Golf V, Bj. 2009, 1,6 l, wird vom Kunden angemerkt, dass zeitweise die Airbag-Kontrollleuchte aufleuchtet. Im Fehlerspeicher ist kein Fehler hinterlegt.",
+  bloecke: [
+    { titel: "Fehler in der Sitzbelegungserkennung", sim:"wackel", aufgaben: [
+      { nr:"1", frage:"Der Kunde möchte wissen, welche Folgen sich ergeben können, wenn der Fehler nicht behoben wird.", ref:"Fachkunde S. 591",
+        hinweise:["Die Kontrollleuchte zeigt: Das System ist (zeitweise) nicht einsatzbereit."],
+        loesung:`Gurtstraffer und Airbags lösen bei einem Unfall ggf. nicht aus.` },
+      { nr:"2", frage:"a) Kennzeichnen Sie im Schaltplan Sitzbelegungssensor, Gurtschlossschalter Beifahrerseite und Deaktivierungsschalter Airbag BFS. b) Über welche Steckverbindung sind Gurtschlossschalter und Sitzbelegungssensor mit dem Airbagsteuergerät verbunden?",
+        hinweise:["Lies die Legende: B9.124, S1.101 und S1.108.","Folge den Leitungen von B9.124 und S1.101 nach unten – welches X… liegt dazwischen?"],
+        loesung:`a) B9.124 Sitzbelegungssensor, S1.101 Gurtschlossschalter Beifahrerseite, S1.108 Deaktivierungsschalter Airbag BFS<br>b) Steckverbindung <b>X19.11</b>` },
+      { nr:"3", frage:"Um den Fehler eingrenzen zu können, ist das Airbagsystem außer Betrieb zu setzen. Beschreiben Sie stichpunktartig die Arbeitsschritte.",
+        hinweise:["Zuerst Zündung aus, dann Batterie … – und das Kabel sichern.","Im Steuergerät sitzt ein Energiespeicher (Kondensator), der auch ohne Batterie noch zünden kann."],
+        loesung:`Fahrtschlüssel abziehen, Batterie-Minuspol abklemmen und Minuskabel vor Berührung mit dem Minuspol schützen, Entladezeit der Pufferkondensatoren abwarten (Herstellervorschrift beachten).` },
+      { nr:"4 a/b", frage:"Sie messen den Widerstand der Leitungen zwischen A4.1 und X19.11. a) Welche Arbeitsschritte sind vor der Messung durchzuführen? b) Ergänzen Sie die Tabelle (PINs und Beurteilung).",
+        hinweise:["Widerstände misst man nur an Bauteilen/Leitungen ohne Spannung und ohne Parallelpfade – also Stecker …","Im Schaltplan: Pin 32 am A4.1 geht zu X19.11 Pin 1; Pin 36 kommt über S1.108 von X19.11 Pin 2. Sollwert 0,3–1,5 Ω."],
+        loesung:`a) Steckanschlüsse von A4.1 und Steckverbindung X19.11 trennen.<br>b)<div class="tablewrap"><table><tr><th>Messpunkte</th><th>Soll</th><th>Ist</th><th>Beurteilung</th></tr>
+<tr><td>A4.1 Pin 32 – X19.11 Pin 1</td><td>0,3–1,5 Ω</td><td>0,7 … ∞ Ω</td><td>nicht i. O.</td></tr>
+<tr><td>X19.11 Pin 2 – A4.1 Pin 36 (S1.108 auf „ON“)</td><td>0,3–1,5 Ω</td><td>0,8 Ω</td><td>i. O.</td></tr></table></div>` },
+      { nr:"4 c", frage:"Wie ist der schwankende Messwert zu erklären?",
+        hinweise:["Mal Durchgang, mal unendlich – probiere es in der Simulation mit „Stecker bewegen“."],
+        loesung:`Die Leitungsverbindung hat einen Wackelkontakt.` },
+      { nr:"4 d", frage:"Beim leichten Bewegen von X19.11 tritt der Fehler auf. Welche Reparaturempfehlung geben Sie?",
+        hinweise:["Bei Airbag-Leitungen wird nicht „herumgebastelt“ – Stecker erneuern oder Leitungssatz nach Herstellervorgabe."],
+        loesung:`Kabel direkt am Stecker trennen und mit neuem Stecker die Verbindung herstellen, evtl. Kabelstrang ersetzen (Herstellervorschrift beachten).` }
+    ]}
+  ]
+}
+,{
+  id: "lf9-klimaanlage",
+  kapitel: "Lernfeld 9 – Komfort- und Sicherheitssysteme",
+  titel: "Klimaanlage",
+  seiten: "Arbeitsblätter LF 9 · S. 11–14 (Blatt 1–4)",
+  situation: "Ein Kunde bringt seinen Opel Omega 2.5 V6 in die Werkstatt. Er bemängelt die schlechte Kühlleistung der eingebauten Klimaanlage.",
+  bloecke: [
+    { titel: "Blatt 1 – Aufbau der elektronisch geregelten Klimaanlage", simkfz:[["D254","Mehrzonenklimatisierung"]], aufgaben: [
+      { nr:"1", frage:"Welche Ursachen kann die schlechte Kühlleistung haben?", ref:"Fachkunde S. 620",
+        hinweise:["Denke an das „Transportmittel“ der Wärme im Kreislauf.","Und an das Bauteil, das den Kreislauf antreibt."],
+        loesung:`Zu wenig Kältemittel, Kompressor arbeitet nicht, … (z. B. auch Kondensator verschmutzt, Lüfter defekt, Innenraumfilter zugesetzt)` },
+      { nr:"2", frage:"Welche Aufgaben erfüllt die Klimaanlage, damit ein angenehmes Raumklima erzeugt wird?",
+        hinweise:["Es sind fünf Verben: Luft …, …, …, …, …","Auch im Winter sinnvoll: Feuchtigkeit aus der Luft holen (beschlagene Scheiben)."],
+        loesung:`Sie muss Luft zuführen, reinigen, erwärmen, abkühlen und entfeuchten.` },
+      { nr:"3", frage:"Benennen Sie die nummerierten Teile der abgebildeten Klimaanlage und tragen Sie die Zuordnungsnummern ein.",
+        hinweise:["Links das Gebläse, dann zwei Wärmetauscher hintereinander: zuerst kühlen (Verdampfer), dann heizen (Wärmetauscher).","Oben die Lufteintritte (Umluft/Frischluft) mit Bypassklappe; Sensoren: Innenraum, Ausblas, Verdampfer."],
+        loesung:`1 Steuergerät · 2 Magnetventil · 3 Innentemperaturfühler · 4 Sollwertsteller · 5 Verdampfungstemperatursensor (Enteisungsschalter) · 6 Kompressor · 7 Wärmetauscher · 8 Verdampfer · 9 Gebläse · 10 Kondenswasserablauf · 11 Ausblastemperatursensor · 12 Luftstrom zum Fußraum · 13 Umluft · 14 Frischluft · 15 Entfrostung · 16 Bypassklappe Entfrostung · 17 Innenraumbelüftung · 18 Bypassklappe Umluft/Außenluft` },
+      { nr:"4", frage:"In welche drei Bereiche wird die Klimaanlage unterteilt?",
+        hinweise:["Luft – Kältemittel – Regelung."],
+        loesung:`Luftführung, Kältemittelkreislauf, Temperaturregelung.` },
+      { nr:"5/6", frage:"Kennzeichnen Sie Sensoren und Aktoren farbig und ergänzen Sie mit Pfeilen die Signalrichtung am Steuergerät.",
+        hinweise:["Sensoren messen (Temperaturen) oder geben einen Wunsch vor (Sollwertsteller) → Pfeil zum Steuergerät.","Aktoren werden vom Steuergerät geschaltet → Pfeil vom Steuergerät weg."],
+        loesung:`<b>Sensoren</b> (Pfeil zum Steuergerät): 3 Innentemperaturfühler, 5 Verdampfungstemperatursensor, 11 Ausblastemperatursensor, 4 Sollwertsteller<br><b>Aktoren</b> (Pfeil vom Steuergerät weg): 2 Magnetventil, 6 Kompressor (Magnetkupplung), 9 Gebläse` },
+      { nr:"7", frage:"Welche Aufgabe haben Gebläse, Verdampfer, Wärmetauscher, Kondenswasserablauf, Magnetventil und Kompressor?",
+        hinweise:["Verdampfer: Hier wird es kalt – und an kalten Flächen kondensiert Wasser.","Magnetventil: sitzt im Heizungskreislauf (Kühlmittel) vor dem Wärmetauscher."],
+        loesung:`<div class="tablewrap"><table><tr><th>Teil</th><th>Aufgabe</th></tr>
+<tr><td>Gebläse</td><td>Führt dem Innenraum Luft zu.</td></tr>
+<tr><td>Verdampfer</td><td>Senkt die Lufttemperatur und die Luftfeuchtigkeit.</td></tr>
+<tr><td>Wärmetauscher</td><td>Erwärmt abgekühlte, trockene Luft.</td></tr>
+<tr><td>Kondenswasserablauf</td><td>Führt die der Luft entzogene Feuchtigkeit ab.</td></tr>
+<tr><td>Magnetventil</td><td>Steuert den Kühlmittelstrom zum Wärmetauscher.</td></tr>
+<tr><td>Kompressor</td><td>Verdichtet gasförmiges Kältemittel.</td></tr></table></div>` }
+    ]},
+    { titel: "Blatt 2 – Kältemittelkreislauf", sim:"kreislauf",
+      simkfz:[["D256","Kältemittelkreislauf mit Expansionsventil"],["D255","Dampfdruckkurven R134a und R1234yf"],["K1","Kältemittel – Dampfdruckkurve"]], aufgaben: [
+      { nr:"8", frage:"Benennen Sie die nummerierten Teile des Kältemittelkreislaufs und tragen Sie die Zuordnungsnummern 6–12 im Bild ein.", ref:"Fachkunde S. 622",
+        hinweise:["Reihenfolge im Kreislauf: Kompressor → Kondensator (vorn mit Lüfter) → Flüssigkeitsbehälter/Trockner → Expansionsventil → Verdampfer (mit Gebläse) → zurück.","Die Serviceanschlüsse sitzen einer in der Hochdruck-, einer in der Niederdruckleitung; der Druckschalter in der Hochdruckleitung."],
+        loesung:`1 Kompressor · 2 Verdampfer · 3 Flüssigkeitsbehälter mit Trockner · 4 Kondensator · 5 Gebläse<br>Im Bild: 6 Magnetkupplung (Riemenscheibe am Kompressor) · 7 Expansionsventil (am Verdampfer) · 8 Zusatzlüfter (vor dem Kondensator) · 9 Druckschalter (Hochdruckleitung) · 10 Serviceanschluss Hochdruck · 11 Serviceanschluss Niederdruck · 12 Überdruckabblasventil (am Kompressor)` },
+      { nr:"9", frage:"Kennzeichnen Sie Hoch- und Niederdruckbereich verschiedenfarbig.",
+        hinweise:["Die „Grenzen“ zwischen Hoch- und Niederdruck sind zwei Bauteile: das eine erhöht den Druck, das andere senkt ihn."],
+        loesung:`<b>Hochdruck:</b> Kompressor-Ausgang → Kondensator → Flüssigkeitsbehälter/Trockner → bis zum Expansionsventil<br><b>Niederdruck:</b> nach dem Expansionsventil → Verdampfer → Saugleitung bis zum Kompressor-Eingang` },
+      { nr:"10", frage:"Ergänzen Sie die Tabelle für die Zonen A–D (Aggregatzustand, Druck, Temperatur).",
+        hinweise:["A = Saugleitung zum Kompressor, B = Druckleitung nach dem Kompressor, C = nach Kondensator/Trockner, D = nach dem Expansionsventil.","Flüssig ist das Kältemittel nur zwischen Kondensator und Expansionsventil. Nutze die Simulation: Zonen anklicken."],
+        loesung:`<div class="tablewrap"><table><tr><th>Zone</th><th>A</th><th>B</th><th>C</th><th>D</th></tr>
+<tr><td>Aggregatzustand</td><td>gasförmig</td><td>gasförmig</td><td>flüssig</td><td>gasförmig</td></tr>
+<tr><td>Druck</td><td>1,2 bar</td><td>14 bar</td><td>14 bar</td><td>1,3 bar</td></tr>
+<tr><td>Temperatur</td><td>ca. −3 °C</td><td>bis 65 °C</td><td>ca. 55 °C</td><td>ca. −7 °C</td></tr></table></div>` },
+      { nr:"11", frage:"Kompressor (60 km/h): Berechnen Sie a) die Leistung P<sub>Kr</sub>, die dem Kraftstoff entnommen werden muss (η<sub>Motor</sub> = 30 %, η<sub>Riementrieb</sub> = 97 %), b) den Kraftstoffverbrauch V̇<sub>K</sub> in l/h (H<sub>u</sub> = 42 700 kJ/kg, ρ = 0,74 kg/dm³), c) ergänzen Sie die Tabelle.",
+        hinweise:["Gesamtwirkungsgrad = 0,30 · 0,97 = 0,291. Zugeführte Leistung = abgegebene Leistung : Wirkungsgrad.","Energie pro Stunde: P<sub>Kr</sub> · 3600 s (in J → kJ). Durch H<sub>u</sub> → kg/h, durch ρ → l/h. Der Rechner in der Simulation prüft deine Werte."],
+        loesung:`a) P<sub>Kr</sub> = P<sub>Kompressor</sub> : (η<sub>Motor</sub> · η<sub>Riemen</sub>) = 705 W : 0,291 ≈ <b>2422,7 W</b><br>
+b) V̇<sub>K</sub> = P<sub>Kr</sub> · 3600 s : (H<sub>u</sub> · ρ) = 2,4227 kW · 3600 s : (42 700 kJ/kg · 0,74 kg/l) ≈ <b>0,28 l/h</b><br>
+c)<div class="tablewrap"><table><tr><th></th><th>10–19 °C</th><th>20–29 °C</th><th>30–39 °C</th></tr>
+<tr><td>P<sub>Kompressor</sub></td><td>705 W</td><td>1374 W</td><td>1922 W</td></tr>
+<tr><td>P<sub>Kraftstoff</sub></td><td>2422,7 W</td><td>4721,6 W</td><td>6604,8 W</td></tr>
+<tr><td>V̇<sub>K</sub></td><td>0,28 l/h</td><td>0,54 l/h</td><td>0,75 l/h</td></tr></table></div>` }
+    ]},
+    { titel: "Blatt 3 – Kältemittelkreislauf prüfen", sim:"manometer", aufgaben: [
+      { nr:"12", frage:"Warum darf nur gasförmiges und kein flüssiges Kältemittel in den Kompressor gelangen?",
+        hinweise:["Lässt sich Wasser in einer Spritze zusammendrücken?"],
+        loesung:`Flüssigkeiten lassen sich nicht komprimieren. Der Kompressor wird zerstört (Flüssigkeitsschlag).` },
+      { nr:"13", frage:"Sichtprüfung und Fehlerspeicher ergaben nichts. Wie erfolgt die Prüfung des Kältemittelkreislaufs?", ref:"Fachkunde S. 626",
+        hinweise:["Mit einem Messgerät mit zwei Uhren (blau/rot)."],
+        loesung:`Die Drücke mit Manometern im Hoch- und Niederdruckbereich messen. (Nur durch geschultes Fachpersonal – R134a ist ein Gefahrstoff, UVV beachten.)` },
+      { nr:"14", frage:"An welchen Stellen sind die Schläuche der Manometer anzuschließen?",
+        hinweise:["Schau auf das Foto: Es gibt zwei beschriftete Anschlüsse."],
+        loesung:`An den Serviceanschlüssen für Hoch- und Niederdruck.` },
+      { nr:"15", frage:"Wie unterscheiden sich die Anschlussquerschnitte der Serviceanschlüsse für Hoch- und Niederdruck?",
+        hinweise:["Die Anschlüsse sind unterschiedlich groß, damit man sie nicht verwechseln kann."],
+        loesung:`Hochdruck ⇒ großer Querschnitt · Niederdruck ⇒ kleiner Querschnitt (Verwechslungsschutz)` },
+      { nr:"16", frage:"Die Druckmessung wurde bei 20 °C Außentemperatur durchgeführt. Welche Drücke lesen Sie ab?",
+        hinweise:["Innere Skala in bar lesen (blau = Niederdruck, rot = Hochdruck)."],
+        loesung:`Niederdruckkreis: <b>0,2 bar</b> · Hochdruckkreis: <b>5 bar</b>` },
+      { nr:"17", frage:"In welchen Bereichen sollten die Drücke der intakten Anlage (Expansionsventil) bei 20 °C liegen?",
+        hinweise:["Gehe bei 20 °C senkrecht nach oben und lies die Unter- und Obergrenze des farbigen Bandes ab."],
+        loesung:`Niederdruckkreis: <b>0,6 bis 1,2 bar</b> · Hochdruckkreis: <b>7 bis 14 bar</b>` },
+      { nr:"18", frage:"Welche Fehlerursachen können mithilfe der Diagnosetabelle für die zu geringe Kühlleistung verantwortlich sein?",
+        hinweise:["Beide Drücke sind zu niedrig – suche die passende Zeile der Diagnosetabelle (oder stelle es im Manometer-Simulator ein)."],
+        loesung:`Zu wenig Kältemittel im System, Magnetkupplung des Kompressors schließt nicht oder nicht vollständig.` }
+    ]},
+    { titel: "Blatt 4 – Magnetkupplung prüfen", aufgaben: [
+      { nr:"19", frage:"Zeichnen Sie in den Schaltplan den Stromlauf für die Kompressorkupplung farbig ein.",
+        hinweise:["Steuerstromkreis: Kl. 15 → Sicherung → S1 → S2 → Druckschalter S3.2/S3.3 → Relaisspule K1 → Masse.","Laststromkreis: über den Arbeitskontakt von K1 zur Kupplung K2 und nach Kl. 31."],
+        loesung:`<b>Steuerstrom:</b> Kl. 15 → F2 → S1 (Schalter Klimaanlage) → S2 (Enteisungsschalter, öffnet bei θ &lt; 2 °C) → S3.2 (öffnet bei p &gt; 30 bar) → S3.3 (öffnet bei p &lt; 1,8 bar) → Spule Relais K1 → Kl. 31<br><b>Laststrom:</b> Kl. 30/15 → Sicherung → Schaltkontakt K1 → Magnetkupplung K2 → Kl. 31` },
+      { nr:"20", frage:"Welche Aufgabe haben S1, S2, S3.2, S3.3 und Y1?",
+        hinweise:["Lies den Hinweis: Gesteuert wird nur über S2 (Temperatur am Verdampfer), S3 schützt den Kreislauf.","Y1 Leerlauffüllungsregler: Was passiert mit der Leerlaufdrehzahl, wenn der Kompressor plötzlich zuschaltet?"],
+        loesung:`<b>S1:</b> schaltet die Klimaanlage ein oder aus · <b>S2:</b> steuert die Klimaanlage (Enteisungsschutz) · <b>S3.2:</b> schaltet die Klimaanlage bei p &gt; 30 bar ab · <b>S3.3:</b> schaltet die Klimaanlage bei p &lt; 1,8 bar ab · <b>Y1:</b> hält die Leerlaufdrehzahl konstant, wenn der Kompressor zugeschaltet wird (S3.1 bei p &gt; 19 bar schaltet den Zusatzlüfter M1 zu)` },
+      { nr:"21", frage:"Spannungsversorgung der Magnetkupplung mit dem Multimeter prüfen: a) Zwischen welchen Klemmen/Pins wird gemessen? b) Welche Soll-Spannungen ergeben sich?",
+        hinweise:["Man beginnt am Verbraucher: Spannung über der Kupplung (Pin 1 ↔ Pin 2), dann die Masseseite, dann den Relaisausgang gegen Masse.","Über einem eingeschalteten Verbraucher liegt die Bordspannung, an einer intakten Masseleitung ca. 0 V."],
+        loesung:`<div class="tablewrap"><table><tr><th>Nr.</th><th>Messung</th><th>Klemmen/Pin</th><th>Soll</th></tr>
+<tr><td>1</td><td>K2 – Spannung am Verbraucher</td><td>Pin 1 und Pin 2</td><td>12 V</td></tr>
+<tr><td>2</td><td>K2 – Masseanschluss</td><td>Pin 2 und Kl. 31</td><td>0 V</td></tr>
+<tr><td>3</td><td>K1 gegen Masse</td><td>Pin 1/3 und Kl. 31</td><td>12 V</td></tr></table></div>` },
+      { nr:"22", frage:"Welche Aussage über den Zustand der Magnetkupplung ist richtig (Ist: 12 V / 0 V / 12 V)?",
+        hinweise:["Vergleiche Ist- und Sollwerte."],
+        loesung:`Die Magnetkupplung ist <b>i. O.</b>` },
+      { nr:"23/24", frage:"Welcher Fehler liegt vor und wie muss weiter vorgegangen werden?",
+        hinweise:["Elektrisch ist alles in Ordnung, beide Drücke waren zu niedrig (Aufgabe 18)."],
+        loesung:`Zu wenig Kältemittel im System. Das Kältemittel muss mithilfe eines Klimaservicegerätes ergänzt werden (vorher Dichtheit prüfen!).` }
+    ]}
+  ]
+}
+,{
+  id: "lf9-klimaservice",
+  kapitel: "Lernfeld 9 – Komfort- und Sicherheitssysteme",
+  titel: "Klimaservice",
+  seiten: "Arbeitsblätter LF 9 · S. 15–17 (Blatt 1–3)",
+  situation: "Bei einem Kundenfahrzeug ist eine Wartung der Klimaanlage durchzuführen. Der letzte Service ist vor 5 Jahren durchgeführt worden. Der Kunde ist mit der Kühlleistung der Klimaanlage bislang zufrieden.",
+  bloecke: [
+    { titel: "Blatt 1 – Wartung und Funktionstest", aufgaben: [
+      { nr:"1", frage:"Welches Kältemittel wird bei dem Fahrzeug verwendet?",
+        hinweise:["Steht auf dem Aufkleber im Motorraum unter „Füllmenge“."],
+        loesung:`R134a (Füllmenge 620 g ± 20 g)` },
+      { nr:"2", frage:"Nennen Sie zwei Gründe, warum eine Wartung regelmäßig alle 2 bis 3 Jahre durchgeführt werden sollte.",
+        hinweise:["Lies den Infokasten: Wie viel Kältemittel verliert eine Anlage pro Jahr?","R134a ist hygroskopisch – was entsteht mit Wasser?"],
+        loesung:`Klimaanlagen verlieren Kältemittel (jährlich bis zu 10 %). Kältemittel bildet mit Wasser eine Säure, die Metalle angreift und korrodiert.` },
+      { nr:"3", frage:"a) Warum können am Kompressor bei zu geringer Kältemittelmenge Schäden entstehen? b) Welche Bauteile erwärmen sich besonders und sind deshalb korrosionsanfällig?",
+        hinweise:["Womit wird der Kompressor geschmiert? Wer transportiert dieses Öl?","Wärme unterstützt die Korrosion – wo ist es im Kreislauf heiß?"],
+        loesung:`a) Das Kältemittel transportiert das Kältemittelöl. Bei wenig Kältemittel wird der Kompressor nicht ausreichend geschmiert.<br>b) Kompressor und Kondensator.` },
+      { nr:"4", frage:"Welche Arbeiten müssen bei einer Wartung durchgeführt werden? Welche dürfen nur Sachkundige ausführen?",
+        hinweise:["Ordne die vier Fotos zu: Kondensator, Servicegerät, Pollenfilter, Sprühdose im Innenraum.","Sobald man in den Kältemittelkreislauf eingreift, braucht man den Sachkundenachweis."],
+        loesung:`Sichtprüfung durchführen · <b>Drücke prüfen</b> und <b>Kältemittel aufbereiten</b> (nur Sachkundige) · Pollenfilter wechseln · Desinfektion durchführen` },
+      { nr:"5", frage:"Wie führen Sie den Funktionstest der Klimaanlage vor und nach der Wartung durch?",
+        hinweise:["Maximal kühlen: Temperatur …, Gebläse …","Gemessen wird an einem einzigen mittleren Luftaustritt."],
+        loesung:`<ol><li>Klimaanlage einschalten (min. 5 Min.).</li><li>Niedrigste Temperaturstufe einstellen.</li><li>Höchste Gebläsestufe einstellen.</li><li>Einen mittleren Luftaustritt öffnen, alle anderen schließen.</li><li>Temperatur am Luftaustritt messen.</li></ol>` }
+    ]},
+    { titel: "Blatt 2 – Kältemittelaufbereitung", sim:"klimaservice", aufgaben: [
+      { nr:"6", frage:"Bewerten Sie die Drücke (Soll: LP 0,6–1,4 bar; HP 10–17 bar).",
+        hinweise:["Lies beide Manometer ab und vergleiche mit Unter- und Obergrenze."],
+        loesung:`Beide Drücke liegen im unteren, noch zulässigen Bereich.` },
+      { nr:"7", frage:"Die Kältemittelaufbereitung lässt sich in vier Phasen gliedern. Benennen bzw. beschreiben Sie diese.",
+        hinweise:["Absaugen → Evakuieren → … → Auffüllen.","Lies die Service-Hinweise zur Vakuumphase: Wozu dient sie (zwei Gründe)?"],
+        loesung:`<b>Absaugen</b> von Kältemittel und Kompressoröl · <b>Evakuieren</b>, um ein Vakuum herzustellen, Wasser zu entfernen und die Dichtheit zu überprüfen · <b>Aufbereitung</b>: Kältemittel wird von Wasser und Öl getrennt und gewogen · <b>Auffüllen</b> von Kältemittel und Kompressoröl` },
+      { nr:"8", frage:"Ergänzen Sie die Eingaben am Servicegerät: A Vakuumzeit, B Füllung, C Kompressoröl.",
+        hinweise:["Faustregel: 60 Minuten je kg Kältemittel. Füllmenge vom Aufkleber in kg umrechnen.","Es wird die vom Hersteller <i>maximal</i> angegebene Menge eingefüllt (620 g + 20 g)."],
+        loesung:`A: ca. <b>38 min</b> (60 min/kg · 0,64 kg) · B: <b>640 g</b> (620 g + 20 g) · C: <b>automatisch</b> (kein Bauteilwechsel – nur das abgesaugte Öl wird ersetzt)` },
+      { nr:"9", frage:"Ermitteln Sie aus dem Diagramm die Siedetemperatur von Wasser bei 10 mbar. Warum kann so Wasser aus dem System entfernt werden?",
+        hinweise:["x-Achse (logarithmisch!) bei 10 mbar nach oben zur Kurve, dann nach links."],
+        loesung:`ca. <b>7 °C</b> – das Wasser verdampft schon bei Umgebungstemperatur und kann vom Servicegerät abgesaugt werden.` },
+      { nr:"10", frage:"a) Warum darf nicht die in den technischen Daten angegebene Ölmenge aufgefüllt werden? b) Welche Folgen hat eine zu große Ölmenge?",
+        hinweise:["Wird beim Absaugen wirklich das ganze Öl entfernt?","Lies den Werkstatthinweis Kompressoröl."],
+        loesung:`a) Da Öl im System verbleibt, wäre dann zu viel Öl in der Klimaanlage.<br>b) Verschlechterung der Kälteleistung, im Extremfall Flüssigkeitsschlag im Kompressor.` }
+    ]},
+    { titel: "Blatt 3 – Dichtheit und Abschluss", aufgaben: [
+      { nr:"11", frage:"Ausdruck: Gas rückgewonnen 460 g, Gas eingespritzt 640 g. a) Berechnen Sie den Verlust in % bezogen auf 640 g. b) Beurteilen Sie den Verlust (letzter Service vor 5 Jahren).",
+        hinweise:["Verlust = 640 g − 460 g. Prozent = Verlust : 640 g · 100 %.","Wie viel % Verlust pro Jahr sind laut Infokasten normal?"],
+        loesung:`a) Verlust = 640 g − 460 g = 180 g → 180 g : 640 g · 100 % ≈ <b>28 %</b><br>b) Ein Verlust von 28 % in 5 Jahren (ca. 5,6 % pro Jahr) ist ein normaler Verlust.` },
+      { nr:"12", frage:"Ihr Geselle hat Tracer (Lecksuchadditiv) zugegeben. a) Welcher Vorteil ergibt sich? b) Wie wird die Dichtheit damit überprüft?",
+        hinweise:["Der Tracer bleibt im System – was hilft das beim <i>nächsten</i> Service?","Unter welchem Licht leuchtet der Tracer?"],
+        loesung:`a) Beim nächsten Service können Undichtigkeiten sehr leicht festgestellt werden.<br>b) Alle kältemittelführenden Bauteile werden mit einer UV-Lampe abgesucht. Ist die Anlage undicht, tritt mit dem Kältemittel das Kontrastmittel aus, das unter UV-Licht sichtbar wird – so erkennt man die Leckstellen.` },
+      { nr:"13", frage:"Abkoppeln: HP-Schlauch ab, Klimaanlage an, Absperrhähne öffnen, nach 1 Minute LP-Anschluss ab. Was wird dadurch erreicht?",
+        hinweise:["In den Schläuchen ist noch Kältemittel. Die laufende Anlage saugt auf der Niederdruckseite …"],
+        loesung:`Die Klimaanlage saugt das restliche Kältemittel aus den Serviceschläuchen.` }
+    ]}
+  ]
+}
+,{
+  id: "lf9-zentralverriegelung",
+  kapitel: "Lernfeld 9 – Komfort- und Sicherheitssysteme",
+  titel: "Zentralverriegelung",
+  seiten: "Arbeitsblätter LF 9 · S. 18–21 (Blatt 1–4)",
+  situation: "Der Fahrer eines VW Passat kommt in die Werkstatt, weil zeitweise der elektrische Fensterheber der Fahrertür nicht funktioniert. Die Tür kann außerdem dann auch elektrisch nicht verriegelt werden.",
+  bloecke: [
+    { titel: "Blatt 1 – Aufbau des Schließsystems", aufgaben: [
+      { nr:"1", frage:"Benennen Sie die mit Ziffern versehenen Bauteile und ordnen Sie den Bezeichnungen die Ziffern zu.", ref:"Fachkunde S. 628",
+        hinweise:["Im Fahrzeugbild: 1 sitzt in jeder Tür, 2 gibt es nur einmal zentral.","Am Schloss: grüne Teile sind Mikroschalter, der Motor treibt die Verriegelung; am Bedienfeld gibt es Fenstertasten und die ZV-Taste."],
+        loesung:`1 Türsteuergerät · 2 Zentralsteuergerät · 3 Fensterhebermotor · 4 Schließeinheit · 5 Türgriffbetätigung · 6 Mikroschalter „Tür offen“ · 7 Mikroschalter „Schlüsselstellung“ · 8 Schnappschloss · 9 Motor für Türverriegelung · 10 Türver-/-entriegelung (Taste) · 11 Tasten für Fensterheber · 12 Bedienfeld Fahrertür · 13 Mikroschalter „verriegelt“` },
+      { nr:"2", frage:"Geben Sie an, welche Aufgaben die einzelnen Bauteile der Schließanlage haben.",
+        hinweise:["Die ersten beiden Zeilen beschreiben je ein Steuergerät: welches ist für das ganze Fahrzeug zuständig, welches nur für die Tür?","Mikroschalter melden immer einen Zustand an das Steuergerät."],
+        loesung:`<div class="tablewrap"><table><tr><th>Bauteil</th><th>Aufgabe</th></tr>
+<tr><td>Zentralsteuergerät</td><td>Heckdeckel-ZV, Innenleuchten, Funkfernbedienung, Schiebedach, Komfortschließung, DWA, Tankdeckel</td></tr>
+<tr><td>Türsteuergerät</td><td>ZV der Türen, elektrische Fensterheber, Außenspiegel</td></tr>
+<tr><td>Bedienfeld Fahrertür</td><td>Ver- bzw. Entriegelung der Fahrzeugtüren, Steuerung der Fensterheber</td></tr>
+<tr><td>Schließeinheit</td><td>Tür verschließen, jeweiligen Schließzustand an das Steuergerät melden</td></tr>
+<tr><td>Mikroschalter „Tür offen“</td><td>Meldet, ob die Tür offen oder geschlossen ist.</td></tr>
+<tr><td>Mikroschalter „verriegelt“</td><td>Meldet, ob die Tür ver- oder entriegelt ist.</td></tr></table></div>` },
+      { nr:"3", frage:"Wie viele Schalter werden benötigt, um die drei Schaltzustände „verschließen“, „neutral“ und „öffnen“ anzuzeigen?",
+        hinweise:["Zwei Schalter haben vier mögliche Kombinationen (00, 01, 10, 11). Reicht das für drei Zustände?"],
+        loesung:`Zwei Schalter.` }
+    ]},
+    { titel: "Blatt 2 – Schließvorgang und Fehlersuche", sim:"zv", aufgaben: [
+      { nr:"4", frage:"Welche Informationen geben die Mikroschalter A und B im mittleren und rechten Bild an das Steuergerät? Ergänzen Sie die Schalterstellungen.",
+        hinweise:["Neutral: A und B offen. Dreht der Schlüssel, drückt ein Betätigungsstift genau einen Schalter.","Probiere es in der Simulation: Schlüssel nach links/rechts drehen."],
+        loesung:`Mittleres Bild: Schlüsselstellung <b>entriegeln</b> – A geschlossen, B geöffnet<br>Rechtes Bild: Schlüsselstellung <b>verriegeln</b> – A geöffnet, B geschlossen` },
+      { nr:"5", frage:"Beschreiben Sie den Ablauf eines mit dem Fahrzeugschlüssel eingeleiteten Schließvorgangs (Piktogramme 1–8).",
+        hinweise:["Die Reihenfolge: Schlüssel → Schalter → Kommunikation über CAN → Türen …","Danach die Komfortfunktionen: Fenster, Schiebedach, Alarmanlage, Licht."],
+        loesung:`1 Verschließen mit Fahrzeugschlüssel · 2 Mikroschalter werden betätigt · 3 Tür-Steuergerät gibt Schließbefehl (CAN) an Zentral-Steuergerät · 4 alle Türen werden verschlossen (Safe) · 5 die Fenster werden geschlossen · 6 das Schiebedach wird geschlossen · 7 die Diebstahlwarnanlage wird aktiviert · 8 die Innenbeleuchtung wird ausgeschaltet` },
+      { nr:"6", frage:"Beschreiben Sie den Schließvorgang, der durch die Funkfernbedienung ausgelöst wird.",
+        hinweise:["Wer empfängt das Funksignal – das Türsteuergerät oder das Zentralsteuergerät?"],
+        loesung:`Durch die Funkfernbedienung wird der Schließbefehl erteilt, vom Signal-(Zentral-)Steuergerät aufgenommen und an die Türsteuergeräte weitergegeben. Diese führen den Schließvorgang durch.` },
+      { nr:"7", frage:"Kennzeichnen Sie in der Tabelle vermutlich defekte Bauteile mit −, wahrscheinlich intakte mit +.",
+        hinweise:["Frage dich bei jeder Zeile: Was funktioniert noch? Alles, was dafür nötig ist, ist +.","Teste dich mit der Fehlermatrix in der Simulation – sie zeigt dir, welche Felder falsch sind."],
+        loesung:`<div class="tablewrap"><table><tr><th>Fehlerbeschreibung</th><th>Strom</th><th>CAN</th><th>Tür-SG</th><th>Zentral-SG</th><th>Fernbed.</th><th>Schließeinh.</th></tr>
+<tr><td>Nur mit Schlüssel ver-/entriegelbar, alle Türen öffnen gleichzeitig</td><td>+</td><td>+</td><td>+</td><td>+</td><td>−</td><td>+</td></tr>
+<tr><td>Fahrertür überhaupt nicht sperrbar, andere Türen ok, Fenster öffnet</td><td>+</td><td>+</td><td>−</td><td>+</td><td>+</td><td>−</td></tr>
+<tr><td>Alle Türen außer Beifahrertür sperren per Funk, Tür mit Schlüssel öffnbar</td><td>+</td><td>−</td><td>+</td><td>+</td><td>+</td><td>+</td></tr>
+<tr><td>Beifahrertür nicht entriegelbar, Fensterheber geht nicht</td><td>−</td><td>+</td><td>−</td><td>+</td><td>+</td><td>+</td></tr>
+<tr><td>Türen nur einzeln mit dem Schlüssel zu öffnen</td><td>+</td><td>+</td><td>+</td><td>−</td><td>+</td><td>+</td></tr></table></div>` }
+    ]},
+    { titel: "Blatt 3 – Schaltplan Fahrertür", aufgaben: [
+      { nr:"8", frage:"Welche Bauteile bzw. Baugruppen können Ursache für die Kundenbeanstandung sein?",
+        hinweise:["Fensterheber <i>und</i> Verriegelung fallen gleichzeitig aus – welche Bauteile versorgen/steuern beide?"],
+        loesung:`Stromversorgung, Türsteuergerät mit Motor, Schließeinheit, Bedienfeld.` },
+      { nr:"9", frage:"Kennzeichnen Sie im Schaltplan Fensterhebermotor, Türsteuergerät und dessen Stromversorgung (plus, minus) mit verschiedenen Farben.",
+        hinweise:["Legende: V147 Motor Fensterheber, J386 Türsteuergerät, S37 Sicherung 30 A.","Plus kommt von Kl. 30 über S37, Minus geht über T10l/5 zum Massepunkt 44."],
+        loesung:`V147 Fensterhebermotor Fahrerseite · J386 Türsteuergerät Fahrerseite<br><b>Plus:</b> Kl. 30 → S37 (30 A) → T29a/20 am J386<br><b>Minus:</b> T29a/10 → T10l/5 → Massepunkt 44 (A-Säule links unten)` },
+      { nr:"10", frage:"Kennzeichnen Sie im Schaltplan das Bedienfeld der Fahrertür farbig.",
+        hinweise:["Das Bedienfeld ist der eingerahmte Kasten mit den Schaltern E…, angeschlossen über den 16-fach-Stecker T16b."],
+        loesung:`Bedienfeld = Kasten mit E40, E81, E53, E55, E150, E39 und den Beleuchtungslampen L53, angeschlossen über T16b.` },
+      { nr:"11", frage:"Wozu werden die Anschlüsse T16b/11 und T16b/12 benötigt?",
+        hinweise:["Pin 11 geht zur Klemme 31 (−), Pin 12 kommt von „+“ (63)."],
+        loesung:`<b>T16b/11:</b> Masseversorgung der einzelnen Bauteile des Bedienfeldes<br><b>T16b/12:</b> Plusversorgung der Leuchtdioden im Bedienfeld Fahrertür` },
+      { nr:"12", frage:"Wozu dient der Schalter E39?",
+        hinweise:["Lies die Legende (Kindersicherung)."],
+        loesung:`Der Schalter dient zum Sperren der hinteren Fensterheber.` }
+    ]},
+    { titel: "Blatt 4 – Messen und Fehler eingrenzen", aufgaben: [
+      { nr:"13 a", frage:"Über welche Leitung erhält das Steuergerät den Befehl, das Fenster der Fahrertür zu öffnen/zu schließen? (PIN, Querschnitt, Farbe)",
+        hinweise:["Folge der Leitung vom Schalter E40 nach oben zum J386."],
+        loesung:`PIN T16b/6 auf PIN T29a/7; A = 0,35 mm²; Farbe gelb/weiß` },
+      { nr:"14", frage:"Welche Fehler können vorliegen, wenn das Fenster nicht geöffnet wird?",
+        hinweise:["Gehe den Weg durch: Schalter-Masse → Schalter → Signalleitung → Steuergerät (mit Versorgung) → Motor."],
+        loesung:`Keine Minusversorgung auf PIN T16b/11 bzw. Schalter E40 defekt · Leitungsunterbrechung zwischen T16b/6 und T29a/7 · fehlende Plus- oder Minusversorgung für Steuergerät und Motor · Steuergerät oder Fensterhebermotor defekt` },
+      { nr:"15", frage:"Wie erkennt das Steuergerät, in welche Richtung und wie schnell der Fensterhebermotor bei Betätigung von E40 anlaufen soll?",
+        hinweise:["Im Schalter sind drei Widerstände und ein direkter Kontakt eingezeichnet – es gibt nur <i>eine</i> Signalleitung.","Je nach Schalterstellung fließt der Strom über einen anderen Widerstand → andere Spannung am Pin."],
+        loesung:`Wird E40 betätigt, erhält das Steuergerät auf PIN T29a/7 Masse. Durch den jeweiligen Spannungsabfall am Schalter (drei verschiedene Widerstände, ein direkter Kontakt) erkennt das Steuergerät Bewegungsrichtung und Geschwindigkeit (Spannungscodierung).` },
+      { nr:"16", frage:"Sie messen bei abgezogenem Stecker den Widerstand des Schalters an T16b/6 und T16b/11. Welche qualitativen Ergebnisse erhalten Sie, wenn der Schalter i. O. ist?",
+        hinweise:["In Ruhestellung ist kein Kontakt geschlossen.","Vier Betätigungsstellungen: direkter Kontakt + drei Widerstände."],
+        loesung:`In Neutralstellung ∞ Ω; bei Betätigung 0 Ω und drei verschiedene Ω-Werte.` },
+      { nr:"17/18", frage:"Welches Bauteil ist für die Verriegelung der Fahrertür zuständig und über welche Leitungen wird es vom Steuergerät angesteuert (PIN, Farbe)?",
+        hinweise:["In F220 (Schließeinheit) sitzt ein Motor (M).","Die beiden Leitungen des Motors gehen zum T29a – lies die Farbcodes sw/bl und sw/gr."],
+        loesung:`17: Der Motor in der Schließeinheit F220.<br>18: PIN T29a/1 (schwarz/blau) und PIN T29a/11 (schwarz/grau).` },
+      { nr:"19", frage:"Beschreiben Sie die Überprüfung der Stromversorgung des Steuergerätes (Tabelle).",
+        hinweise:["Plusversorgung: rot an Plus-PIN des Steuergerätes, schwarz an sichere Masse (Kl. 31).","Minusversorgung: rot wieder an Plus-PIN, schwarz an den Masse-PIN des Steuergerätes."],
+        loesung:`<div class="tablewrap"><table><tr><th>Prüfung</th><th>rot</th><th>schwarz</th><th>Ist</th><th>Soll</th></tr>
+<tr><td>Plusversorgung</td><td>T29a/20</td><td>Kl. 31</td><td>12 V</td><td>12 V</td></tr>
+<tr><td>Minusversorgung</td><td>T29a/20</td><td>T29a/10</td><td>12 V</td><td>12 V</td></tr></table></div>` },
+      { nr:"20", frage:"Bei der zweiten Messung zeigt das Messgerät beim Bewegen der Tür abwechselnd 0 V und 12 V. Welcher Fehler liegt vor?",
+        hinweise:["Die zweite Messung prüft die Masse des Steuergeräts. Die Leitung läuft durch den Türübergang …"],
+        loesung:`Zeitweise keine Masseverbindung des Steuergeräts durch Kabelbruch (im Türübergang).` },
+      { nr:"21", frage:"Welche Möglichkeiten haben Sie, den Schaden zu beheben?",
+        hinweise:["Reparieren, ganz ersetzen – oder eine Ersatzleitung legen."],
+        loesung:`Leitung reparieren, kompletten Kabelstrang ersetzen oder neue Masseleitung zwischen T10l/5 (Steckverbindung) und J386 einziehen.` }
+    ]}
+  ]
+}
+,{
+  id: "lf9-fensterheber",
+  kapitel: "Lernfeld 9 – Komfort- und Sicherheitssysteme",
+  titel: "Fensterheber",
+  seiten: "Arbeitsblätter LF 9 · S. 22–23 (Blatt 1–2)",
+  situation: "Das elektrisch betätigte Fenster auf der Beifahrerseite lässt sich nicht schließen. Der Kunde berichtet, dass das Fenster beim Hochfahren, bevor es geschlossen ist, kurz stehen bleibt und dann wieder ganz nach unten fährt.",
+  bloecke: [
+    { titel: "Blatt 1 – Einklemmschutz und Ansteuerung", simkfz:[["K67","Fensterheberantrieb mit Seilzug"]], aufgaben: [
+      { nr:"1", frage:"Welches System ist dafür verantwortlich, dass das Fenster vor der Endstellung stehen bleibt und wieder herunterfährt?", ref:"Fachkunde S. 630",
+        hinweise:["Lies den Kasten 74/60 EWG."],
+        loesung:`Der Einklemmschutz mit Umkehrautomatik.` },
+      { nr:"2", frage:"Wozu dient dieses System?",
+        hinweise:["Denke an Kinder, die den Kopf aus dem Fenster strecken."],
+        loesung:`Es soll verhindern, dass beim Hochfahren Körperteile eingeklemmt und Personen verletzt werden.` },
+      { nr:"3", frage:"Was bedeutet Antippautomatik?",
+        hinweise:["Am Bedienschalter: leicht drücken = manuell, vollständig drücken = …"],
+        loesung:`Das vollständige, automatische Hoch- oder Herunterfahren durch einmalige, kurze Betätigung.` },
+      { nr:"4 a", frage:"Wie wird mit der Antippautomatik das automatische Hochfahren eingeleitet?",
+        hinweise:["Welcher Schalter ist für das Beifahrerfenster zuständig (Legende: „vorn rechts, Fahrer“)?"],
+        loesung:`Einmaliges vollständiges Betätigen (bis in die zweite Raststufe) des Bedienschalters E81.` },
+      { nr:"4 b–d", frage:"b) Kennzeichnen Sie die Masseversorgung der Bedieneinheit. c) Zeichnen Sie den Stromverlauf für das automatische Hochfahren des Beifahrerfensters bis zum Türsteuergerät Fahrertür. d) Kennzeichnen Sie den Weg der Information zwischen den beiden Türsteuergeräten.",
+        hinweise:["Masse: T16b/11 (braun) → Klemme 31 (62).","E81 hat eine eigene Signalleitung zum J386 (ge/li) – und J386 hat zwei Leitungen Richtung W64/W65."],
+        loesung:`b) Masse: Kl. 31 (62) → T16b/11 → Bedienfeld<br>c) Masse T16b/11 → Schalter E81 (Stellung „hoch“, vollständig) → T16b/5 → Leitung 0,35 ge/li → T29a/15 am J386<br>d) J386 → T29a/8 und T29a/27 → W64/W65 (CAN-Bus Komfort High/Low) → Türsteuergerät Beifahrerseite` },
+      { nr:"4 e", frage:"Wie erfolgt die Kommunikation zwischen den Türsteuergeräten?",
+        hinweise:["W64 und W65 sind laut Legende …"],
+        loesung:`Über den CAN-Bus Komfort.` }
+    ]},
+    { titel: "Blatt 2 – Hallsensor, Fehlerursache, Anlernen", sim:"fenster", aufgaben: [
+      { nr:"5", frage:"Wie erkennt das System ein Einklemmen?",
+        hinweise:["Wird das Fenster gebremst, dreht der Motor langsamer. Teste es in der Simulation mit „Hindernis“."],
+        loesung:`Der Drehzahlverlauf wird über Drehzahlsensoren (Hallsensoren) überwacht. Nimmt die Drehzahl ungewohnt stark ab, wird „Einklemmen“ festgestellt.` },
+      { nr:"6 a/b", frage:"a) Welche Vorteile bieten Hallsensoren gegenüber Induktivgebern? b) Warum kann mit dem dargestellten Sensor die Drehrichtung erkannt werden?",
+        hinweise:["Ein Induktivgeber braucht eine Mindestdrehzahl, um eine Spannung zu erzeugen.","Zwei Hallzellen nebeneinander liefern zwei zeitversetzte Signale."],
+        loesung:`a) Sie können sehr kleine und langsame Bewegungen ermitteln (Signal unabhängig von der Drehzahl).<br>b) Weil er zwei Hallzellen besitzt – aus der Reihenfolge ihrer Signale ergibt sich die Drehrichtung.` },
+      { nr:"6 c/d", frage:"c) Geben Sie die Drehrichtung an. d) Welche Hallzelle nimmt bei dieser Drehrichtung zuerst eine Veränderung des Magnetfeldes wahr?",
+        hinweise:["Vergleiche die Signale: Welches Signal steigt zuerst an?"],
+        loesung:`c) Drehrichtung links · d) Hallzelle 2` },
+      { nr:"7", frage:"Es ist kein Eintrag im Fehlerspeicher. Warum?",
+        hinweise:["Ist das Zurückfahren ein Fehler – oder genau das, was das System tun soll?"],
+        loesung:`Das „Einklemmen“ ist kein Fehler. Es ist eine Sicherheitsfunktion, die offensichtlich funktioniert.` },
+      { nr:"8", frage:"Die Fensterführung ist verhärtet und im oberen Bereich ausgefranst. Erklären Sie dem Kunden, warum das der Grund für die Beanstandung ist.",
+        hinweise:["Was passiert mit der Motordrehzahl, wenn das Fenster in eine schwergängige Führung läuft?"],
+        loesung:`Erreicht das Fenster den beschädigten Bereich der Fensterführung, nimmt die Drehzahl des Motors so stark ab, dass der Einklemmschutz aktiviert wird.` },
+      { nr:"9", frage:"Nach dem Wechsel der Fensterführung funktioniert die Antippautomatik nicht. a) Was ist zu tun? b) Wozu dienen die Schritte 1b und 2b? c) Welche Folgen hat ein unvollständiger Anlernvorgang?",
+        hinweise:["Lies den Kasten „Anlernen Fensterheber“.","Das Steuergerät muss wissen, wo „ganz oben“ und „ganz unten“ ist."],
+        loesung:`a) Fensterheber neu anlernen.<br>b) Die beiden Endpositionen werden gespeichert; das Fenster wird beim Hochfahren vollständig in die Fensterführung (Dichtung) eingefahren.<br>c) Die Antippautomatik bleibt deaktiviert. (Auch nach Abklemmen der Batterie sind die Anlernwerte gelöscht.)` }
+    ]}
+  ]
+}
+,{
+  id: "lf9-dwa",
+  kapitel: "Lernfeld 9 – Komfort- und Sicherheitssysteme",
+  titel: "Diebstahlwarnanlage (DWA)",
+  seiten: "Arbeitsblätter LF 9 · S. 24–25 (Blatt 1–2)",
+  situation: "Die Funkfernbedienung der Zentralverriegelung eines Mercedes-Benz C 220 T-Modell mit Anhängervorrichtung funktioniert nicht mehr, da die Batterie des Fahrzeugschlüssels entladen ist. Das Fahrzeug ist mit einer Diebstahl-Warnanlage (DWA) ausgestattet.",
+  bloecke: [
+    { titel: "Blatt 1 – Aufbau der DWA", sim:"dwa", aufgaben: [
+      { nr:"1", frage:"Der Fahrer öffnet die Tür mit dem Notschlüssel. Welche Folgen hat das?", ref:"Fachkunde S. 633 · Tabellenbuch S. 508",
+        hinweise:["Die DWA ist noch scharf – das mechanische Öffnen wird als Einbruch gewertet, aber mit kurzer Verzögerung."],
+        loesung:`Die DWA löst nach etwa 15 Sekunden Alarm aus.` },
+      { nr:"2", frage:"Wie kann der Alarm abgeschaltet bzw. die Auslösung verhindert werden?",
+        hinweise:["Im Schlüssel steckt ein Transponder, der auch ohne Batterie funktioniert – wo wird er gelesen?"],
+        loesung:`Der Schlüssel muss in das Zündschloss gesteckt werden, damit die DWA den Transponder im Schlüssel erkennen kann.` },
+      { nr:"3", frage:"Kennzeichnen Sie in der Darstellung die Aktoren der DWA rot und die Sensoren grün.",
+        hinweise:["Aktoren machen Lärm oder Licht.","Sensoren überwachen Türen, Hauben, Scheiben, Innenraum, Neigung und die Anhängersteckdose."],
+        loesung:`<b>Aktoren (rot):</b> H3/1 Alarmsignalsirene, Blinker E1e5, E2e5, E3e1, E4e1<br><b>Sensoren (grün):</b> S17/3–S17/6 Türkontaktschalter, S17/8 Mikroschalter Heckdeckel, S62 Schalter Motorhaube, B33 Neigungsgeber, B39, B39/1, B39/4 Glasbruchsensoren, A26/4 und A26/14 Innenraumschutz, X58 Steckdose Anhängervorrichtung (über N28/1)` },
+      { nr:"4", frage:"Welche Auswirkung hätte bei einem abgeschlossenen Fahrzeug mit Anhänger das Abziehen des 13-poligen Anhängersteckers?",
+        hinweise:["N28/1 Anhängererkennung überwacht die Steckdose – auch ein Anhänger kann gestohlen werden."],
+        loesung:`Durch Herausziehen des Steckers wird ein Alarm ausgelöst.` },
+      { nr:"5", frage:"Warum wird für H3/1 eine Zusatzbatterie benötigt?",
+        hinweise:["Was macht ein Dieb als Erstes unter der Motorhaube?"],
+        loesung:`Damit nach dem Abklemmen der Starterbatterie die Alarmsirene funktionsfähig bleibt.` },
+      { nr:"6", frage:"Wie lange darf eine akustische Alarmdauer sein?",
+        hinweise:["Gesetzliche Vorgabe (StVZO)."],
+        loesung:`Nach StVZO max. 30 Sekunden.` },
+      { nr:"7", frage:"Erklären Sie die Abkürzung SAM.",
+        hinweise:["Signal…- und …modul."],
+        loesung:`Signalerfassungs- und Ansteuermodul.` }
+    ]},
+    { titel: "Blatt 2 – Struktur und Fehlerursache", aufgaben: [
+      { nr:"8", frage:"Markieren Sie das Steuergerät N10/2. Welche Aufgabe hat es?",
+        hinweise:["Im Blockschaltbild laufen fast alle Sensorpfeile in N10/2 hinein."],
+        loesung:`N10/2 (SAM-Fond) erfasst die Signale der DWA-Sensoren und steuert die Blinker und die Sirene an.` },
+      { nr:"9", frage:"Geben Sie mit roten Pfeilen an, wie die Kommunikation zwischen Zündschlüssel und Steuergeräten verläuft, wenn das Fahrzeug erkannt wurde. Mit grünen Pfeilen: Welche weiteren Steuergeräte werden informiert?",
+        hinweise:["Der Schlüssel wird vom EZS (N73) erkannt. Von dort geht es über den CAN zu …","Alle Steuergeräte am CAN-B erfahren, dass die DWA entschärft ist."],
+        loesung:`<b>rot:</b> Zündschlüssel (Transponder) → N73 EZS → CAN → A1 Kombi und N10/2 SAM-Fond (DWA wird entschärft)<br><b>grün:</b> über CAN-B werden weitere Steuergeräte informiert: N69/1 und N69/2 (Türsteuergeräte), N10/1 SAM-vorn, N72/1 OBF, N70 DBE, N28/1 AHV` },
+      { nr:"10", frage:"Über welchen CAN-Bus kommunizieren die Steuergeräte?",
+        hinweise:["Die pinke Doppellinie im Blockschaltbild."],
+        loesung:`Über den CAN-B (Innenraum-CAN).` },
+      { nr:"11/12", frage:"Welche Funktionen werden durch N72/1s7 ermöglicht und für welche Betriebssituationen ist das Ausschalten erforderlich?",
+        hinweise:["Zwei Tasten: Auto mit Abschleppwagen (a) und Auto mit Wellen im Innenraum (b).","Wann würde der Neigungsgeber/die Innenraumüberwachung fälschlich Alarm geben?"],
+        loesung:`11: Abschalten von Abschleppschutz und Innenraumüberwachung.<br>12 a) Abschleppschutz aus: beim Abschleppen des Fahrzeugs oder beim Einstellen in einen Doppelparker.<br>12 b) Innenraumüberwachung aus: wenn Personen oder Tiere im abgeschlossenen Fahrzeug bleiben.` },
+      { nr:"13/14", frage:"Beim Öffnen der Fahrertür mit dem Notschlüssel wird Alarm ausgelöst. Welcher Sensor ist verantwortlich und warum erfolgte die Auslösung?",
+        hinweise:["Fahrertür = vorn links → Legende S17/…","Hat das Fahrzeug eine gültige Zugangsberechtigung erhalten?"],
+        loesung:`13: Der Türkontaktschalter S17/3 (vorn links).<br>14: Die Zugangsberechtigung wurde nicht erkannt.` },
+      { nr:"15/16", frage:"Wie wird das Batteriefach am Schlüssel geöffnet und welche abschließende Tätigkeit hat zu erfolgen?",
+        hinweise:["Schau auf die Fotos: Was wird zuerst aus dem Schlüssel gezogen?"],
+        loesung:`15: Das Batteriefach wird mit dem Notschlüssel aufgehebelt.<br>16: Neue Batterie einlegen und die Fernbedienung betätigen, um die Funktion zu prüfen.` }
+    ]}
+  ]
+}
+,{
+  id: "lf9-schluessel",
+  kapitel: "Lernfeld 9 – Komfort- und Sicherheitssysteme",
+  titel: "Schlüsselcodierung (Wegfahrsperre)",
+  seiten: "Arbeitsblätter LF 9 · S. 26–27 (Blatt 1–2)",
+  situation: "Ein Kunde vermisst seinen Fahrzeugschlüssel. Bei seinem Reserveschlüssel funktionieren Fernbedienung und Komfortzugang nicht mehr. Das Fahrzeug lässt sich mechanisch öffnen. Nach etwa 15 Sekunden ertönt jedoch die Diebstahlwarnanlage.",
+  bloecke: [
+    { titel: "Blatt 1 – Elektronische Wegfahrsperre", sim:"wfs", aufgaben: [
+      { nr:"1", frage:"Wie wird bei einem Schlüssel mit intakter Fernbedienung die Zugangsberechtigung erteilt und die DWA deaktiviert?", ref:"Tabellenbuch S. 508",
+        hinweise:["Funk → Empfänger im Fahrzeug → Steuergerät prüft den Code."],
+        loesung:`Es wird per Funk ein digitaler Signalcode von der Fernbedienung an das Empfängermodul im Fahrzeug gesendet, im Steuergerät entschlüsselt und die Freigabe erteilt.` },
+      { nr:"2", frage:"Wie können Sie das Fahrzeug (ohne Zündschloss) mit dem Reserveschlüssel starten, ohne dass die DWA aktiviert wird?",
+        hinweise:["Schau auf das Bild: „Position der Notspule“. Zeitfenster wie bei der DWA."],
+        loesung:`Nach dem mechanischen Öffnen muss der Schlüssel innerhalb von etwa 15 Sekunden an die Notspule gehalten werden.` },
+      { nr:"3 a", frage:"Benennen Sie die Komponenten der elektronischen Wegfahrsperre (WFS).",
+        hinweise:["Links im Schlüssel, in der Mitte am Zündschloss (mit Spule), rechts das Steuergerät."],
+        loesung:`Schlüssel-Transponder · Transceiver (mit Lesespule) · Steuergerät (WFS/EWS)` },
+      { nr:"3 b", frage:"Wie erfolgt die Energieversorgung des Schlüssels bei entladener Batterie zur Deaktivierung der Wegfahrsperre?",
+        hinweise:["Im Schlüssel steckt eine Spule mit Kondensator. Die Notspule erzeugt ein Magnetfeld …"],
+        loesung:`Der Kondensator im Schlüsseltransponder wird über das Magnetfeld der Notspule induktiv geladen.` },
+      { nr:"3 c", frage:"Beschreiben Sie das Challenge-Response-Verfahren.",
+        hinweise:["Vier Schritte im Bild: 1 Schlüsselcode, 2 Abfragecode, 3 Zugangscode, 4 neuer Schlüsselcode. Spiele es in der Simulation durch."],
+        loesung:`Der Schlüsseltransponder sendet dem Transceiver den Schlüsselcode und erhält einen Abfragecode (Challenge). Daraus berechnet er den Zugangscode und sendet ihn zurück (Response). Das Steuergerät vergleicht – ist er korrekt, wird die Freigabe erteilt und der Schlüssel erhält einen neuen Schlüsselcode.` }
+    ]},
+    { titel: "Blatt 2 – Schlüsselverlust", aufgaben: [
+      { nr:"4", frage:"Warum muss der Transponder neben dem Schlüsselcode auch die Rechenvorschrift (Algorithmus) gespeichert haben?",
+        hinweise:["Aus der Challenge muss im Schlüssel selbst etwas berechnet werden."],
+        loesung:`Zur Berechnung des Zugangscodes.` },
+      { nr:"5", frage:"Warum nutzt es nichts, wenn Unbefugte die Kommunikation abfangen und später erneut senden?",
+        hinweise:["Probiere in der Simulation „Angreifer sendet alten Code“."],
+        loesung:`Jeder Zugangscode ist nur einmal nutzbar und wird immer neu vom Schlüssel berechnet (generiert).` },
+      { nr:"6", frage:"Welche Möglichkeit empfehlen Sie, wenn a) der Schlüssel nur verlegt wurde und ein Diebstahl ausgeschlossen ist, b) der Kunde von einem Schlüsseldiebstahl ausgeht? Begründen Sie. Können die alten Schlüssel weiter verwendet werden?",
+        hinweise:["Lies den Werkstatthinweis: 1. alle verbliebenen Schlüssel neu anlernen, 2. Schließzylinder + Schlüssel ersetzen mit neuer Identität.","Kann man mit dem verlorenen Schlüssel nach Möglichkeit 1 noch die Tür mechanisch öffnen?"],
+        loesung:`<div class="tablewrap"><table><tr><th></th><th>verlegt, kein Diebstahl</th><th>Schlüsseldiebstahl</th></tr>
+<tr><td>Empfehlung</td><td>Ersatzschlüssel bestellen, Ersatzschlüssel und alle verbliebenen Schlüssel anlernen</td><td>Schließzylinder und Schlüssel ersetzen, Vergabe einer neuen Identität</td></tr>
+<tr><td>Begründung</td><td>kostengünstiger und schneller durchführbar</td><td>mit dem gestohlenen Schlüssel kann das Fahrzeug nicht mehr geöffnet werden</td></tr>
+<tr><td>alte Schlüssel?</td><td>Ja, aber nur, wenn sie ebenfalls mit angelernt wurden.</td><td>Nein, nur die mit dem Schließsatz gelieferten und angelernten Schlüssel.</td></tr></table></div>` }
+    ]}
+  ]
+}
+,{
+  id: "lf9-acc",
+  kapitel: "Lernfeld 9 – Komfort- und Sicherheitssysteme",
+  titel: "Geschwindigkeits- und Abstandsregelanlage (ACC)",
+  seiten: "Arbeitsblätter LF 9 · S. 28–30 (Blatt 1–3)",
+  situation: "Ein Kundenfahrzeug wurde beim Einparken durch ein anderes Fahrzeug im Frontbereich beschädigt. Nach den Karosseriearbeiten erhalten Sie den Auftrag, den defekten Sensor der adaptiven Fahrgeschwindigkeitsregelanlage ACC auszutauschen und die Funktion des Systems wieder herzustellen.",
+  bloecke: [
+    { titel: "Blatt 1 – Systeme und Fahrzustände", sim:"acc", aufgaben: [
+      { nr:"1", frage:"a) Was bedeutet die Abkürzung ACC? b) Erklären Sie die Aufgaben des Systems.", ref:"Fachkunde S. 602 · Tabellenbuch S. 503",
+        hinweise:["Englisch: Adaptive … Control.","Zwei Aufgaben: wie ein Tempomat – und zusätzlich an den Verkehr anpassen."],
+        loesung:`a) Adaptive Cruise Control – adaptive Fahrgeschwindigkeitsregelung<br>b) Begrenzen und Halten der Geschwindigkeit; Anpassen der Geschwindigkeit (und des Abstands) an die Verkehrssituation.` },
+      { nr:"2", frage:"Ordnen Sie den Funktionsbeschreibungen die deutschen und englischen Bezeichnungen/Abkürzungen zu.",
+        hinweise:["Steigerung: nur halten → halten + bremsen → Abstand 30–200 km/h → Abstand bis zum Stillstand (Stau).","Stichworte: CC, DCC, ACC, ACC Stop&Go."],
+        loesung:`<div class="tablewrap"><table><tr><th>Funktion</th><th>deutsch</th><th>englisch</th></tr>
+<tr><td>eingestellte Geschwindigkeit wird beibehalten</td><td>Tempomat, Geschwindigkeitsregelanlage</td><td>Cruise Control, CC</td></tr>
+<tr><td>… und bergab wird ggf. gebremst</td><td>Tempomat mit Bremsfunktion</td><td>Dynamic Cruise Control, DCC</td></tr>
+<tr><td>30–200 km/h: Geschwindigkeit und Abstand werden angepasst</td><td>Adaptive Geschwindigkeitsregelung</td><td>Adaptive Cruise Control, ACC</td></tr>
+<tr><td>0–200 km/h, auch im Stau</td><td>Adaptive Geschwindigkeitsregelung mit Stop&amp;Go-Funktion</td><td>ACC Stop&amp;Go, ACCplus</td></tr></table></div>` },
+      { nr:"3", frage:"Beschreiben Sie die Fahrzustände „Freifahrt“ und „Folgefahrt“.",
+        hinweise:["Freifahrt: kein Fahrzeug im Radarkegel. Folgefahrt: Fahrzeug voraus erkannt.","Teste beides in der ACC-Simulation."],
+        loesung:`<b>Freifahrt:</b> Die vorgewählte Wunschgeschwindigkeit wird automatisch gehalten – das System arbeitet wie ein Tempomat.<br><b>Folgefahrt:</b> Der vorgewählte Abstand zum vorausfahrenden Fahrzeug wird durch selbsttätiges Bremsen und Beschleunigen (höchstens bis zur eingestellten Geschwindigkeit) konstant gehalten.` }
+    ]},
+    { titel: "Blatt 2 – Aufbau und Sensorik", aufgaben: [
+      { nr:"4", frage:"Ordnen Sie die Ziffern den Bauteilen im Bild zu.",
+        hinweise:["Ganz vorn (Radarwellen) sitzt der Sensor. 6 gibt es viermal an den Rädern.","Eingriffe: Motor (Motorsteuergerät + Drosselklappe), Bremse (Hydroeinheit), Getriebe."],
+        loesung:`1 Radar-Sensor mit ACC-Steuergerät · 2 Motormanagement-Steuergerät · 3 ABS/ESP-Hydroeinheit (Bremseingriff) · 4 Bedien- und Anzeigeeinheit · 5 Drosselklappensteller · 6 Raddrehzahlsensoren · 7 Getriebesteuergerät` },
+      { nr:"5", frage:"Ordnen Sie die Sensoren (Drehraten-, Querbeschleunigungs-, Lenkwinkel-, Raddrehzahl-, Fahrstufen-, Radarsensor) den Aufgaben zu.",
+        hinweise:["Lies die Spalte „System“ als Tipp: ABS/ESP, ESP, ESP/Servolenkung, Getriebesteuerung, ACC."],
+        loesung:`<div class="tablewrap"><table><tr><th>Sensor</th><th>Aufgabe</th></tr>
+<tr><td>Raddrehzahlsensor</td><td>aktuelle Fahrzeuggeschwindigkeit</td></tr>
+<tr><td>Drehratensensor, Querbeschleunigungssensor</td><td>erkennen die dynamische Kurvenfahrt</td></tr>
+<tr><td>Lenkwinkelsensor</td><td>Stellung der Vorderräder (Fahrwegvorhersage)</td></tr>
+<tr><td>Fahrstufensensor</td><td>gewählte Fahrstufe</td></tr>
+<tr><td>Radarsensor</td><td>Objekterkennung, Relativgeschwindigkeit und Entfernung</td></tr></table></div>` },
+      { nr:"6", frage:"Fehlermeldung „Radarsensor-Kontrolleinheit – kein Signal“. Nennen Sie mögliche Fehlerursachen.",
+        hinweise:["Kein Signal: Leitung, Stecker – oder das Bauteil selbst (Frontschaden!)."],
+        loesung:`Leitungsunterbrechung, Steckverbindung lose, beschädigt oder korrodiert, Radarsensor-Kontrolleinheit beschädigt.` }
+    ]},
+    { titel: "Blatt 3 – Sensor tauschen und einstellen", aufgaben: [
+      { nr:"7", frage:"Warum schreibt der Hersteller vor, zur Montage des Radarsensors ausschließlich neue Halte- und Einstellschrauben zu verwenden?",
+        hinweise:["Lies den Herstellerhinweis Justierung: Schon 1° Abweichung ist zu viel – alte Schrauben haben Spiel."],
+        loesung:`Um eine möglichst hohe Einstellgenauigkeit zu erreichen, dürfen nur neue, spielfreie Einstellschrauben verwendet werden.` },
+      { nr:"8", frage:"Benennen Sie die Teile des Prüfaufbaus und ordnen Sie die Ziffern zu.",
+        hinweise:["An jedem Rad sitzt ein Messkopf (1). Vor dem Fahrzeug steht die Vorrichtung (2) mit Spiegel und Laserpointer."],
+        loesung:`1 Messaufnehmer · 2 Einstellvorrichtung · 3 Laserpointer · 4 Spiegel` },
+      { nr:"9", frage:"Warum schreibt der Hersteller die Verwendung des Achsmessprüfstandes vor?",
+        hinweise:["Rechne in der Simulation: Welche seitliche Abweichung ergibt 1° auf 130 m?"],
+        loesung:`So wird die nötige Genauigkeit erreicht. Die horizontale Abweichung darf nur wenige Winkelminuten betragen, da sonst eine eindeutige Erkennung des vorausfahrenden Fahrzeugs nicht möglich ist (1° ≙ ca. 2,1 m auf 130 m → Nachbarspur!).` },
+      { nr:"10", frage:"Welche abschließenden Arbeiten sind vor der Übergabe an den Kunden noch auszuführen?",
+        hinweise:["Speicher, Verkleidung, Test auf der Straße."],
+        loesung:`Fehlerspeicher zurücksetzen, ggf. Frontverkleidungsteile montieren, Probefahrt durchführen.` }
+    ]}
+  ]
+}
+,{
+  id: "lf9-spurhalte",
+  kapitel: "Lernfeld 9 – Komfort- und Sicherheitssysteme",
+  titel: "Spurhalteassistent",
+  seiten: "Arbeitsblätter LF 9 · S. 31–32 (Blatt 1–2)",
+  situation: "An einem Kundenfahrzeug wurde die Frontscheibe wegen eines Steinschlagschadens getauscht. Bei der Probefahrt funktioniert der Spurhalteassistent nicht mehr. Der Fehlerspeicher zeigt: „Frontkamera – kein Signal“.",
+  bloecke: [
+    { titel: "Blatt 1 – Funktion und Systemübersicht", sim:"spur", aufgaben: [
+      { nr:"1", frage:"a) Welche Aufgabe hat der Spurhalteassistent? b) Nennen Sie die englische und eine weitere deutsche Bezeichnung.", ref:"Fachkunde S. 605 · Tabellenbuch S. 504",
+        hinweise:["Er reagiert, wenn man <i>ohne</i> Blinker über die Linie fährt.","Englisch: Lane …"],
+        loesung:`a) Er warnt den Fahrer bei einem nicht beabsichtigten Spurwechsel auf Schnellstraßen und Autobahnen.<br>b) „Lane Assist“ – „Spurverlassenswarnung“` },
+      { nr:"2", frage:"Wie reagiert das System, wenn es die Gefahr eines unbeabsichtigten Fahrspurverlassens erkannt hat?",
+        hinweise:["Drei Sinne: hören, sehen, fühlen."],
+        loesung:`Z. B. akustisch durch einen Warnton (Piepton, Rattergeräusch), durch ein Warnsymbol im Display, durch Lenkrad- oder Sitzvibrieren.` },
+      { nr:"3", frage:"a) Welche Zusatzfunktion bietet ein „aktiver Spurhalteassistent“? b) Auf welche zwei Systeme greift er dafür zurück und wie?",
+        hinweise:["Aktiv = er greift selbst ein, wenn der Fahrer nicht reagiert.","Man kann ein Fahrzeug über die Lenkung oder über einseitiges Bremsen zurücklenken."],
+        loesung:`a) Reagiert der Fahrer nicht auf das Warnsignal, erzeugt das System eine Lenkbewegung, um das Fahrzeug in der Spur zu halten.<br>b) <b>ESP:</b> Richtungskorrektur durch gezieltes Abbremsen einzelner Räder · <b>elektromechanische Lenkung:</b> erzeugt eine Lenkbewegung, die dem Verlassen der Spur entgegenwirkt.` },
+      { nr:"4", frage:"Welche Bedingungen müssen erfüllt sein, damit das System arbeitet (Geschwindigkeit, Fahrbahnmarkierung, Fahrspurbreite)?",
+        hinweise:["Probiere die Bedingungen in der Simulation aus."],
+        loesung:`Fahrgeschwindigkeit oberhalb der Aktivierungsschwelle (z. B. 60 km/h) · Fahrbahnmarkierung gut erkennbar und eindeutig (keine Baustellenmarkierung) · Fahrspurbreite mindestens 2,3 m bis 2,5 m` },
+      { nr:"5", frage:"Benennen Sie die Bauteile der Systemübersicht und ordnen Sie die Ziffern zu.",
+        hinweise:["1 hat ein Objektiv-Symbol, 2 ein Transistor-Symbol und Kl. 30/31. Im Multifunktionslenkrad: Motor (Vibration) und Taster.","6 verbindet PT-CAN und K-CAN, 7 ist das Kombiinstrument."],
+        loesung:`1 Videokamera · 2 Steuergerät Spurhalteassistent · 3 Vibrationsmotor Lenkrad · 4 Multifunktionslenkrad · 5 Einschalter Spurhalteassistent · 6 Karosserie-Gateway · 7 Kombiinstrument/Statusanzeige` }
+    ]},
+    { titel: "Blatt 2 – Kamera und Kalibrierung", aufgaben: [
+      { nr:"6", frage:"a) An welcher Stelle im Fahrzeug befindet sich die Videokamera? b) Benennen Sie die Bauteile der Kamera.",
+        hinweise:["Sie „schaut“ durch die getauschte Scheibe.","1 Objektiv, 2 trichterförmiges Gehäuse, 3 Stecker."],
+        loesung:`a) In einem Gehäuse hinter der Frontscheibe im Fußbereich des Innenspiegels.<br>b) 1 Kamera(-Objektiv) · 2 Gehäuse mit Streulichtblende · 3 elektrischer Anschluss` },
+      { nr:"7", frage:"Manche Systeme erkennen gelbe Fahrbahnmarkierungen nicht. Woran liegt das?",
+        hinweise:["Vergleiche die beiden Bilder „menschliche Wahrnehmung“ und „Kameradarstellung“ – und den Graustufen-Test in der Simulation."],
+        loesung:`Die Kamera kann nur Graustufen unterscheiden. Gelb wird dann – wie die Fahrbahn – grau dargestellt (zu wenig Kontrast).` },
+      { nr:"8", frage:"Benennen Sie mögliche Fehlerquellen für „Frontkamera – kein Signal“.",
+        hinweise:["Bauteil, Verbindung, Steuergerät."],
+        loesung:`Kamera defekt, Steckverbindung oder Leitung zwischen Kamera und Steuergerät defekt, Steuergerät „Spurhalteassistent“ defekt …` },
+      { nr:"9", frage:"Im Stecker ist ein Kontaktpin abgebrochen. Was ist zu tun?",
+        hinweise:["Bei abgeschirmten Datenleitungen wird nicht einzeln repariert."],
+        loesung:`Das komplette Verbindungskabel einschließlich Stecker ist auszutauschen.` },
+      { nr:"10", frage:"Das Kabel enthält acht Leitungen, die gemeinsam von einem Drahtgeflecht ummantelt und mit Masse verbunden sind. Wozu dient das Drahtgeflecht?",
+        hinweise:["Im Bild heißt es „Abschirmung“. Wogegen schirmt es ab?"],
+        loesung:`Es ist eine Leitungsabschirmung zur Vermeidung von elektromagnetischen Störungen. So wird eine gute Bildsignalqualität sichergestellt.` },
+      { nr:"11", frage:"a) Wie erfolgt die automatische Kalibrierung? b) Wie lange dauert die Kalibrierfahrt? c) Woran erkennt man, dass sie erfolgreich war? d) Was ist zu tun, falls keine Warnbereitschaftsanzeige erfolgt?",
+        hinweise:["Lies den Hinweis aus dem Diagnosetester.","Das Symbol im braunen Kasten zeigt zwei gelbe Fahrbahnlinien."],
+        loesung:`a) Diagnoseschritt „Kalibrierung Frontkamera“ aktivieren, Kalibrierfahrt (Geradeausfahrt) durchführen.<br>b) zwischen 5 min und 20 min<br>c) Das Symbol „Warnbereitschaft“ erscheint im Display.<br>d) Kalibrierfahrt wiederholen oder Kalibrierung in der Werkstatt mit Spezialwerkzeug (wie bei der ACC-Justage) durchführen.` }
+    ]}
+  ]
+}
 /* ---- neue Seiten hier anhängen:  ,{ id:"...", kapitel:"...", titel:"...", ... } ---- */
 ];
+
+
+/* =====================================================================
+   SIMULATIONEN – eigene interaktive Modelle zu einzelnen Abschnitten.
+   Block mit  sim:"id"  -> Knopf „🧪 Simulation“ ; simkfz:[[id,titel]] -> Links zu SimKfz (Europathek)
+   ===================================================================== */
+const fmt = (x, d=1) => Number(x).toLocaleString('de-DE', {minimumFractionDigits:d, maximumFractionDigits:d});
+const lerpTab = (xs, ys, x) => { if (x <= xs[0]) return ys[0]; for (let i=1;i<xs.length;i++){ if (x <= xs[i]) { const t=(x-xs[i-1])/(xs[i]-xs[i-1]); return ys[i-1]+t*(ys[i]-ys[i-1]); } } return ys[ys.length-1]; };
+const visible = el => el.isConnected && el.offsetParent !== null;
+const sstep = x => { x=Math.max(0,Math.min(1,x)); return x*x*(3-2*x); };
+
+const SIMS = {
+
+/* ---------- Airbag: Zeitablauf + Rechner ---------- */
+airbag: { titel: "Zeitlicher Ablauf eines Frontcrashs (50 km/h)", init(el){
+  el.innerHTML = `
+  <p class="simnote">Schieb die Zeit oder starte die Zeitlupe. Vergleiche die Vorverlagerung mit und ohne Gurtstraffer.</p>
+  <svg viewBox="0 0 520 170" class="simsvg" aria-label="Crash-Animation">
+    <rect x="470" y="20" width="18" height="125" fill="var(--muted)" opacity=".5"/>
+    <g id="ab-car"><rect id="ab-body" x="40" y="70" width="400" height="60" rx="14" fill="var(--chip)" stroke="var(--line)" stroke-width="2"/>
+      <rect x="150" y="45" width="190" height="40" rx="10" fill="var(--chip)" stroke="var(--line)" stroke-width="2"/>
+      <circle cx="110" cy="135" r="16" fill="var(--ink)"/><circle cx="370" cy="135" r="16" fill="var(--ink)" id="ab-wheel"/>
+      <rect x="300" y="60" width="8" height="40" fill="var(--muted)"/>
+      <ellipse id="ab-bag" cx="290" cy="70" rx="0" ry="0" fill="#f3f3f3" stroke="var(--muted)"/>
+      <g id="ab-dummy"><circle id="ab-head" cx="235" cy="58" r="11" fill="#e8b04a"/><line id="ab-torso" x1="225" y1="68" x2="215" y2="105" stroke="#e8b04a" stroke-width="10" stroke-linecap="round"/></g>
+      <line id="ab-belt" x1="205" y1="62" x2="228" y2="102" stroke="var(--blue)" stroke-width="3"/>
+    </g>
+  </svg>
+  <div class="simrow"><label>Zeit t = <b id="ab-tv">0</b> ms</label><input type="range" id="ab-t" min="0" max="150" value="0" step="1">
+    <button class="btn" id="ab-play">▶ Zeitlupe</button>
+    <label class="chk"><input type="checkbox" id="ab-gs" checked> mit Gurtstraffer</label></div>
+  <div class="simout" id="ab-phase"></div>
+  <canvas id="ab-cv" width="520" height="170" class="simcv"></canvas>
+  <div class="simlegend"><span style="color:var(--ink)">━ v in km/h</span> <span style="color:var(--red)">┅ Vorverlagerung ohne</span> <span style="color:var(--sol-b)">━ Vorverlagerung mit Rückhaltesystem</span></div>
+  <h4>Rechner (Aufgabe 19 c/d)</h4>
+  <div class="simgrid">
+    <label>v<sub>0</sub> in km/h <input type="number" id="ab-v" value="50" step="1"></label>
+    <label>Crashdauer t in ms <input type="number" id="ab-tc" value="150" step="5"></label>
+    <label>Masse m in kg <input type="number" id="ab-m" value="75" step="1"></label></div>
+  <div class="simout" id="ab-res"></div>`;
+  const $ = id => el.querySelector('#'+id);
+  const T=150, v=t=>50*0.5*(1+Math.cos(Math.PI*Math.min(t,T)/T)), sOhne=t=>80*sstep((t-10)/115), sMit=t=>20*sstep((t-15)/75);
+  const phase = t => t<15?"Unfallbeginn: Crashsensoren erfassen die Verzögerung, das Steuergerät wertet aus.":
+    t<30?"ca. 15 ms: Zündung von Gurtstraffer und Airbag.":t<50?"Airbag entfaltet sich, der Gurt ist gestrafft.":
+    t<80?"ca. 50 ms: Airbag vollständig entfaltet.":t<100?"80–100 ms: Eintauchphase – der Insasse taucht in den Airbag, Gas entweicht.":
+    "bis ca. 150 ms: Fahrzeug steht – Unfallende.";
+  const cv=$('ab-cv'), cx=cv.getContext('2d');
+  function draw(t){
+    $('ab-tv').textContent=t; $('ab-phase').innerHTML=`<b>${t} ms:</b> ${phase(t)} · v = ${fmt(v(t),0)} km/h`;
+    const crush = 60*sstep(t/90);
+    $('ab-body').setAttribute('width', 400-crush*0);
+    $('ab-car').setAttribute('transform', `translate(${Math.min(30,30*sstep(t/30))-crush*0.2},0)`);
+    $('ab-body').setAttribute('width', 400 - crush);
+    const gs=$('ab-gs').checked, s=gs? sMit(t): sOhne(t), dx=s*0.9;
+    $('ab-head').setAttribute('cx', 235+dx); $('ab-torso').setAttribute('x1',225+dx*0.8);
+    $('ab-belt').setAttribute('x2', 228+(gs?dx*0.6:dx*0.9));
+    const bag = t<15?0: t<50? (t-15)/35 : t<80?1: Math.max(0.55, 1-(t-80)/120);
+    $('ab-bag').setAttribute('rx', 38*bag); $('ab-bag').setAttribute('ry', 30*bag); $('ab-bag').setAttribute('cx', 292-26*bag);
+    const W=cv.width,H=cv.height,px=x=>35+x/150*(W-50),py=(y,m)=>H-22-y/m*(H-40);
+    cx.clearRect(0,0,W,H); cx.font='11px system-ui'; cx.fillStyle=getComputedStyle(el).getPropertyValue('--muted')||'#888';
+    cx.strokeStyle='rgba(128,128,128,.35)'; cx.lineWidth=1;
+    for(let x=0;x<=150;x+=30){cx.beginPath();cx.moveTo(px(x),12);cx.lineTo(px(x),H-22);cx.stroke();cx.fillText(x+'',px(x)-6,H-8);}
+    cx.fillText('ms',W-18,H-8);
+    const line=(f,m,col,dash)=>{cx.beginPath();cx.setLineDash(dash||[]);cx.strokeStyle=col;cx.lineWidth=2;for(let x=0;x<=150;x+=2){const y=py(f(x),m);x?cx.lineTo(px(x),y):cx.moveTo(px(x),y);}cx.stroke();cx.setLineDash([]);};
+    const css=getComputedStyle(document.body);
+    line(v,55,css.getPropertyValue('--ink'));line(sOhne,100,css.getPropertyValue('--red'),[6,4]);line(sMit,100,css.getPropertyValue('--sol-b'));
+    cx.strokeStyle=css.getPropertyValue('--blue');cx.lineWidth=2;cx.beginPath();cx.moveTo(px(t),12);cx.lineTo(px(t),H-22);cx.stroke();
+    [[15,'Zündung'],[50,'Airbag voll']].forEach(([x,l])=>{cx.fillStyle=css.getPropertyValue('--accent-d');cx.fillText(l,px(x)+3,22);cx.fillRect(px(x)-1,12,2,8);});
+    cx.fillStyle=css.getPropertyValue('--ink');cx.fillText(`ohne: ${fmt(sOhne(t),0)} cm · mit: ${fmt(sMit(t),0)} cm`,W-190,22);
+  }
+  let timer=null;
+  $('ab-t').oninput=e=>draw(+e.target.value); $('ab-gs').onchange=()=>draw(+$('ab-t').value);
+  $('ab-play').onclick=()=>{ if(timer){clearInterval(timer);timer=null;$('ab-play').textContent='▶ Zeitlupe';return;}
+    let t=+$('ab-t').value; if(t>=150)t=0; $('ab-play').textContent='⏸ Pause';
+    timer=setInterval(()=>{ if(!visible(el)){clearInterval(timer);timer=null;return;} t+=1; $('ab-t').value=t; draw(t); if(t>=150){clearInterval(timer);timer=null;$('ab-play').textContent='▶ Zeitlupe';} },40); };
+  const calc=()=>{ const v0=+$('ab-v').value/3.6, tc=+$('ab-tc').value/1000, m=+$('ab-m').value; if(!(tc>0)) return;
+    const a=v0/tc; $('ab-res').innerHTML=`v = ${fmt(v0,2)} m/s · a = v / t = <b>${fmt(a,1)} m/s²</b> ≈ <b>${fmt(a/9.81,1)} g</b> · F = m · a = <b>${fmt(m*a,0)} N</b>`; };
+  ['ab-v','ab-tc','ab-m'].forEach(i=>$(i).oninput=calc); calc(); draw(0);
+}},
+
+/* ---------- Kältemittelkreislauf + Dampfdruckkurve + Kompressor-Rechner ---------- */
+kreislauf: { titel: "Kältemittelkreislauf, Dampfdruckkurve R134a, Kompressor-Rechner", init(el){
+  const Z = {
+    A:{n:"Zone A – Saugleitung (Verdampfer → Kompressor)",z:"gasförmig",p:"ca. 1,2 bar",t:"ca. −3 °C",d:"Niederdruck. Das Gas ist leicht überhitzt – so kommt garantiert kein flüssiges Kältemittel in den Kompressor."},
+    B:{n:"Zone B – Druckleitung (Kompressor → Kondensator)",z:"gasförmig",p:"ca. 14 bar",t:"bis 65 °C",d:"Hochdruck. Der Kompressor hat das Gas verdichtet – dabei wird es heiß."},
+    C:{n:"Zone C – Flüssigkeitsleitung (Kondensator → Trockner → Expansionsventil)",z:"flüssig",p:"ca. 14 bar",t:"ca. 55 °C",d:"Hochdruck. Im Kondensator hat das Kältemittel Wärme an die Außenluft abgegeben und ist kondensiert."},
+    D:{n:"Zone D – nach dem Expansionsventil (Verdampfer)",z:"gasförmig (verdampft)",p:"ca. 1,3 bar",t:"ca. −7 °C",d:"Niederdruck. Durch die Druckabsenkung siedet das Kältemittel bei tiefer Temperatur und nimmt im Verdampfer Wärme aus der Innenraumluft auf."}};
+  const B = {
+    "Kompressor":"verdichtet das gasförmige Kältemittel (Antrieb über Riemen und Magnetkupplung) – Grenze Niederdruck → Hochdruck.",
+    "Kondensator":"gibt Wärme an die Außenluft ab (Zusatzlüfter), das Kältemittel wird flüssig.",
+    "Trockner":"Flüssigkeitsbehälter mit Trockner: speichert Kältemittel, bindet Feuchtigkeit, filtert; Druckschalter sitzt hier in der Hochdruckleitung.",
+    "Expansionsventil":"spritzt Kältemittel geregelt in den Verdampfer ein und senkt den Druck – Grenze Hochdruck → Niederdruck.",
+    "Verdampfer":"Kältemittel verdampft und entzieht der Luft Wärme und Feuchtigkeit (Gebläse bläst durch)."};
+  el.innerHTML = `
+  <p class="simnote">Klick auf eine Zone (A–D) oder ein Bauteil. Rot = Hochdruck, blau = Niederdruck.</p>
+  <svg viewBox="0 0 520 260" class="simsvg kl">
+    <path class="flow hd" d="M95 200 L95 60"/><path class="flow hd" d="M95 60 L300 60 L430 60 L430 130"/>
+    <path class="flow nd" d="M430 160 L430 200 L330 200"/><path class="flow nd" d="M250 200 L95 200"/>
+    <g class="zone" data-z="B"><circle cx="70" cy="130" r="15"/><text x="70" y="135">B</text></g>
+    <g class="zone" data-z="C"><circle cx="360" cy="38" r="15"/><text x="360" y="43">C</text></g>
+    <g class="zone" data-z="D"><circle cx="455" cy="190" r="15"/><text x="455" y="195">D</text></g>
+    <g class="zone" data-z="A"><circle cx="170" cy="225" r="15"/><text x="170" y="230">A</text></g>
+    <g class="bt" data-b="Kompressor"><rect x="60" y="180" width="70" height="40" rx="8"/><text x="95" y="205">Kompressor</text></g>
+    <g class="bt" data-b="Kondensator"><rect x="140" y="40" width="120" height="40" rx="6"/><text x="200" y="65">Kondensator</text></g>
+    <g class="bt" data-b="Trockner"><rect x="280" y="45" width="50" height="30" rx="6"/><text x="305" y="64">Trockner</text></g>
+    <g class="bt" data-b="Expansionsventil"><rect x="405" y="125" width="50" height="40" rx="6"/><text x="430" y="149">EV</text></g>
+    <g class="bt" data-b="Verdampfer"><rect x="250" y="180" width="80" height="40" rx="6"/><text x="290" y="205">Verdampfer</text></g>
+    <text x="200" y="100" class="lbl">⇧ Wärme an Außenluft</text><text x="290" y="245" class="lbl">⇩ Wärme aus Innenraumluft</text>
+  </svg>
+  <div class="simout" id="kl-info">Wähle eine Zone oder ein Bauteil.</div>
+  <h4>Dampfdruckkurve R134a</h4>
+  <div class="simrow"><label>Temperatur <b id="kl-tv">0</b> °C</label><input type="range" id="kl-t" min="-20" max="70" value="-7"></div>
+  <div class="simout" id="kl-p"></div>
+  <p class="simnote">Merke: Je höher der Druck, desto höher die Siede- bzw. Kondensationstemperatur. Deshalb verdampft das Kältemittel im Niederdruck bei ca. −7 °C und kondensiert im Hochdruck bei ca. 55 °C.</p>
+  <h4>Rechner Kompressorantrieb (Aufgabe 11)</h4>
+  <div class="simgrid">
+    <label>P<sub>Kompressor</sub> in W <input type="number" id="kl-pk" value="705"></label>
+    <label>η<sub>Motor</sub> in % <input type="number" id="kl-em" value="30"></label>
+    <label>η<sub>Riementrieb</sub> in % <input type="number" id="kl-er" value="97"></label>
+    <label>H<sub>u</sub> in kJ/kg <input type="number" id="kl-hu" value="42700"></label>
+    <label>ρ in kg/dm³ <input type="number" id="kl-rho" value="0.74" step="0.01"></label></div>
+  <div class="simout" id="kl-res"></div>`;
+  const $=id=>el.querySelector('#'+id);
+  el.querySelectorAll('.zone').forEach(g=>g.onclick=()=>{const z=Z[g.dataset.z]; el.querySelectorAll('.zone,.bt').forEach(x=>x.classList.remove('on')); g.classList.add('on');
+    $('kl-info').innerHTML=`<b>${z.n}</b><br>Zustand: <b>${z.z}</b> · Druck: <b>${z.p}</b> · Temperatur: <b>${z.t}</b><br>${z.d}`;});
+  el.querySelectorAll('.bt').forEach(g=>g.onclick=()=>{el.querySelectorAll('.zone,.bt').forEach(x=>x.classList.remove('on')); g.classList.add('on');
+    $('kl-info').innerHTML=`<b>${g.dataset.b}:</b> ${B[g.dataset.b]}`;});
+  const TT=[-20,-10,0,10,20,30,40,50,60,70], PA=[1.33,2.01,2.93,4.15,5.72,7.70,10.17,13.18,16.82,21.17];
+  const showP=()=>{const t=+$('kl-t').value, pa=lerpTab(TT,PA,t); $('kl-tv').textContent=t;
+    $('kl-p').innerHTML=`Sättigungsdruck: <b>${fmt(pa,2)} bar absolut</b> ≙ <b>${fmt(pa-1,2)} bar Überdruck</b> (Manometeranzeige)`;};
+  $('kl-t').oninput=showP; showP();
+  const calc=()=>{const pk=+$('kl-pk').value, eg=(+$('kl-em').value/100)*(+$('kl-er').value/100), hu=+$('kl-hu').value, rho=+$('kl-rho').value;
+    if(!(eg>0&&hu>0&&rho>0))return; const pkr=pk/eg, kgh=pkr/1000*3600/hu, lh=kgh/rho;
+    $('kl-res').innerHTML=`η<sub>ges</sub> = ${fmt(eg,3)} · P<sub>Kr</sub> = ${fmt(pk,0)} W : ${fmt(eg,3)} = <b>${fmt(pkr,1)} W</b><br>
+     Energie je Stunde: ${fmt(pkr/1000*3600,0)} kJ → ${fmt(kgh,3)} kg/h → V̇<sub>K</sub> = <b>${fmt(lh,2)} l/h</b>`;};
+  ['kl-pk','kl-em','kl-er','kl-hu','kl-rho'].forEach(i=>$(i).oninput=calc); calc();
+}},
+
+/* ---------- Manometer-Diagnose ---------- */
+manometer: { titel: "Manometer-Diagnose (Hoch- und Niederdruck)", init(el){
+  el.innerHTML = `
+  <p class="simnote">Stelle Außentemperatur und die abgelesenen Drücke ein. Die Simulation zeigt die Sollbereiche aus dem Diagramm und die passende Zeile der Diagnosetabelle.</p>
+  <div class="gauges"><svg viewBox="0 0 120 120" id="mn-g1"></svg><svg viewBox="0 0 120 120" id="mn-g2"></svg></div>
+  <div class="simgrid">
+    <label>Außentemperatur <b id="mn-tv"></b> °C<input type="range" id="mn-t" min="15" max="37" value="20"></label>
+    <label>Niederdruck <b id="mn-ndv"></b> bar<input type="range" id="mn-nd" min="0" max="3" step="0.1" value="0.9"></label>
+    <label>Hochdruck <b id="mn-hdv"></b> bar<input type="range" id="mn-hd" min="0" max="25" step="0.5" value="10"></label></div>
+  <div class="simrow"><button class="btn" data-f="20,0.2,5">Fall Opel Omega</button><button class="btn" data-f="20,0.9,10">intakte Anlage</button>
+    <button class="btn" data-f="30,1.9,22">Fall X</button><button class="btn" data-f="25,0.3,13">Fall Y</button></div>
+  <div class="simout" id="mn-out"></div>`;
+  const $=id=>el.querySelector('#'+id);
+  const T=[15,20,25,30,35,37], ndL=[0.6,0.6,0.7,0.85,1.05,1.2], ndH=[1.0,1.2,1.3,1.45,1.8,2.2], hdL=[6.5,7,8.5,10,13,15], hdH=[12.5,14,16,18.5,22,24.5];
+  function gauge(svg,val,max,lo,hi,col,name){
+    const ang=v=>(-225+270*Math.min(v,max)/max)*Math.PI/180, P=(r,a)=>[60+r*Math.cos(a),60+r*Math.sin(a)];
+    const arc=(a0,a1,r)=>{const [x0,y0]=P(r,a0),[x1,y1]=P(r,a1);return `M${x0} ${y0} A${r} ${r} 0 ${a1-a0>Math.PI?1:0} 1 ${x1} ${y1}`;};
+    let ticks=''; for(let i=0;i<=5;i++){const v=max*i/5,[x,y]=P(38,ang(v));ticks+=`<text x="${x}" y="${y+3}" class="gt">${fmt(v,max<5?1:0)}</text>`;}
+    const [nx,ny]=P(44,ang(val));
+    svg.innerHTML=`<circle cx="60" cy="60" r="56" fill="var(--card)" stroke="${col}" stroke-width="5"/>
+      <path d="${arc(ang(0),ang(max),48)}" stroke="var(--line)" stroke-width="6" fill="none"/>
+      <path d="${arc(ang(lo),ang(hi),48)}" stroke="var(--sol-b)" stroke-width="6" fill="none"/>${ticks}
+      <line x1="60" y1="60" x2="${nx}" y2="${ny}" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/><circle cx="60" cy="60" r="4" fill="var(--ink)"/>
+      <text x="60" y="92" class="gn" fill="${col}">${name}</text><text x="60" y="106" class="gt">${fmt(val,1)} bar</text>`;}
+  function upd(){
+    const t=+$('mn-t').value, nd=+$('mn-nd').value, hd=+$('mn-hd').value;
+    const l1=lerpTab(T,ndL,t),h1=lerpTab(T,ndH,t),l2=lerpTab(T,hdL,t),h2=lerpTab(T,hdH,t);
+    $('mn-tv').textContent=t; $('mn-ndv').textContent=fmt(nd,1); $('mn-hdv').textContent=fmt(hd,1);
+    gauge($('mn-g1'),nd,3,l1,h1,'var(--blue)','LO'); gauge($('mn-g2'),hd,25,l2,h2,'var(--red)','HI');
+    const st=(v,l,h)=>v<l?'niedrig':v>h?'hoch':'normal', sN=st(nd,l1,h1), sH=st(hd,l2,h2);
+    let diag;
+    if(sN==='normal'&&sH==='normal') diag='Beide Drücke im Sollbereich – Kältemittelkreislauf i. O.';
+    else if(sN==='niedrig'&&sH==='niedrig') diag='<b>Zu wenig Kältemittel</b> im System oder <b>Magnetkupplung</b> des Kompressors schließt nicht/unvollständig.';
+    else if(sN==='niedrig'&&sH==='hoch') diag='Expansionsventil verstopft, Filter im Flüssigkeitsbehälter verstopft, Querschnittsverengung in der Hochdruckleitung, Rohrleitung im Kondensator verstopft.';
+    else if(sN==='niedrig') diag='Hochdruck normal, Niederdruck zu niedrig: zwei Tabellenzeilen möglich – Verstopfung (EV, Filter, Leitung) <i>oder</i> zu wenig Kältemittel/Magnetkupplung. Weiter eingrenzen!';
+    else if(sN==='hoch'&&sH==='hoch') diag='<b>Zu viel Kältemittel</b>, Kondensator verschmutzt (wenig Luftdurchsatz), Motorlüfter/Zusatzlüfter ausgefallen.';
+    else if(sN==='hoch') diag='Expansionsventil defekt (spritzt zu viel ein) oder Kompressor defekt (schlechte Kompression).';
+    else diag='Kein eindeutiger Fall der Diagnosetabelle – weitere Prüfung (z. B. Kondensator, Lüfter, Druckschalter).';
+    $('mn-out').innerHTML=`Soll bei ${t} °C: ND ${fmt(l1,1)}–${fmt(h1,1)} bar, HD ${fmt(l2,1)}–${fmt(h2,1)} bar<br>
+      Niederdruck <b>${sN}</b>, Hochdruck <b>${sH}</b><br>➜ ${diag}`;}
+  ['mn-t','mn-nd','mn-hd'].forEach(i=>$(i).oninput=upd);
+  el.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{const [t,n,h]=b.dataset.f.split(',');$('mn-t').value=t;$('mn-nd').value=n;$('mn-hd').value=h;upd();});
+  upd();
+}},
+
+/* ---------- Klimaservice-Rechner ---------- */
+klimaservice: { titel: "Klimaservice-Rechner (Vakuum, Füllung, Verlust, Siedepunkt Wasser)", init(el){
+  el.innerHTML = `
+  <h4>Eingaben am Servicegerät</h4>
+  <div class="simgrid"><label>Füllmenge Aufkleber in g <input type="number" id="ks-f" value="620"></label>
+    <label>Toleranz ± in g <input type="number" id="ks-tol" value="20"></label></div>
+  <div class="simout" id="ks-a"></div>
+  <h4>Kältemittelverlust</h4>
+  <div class="simgrid"><label>eingefüllt beim letzten Service in g <input type="number" id="ks-e" value="640"></label>
+    <label>jetzt zurückgewonnen in g <input type="number" id="ks-r" value="460"></label>
+    <label>Jahre seit letztem Service <input type="number" id="ks-j" value="5"></label></div>
+  <div class="simout" id="ks-b"></div>
+  <h4>Warum Vakuum? Siedetemperatur von Wasser</h4>
+  <div class="simrow"><label>Druck <b id="ks-pv"></b> mbar</label><input type="range" id="ks-p" min="0" max="3" step="0.01" value="1"></div>
+  <div class="simout" id="ks-c"></div>`;
+  const $=id=>el.querySelector('#'+id);
+  const a=()=>{const f=+$('ks-f').value+ +$('ks-tol').value; $('ks-a').innerHTML=`B Füllung (maximale Herstellermenge): <b>${fmt(f,0)} g</b> · A Vakuumzeit: 60 min/kg · ${fmt(f/1000,2)} kg = <b>${fmt(60*f/1000,0)} min</b> (mind. 20 min Unterdruck halten = Dichtheitsprüfung)`;};
+  const b=()=>{const e=+$('ks-e').value,r=+$('ks-r').value,j=+$('ks-j').value; if(!(e>0))return; const v=e-r,p=v/e*100,pj=j>0?p/j:p;
+    $('ks-b').innerHTML=`Verlust: ${fmt(v,0)} g = <b>${fmt(p,1)} %</b> → ${fmt(pj,1)} % pro Jahr · ${pj<=10?'✔ normal (bis ca. 10 % pro Jahr)':'✗ zu hoch – Anlage vermutlich undicht: Lecksuche (Tracer/UV, Formiergas), <b>nicht</b> einfach befüllen!'}`;};
+  const c=()=>{const mb=Math.pow(10,+$('ks-p').value), mm=mb*0.750062, T=1730.63/(8.07131-Math.log10(mm))-233.426;
+    $('ks-pv').textContent=fmt(mb,mb<10?1:0); $('ks-c').innerHTML=`Wasser siedet bei <b>${fmt(T,1)} °C</b>${mb<=12?' → verdampft schon bei Raumtemperatur und wird abgesaugt ✔':''}`;};
+  ['ks-f','ks-tol'].forEach(i=>$(i).oninput=a); ['ks-e','ks-r','ks-j'].forEach(i=>$(i).oninput=b); $('ks-p').oninput=c; a();b();c();
+}},
+
+/* ---------- Zentralverriegelung: Mikroschalter + Fehlermatrix ---------- */
+zv: { titel: "Mikroschalter A/B und Fehlermatrix", init(el){
+  const SP=["Strom","CAN","Tür-SG","Zentral-SG","Fernbed.","Schließeinh."];
+  const ROWS=[["Nur mit Schlüssel ver-/entriegelbar, alle Türen öffnen gleichzeitig","++++-+"],
+    ["Fahrertür überhaupt nicht sperrbar, andere ok, Fenster öffnet","++-++-"],
+    ["Alle Türen außer Beifahrertür sperren per Funk, Tür mit Schlüssel öffnbar","+-++++"],
+    ["Beifahrertür nicht entriegelbar, Fensterheber geht nicht","-+-+++"],
+    ["Türen nur einzeln mit dem Schlüssel zu öffnen","+++-++"]];
+  el.innerHTML = `
+  <p class="simnote">Dreh den Schlüssel und beobachte die Schalter A und B.</p>
+  <div class="zvbox"><svg viewBox="0 0 260 120" class="simsvg" id="zv-svg"></svg>
+  <div class="simrow"><button class="btn" data-k="-1">⟲ entriegeln</button><button class="btn" data-k="0">neutral</button><button class="btn" data-k="1">verriegeln ⟳</button></div>
+  <div class="simout" id="zv-out"></div></div>
+  <h4>Fehlermatrix (Aufgabe 7) – Felder anklicken: ? → + → −</h4>
+  <div class="tablewrap"><table class="matrix" id="zv-m"><tr><th>Fehlerbeschreibung</th>${SP.map(s=>`<th>${s}</th>`).join('')}</tr>
+  ${ROWS.map((r,i)=>`<tr><td>${r[0]}</td>${SP.map((_,j)=>`<td><button class="cell" data-r="${i}" data-c="${j}">?</button></td>`).join('')}</tr>`).join('')}</table></div>
+  <div class="simrow"><button class="btn sol" id="zv-chk">Prüfen</button><button class="btn" id="zv-res">Zurücksetzen</button></div>
+  <div class="simout" id="zv-mo"></div>`;
+  const $=id=>el.querySelector('#'+id);
+  function key(k){
+    const A=k===-1, Bs=k===1, sw=(x,y,on,l)=>`<g transform="translate(${x},${y})"><circle cx="0" cy="0" r="4" fill="var(--ink)"/><circle cx="40" cy="0" r="4" fill="var(--ink)"/>
+      <line x1="0" y1="0" x2="${on?40:36}" y2="${on?0:-16}" stroke="${on?'var(--sol-b)':'var(--ink)'}" stroke-width="4" stroke-linecap="round"/>
+      <text x="20" y="22" class="gn" fill="var(--ink)">${l}: ${on?'geschlossen':'geöffnet'}</text></g>`;
+    $('zv-svg').innerHTML=`<g transform="translate(55,55) rotate(${k*35})"><circle r="34" fill="var(--chip)" stroke="var(--line)" stroke-width="3"/><rect x="-6" y="-26" width="12" height="52" rx="3" fill="var(--ink)"/></g>
+      ${sw(140,35,A,'A')}${sw(140,85,Bs,'B')}`;
+    const st=k===-1?'entriegeln':k===1?'verriegeln':'neutral';
+    $('zv-out').innerHTML=`Schlüsselstellung: <b>${st}</b> · A ${A?'geschlossen':'geöffnet'}, B ${Bs?'geschlossen':'geöffnet'} → Steuergerät erkennt „${st}“`+
+      (k? ' → Tür-SG meldet über CAN an das Zentral-SG, alle Türen werden '+(k>0?'verriegelt (Komfortschließung: Fenster, Schiebedach zu, DWA scharf, Innenlicht aus)':'entriegelt'):'');}
+  el.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>key(+b.dataset.k)); key(0);
+  el.querySelectorAll('.cell').forEach(c=>c.onclick=()=>{c.textContent={'?':'+','+':'−','−':'?'}[c.textContent];c.className='cell';});
+  $('zv-chk').onclick=()=>{let ok=0,n=0,open=0; el.querySelectorAll('.cell').forEach(c=>{const soll=ROWS[c.dataset.r][1][c.dataset.c]==='+'?'+':'−';n++;
+    if(c.textContent==='?'){open++;c.className='cell';} else if(c.textContent===soll){ok++;c.className='cell ok';} else c.className='cell bad';});
+    $('zv-mo').innerHTML=`${ok} von ${n} richtig${open?` · ${open} noch offen`:''}${ok===n?' – super! 🎉':''}`;};
+  $('zv-res').onclick=()=>{el.querySelectorAll('.cell').forEach(c=>{c.textContent='?';c.className='cell';});$('zv-mo').textContent='';};
+}},
+
+/* ---------- Fensterheber: Einklemmschutz + Hallsignale + Anlernen ---------- */
+fenster: { titel: "Fensterheber mit Einklemmschutz und Hallsensor", init(el){
+  el.innerHTML = `
+  <p class="simnote">Fahr das Fenster hoch. Schalte ein Hindernis oder eine verhärtete Fensterführung zu und beobachte Drehzahl und Hallsignale.</p>
+  <div class="fhwrap"><svg viewBox="0 0 160 170" class="fhsvg"><path d="M10 160 L10 70 Q14 18 70 12 L150 12 L150 160 Z" fill="var(--chip)" stroke="var(--line)" stroke-width="3"/>
+    <clipPath id="fh-clip"><path d="M18 150 L18 72 Q22 26 72 20 L142 20 L142 150 Z"/></clipPath>
+    <g clip-path="url(#fh-clip)"><rect id="fh-glass" x="18" y="20" width="124" height="130" fill="var(--blue)" opacity=".35"/>
+    <rect id="fh-obst" x="60" y="44" width="40" height="16" rx="6" fill="#e8b04a" opacity="0"/><rect id="fh-guide" x="18" y="20" width="124" height="14" fill="var(--red)" opacity="0"/></g>
+    <text x="80" y="166" class="gt" id="fh-pos">0 %</text></svg>
+  <div class="fhctl">
+    <div class="simrow"><button class="btn" id="fh-up">▲ manuell (halten)</button><button class="btn" id="fh-auto">▲▲ antippen</button>
+      <button class="btn" id="fh-dn">▼ manuell (halten)</button><button class="btn" id="fh-autodn">▼▼ antippen</button></div>
+    <div class="simrow"><label class="chk"><input type="checkbox" id="fh-hand"> Hand im Fenster (Hindernis)</label>
+      <label class="chk"><input type="checkbox" id="fh-hart"> Fensterführung oben verhärtet</label></div>
+    <div class="simrow"><button class="btn" id="fh-bat">Batterie abklemmen</button><button class="btn" id="fh-learn">Fensterheber anlernen</button></div>
+    <div class="simout" id="fh-msg"></div></div></div>
+  <canvas id="fh-cv" width="520" height="200" class="simcv"></canvas>
+  <div class="simlegend"><span>━ Motordrehzahl</span> <span style="color:#8e44ad">━ Hall-Signal 1</span> <span style="color:var(--blue)">━ Hall-Signal 2</span></div>`;
+  const $=id=>el.querySelector('#'+id);
+  let pos=0, dir=0, auto=false, learned=true, hist=[], phase=0, msg='Bereit.', learning=false, revers=false;
+  const say=m=>{msg=m;};
+  const hold=(b,d)=>{const s=()=>{if(learning)return; auto=false; revers=false; dir=d;}, e=()=>{if(!auto&&dir===d)dir=0;};
+    b.onpointerdown=s; b.onpointerup=e; b.onpointerleave=e;};
+  hold($('fh-up'),1); hold($('fh-dn'),-1);
+  $('fh-auto').onclick=()=>{ if(learning)return; if(!learned){say('Antippautomatik deaktiviert – Fensterheber erst anlernen!');return;} auto=true; revers=false; dir=1; say('Automatisch hoch …');};
+  $('fh-autodn').onclick=()=>{ if(learning)return; if(!learned){say('Antippautomatik deaktiviert – Fensterheber erst anlernen!');return;} auto=true; revers=false; dir=-1; say('Automatisch runter …');};
+  $('fh-bat').onclick=()=>{learned=false; dir=0; auto=false; say('Batterie war abgeklemmt: Anlernwerte gelöscht → Antippautomatik deaktiviert.');};
+  $('fh-learn').onclick=()=>{ if(learning) return; learning=true; auto=false; let step=0;
+    const steps=[['1a) Fenster manuell herunterfahren',-1],['1b) Schalter erneut 1–2 s drücken (untere Endlage wird gespeichert)',0],['2a) Fenster manuell hochfahren',1],['2b) Schalter erneut 1–2 s drücken (obere Endlage, Fenster fährt in die Dichtung)',0]];
+    const run=()=>{ if(step>=steps.length){learning=false;learned=true;dir=0;say('✔ Angelernt – Antippautomatik aktiv.');return;}
+      const [t,d]=steps[step]; say(t); dir=d; const wait=()=>{ if(!visible(el)){learning=false;return;} if(d===0||(d<0&&pos<=0)||(d>0&&pos>=100)){dir=0;setTimeout(()=>{step++;run();},d===0?1500:300);} else setTimeout(wait,100);}; wait(); };
+    run(); };
+  const cv=$('fh-cv'), cx=cv.getContext('2d');
+  let lastT=performance.now();
+  function tick(now){
+    if(!el.isConnected){clearInterval(fhIv);return;} const k=Math.min(10,((now||performance.now())-lastT)/16.7); lastT=now||performance.now(); if(!visible(el)) return;
+    let speed=0;
+    if(dir!==0){ speed=1;
+      if(dir>0 && $('fh-hand').checked && pos>62 && pos<75) speed=0.15;
+      if(dir>0 && $('fh-hart').checked && pos>88) speed=0.35;
+      if(dir>0 && learned && !learning && speed<0.5 && pos<99){ dir=-1; auto=true; revers=true; say('⚠ Drehzahl bricht ein → Einklemmschutz: Umkehr, Fenster fährt ganz nach unten. (Kein Fehlerspeichereintrag – Sicherheitsfunktion!)'); }
+      pos+=dir*speed*0.45*k; if(pos>=100){pos=100; if(!learning)dir=0; if(auto)say('Oben – Endlage erreicht.'); auto=false;} if(pos<=0){pos=0; if(!learning)dir=0; if(auto&&!revers)say('Unten – Endlage erreicht.'); auto=false;}
+      phase+=dir*speed*0.5*k; }
+    hist.push([speed, Math.sin(phase)>0?1:0, Math.sin(phase-Math.PI/2*Math.sign(dir||1)*-1)>0?1:0]); if(hist.length>260) hist.shift();
+    $('fh-glass').setAttribute('y', 20+130*(1-pos/100)); $('fh-pos').textContent=`${Math.round(pos)} % geschlossen`;
+    $('fh-obst').setAttribute('opacity',$('fh-hand').checked?1:0); $('fh-guide').setAttribute('opacity',$('fh-hart').checked?0.5:0);
+    $('fh-msg').innerHTML=msg+(dir!==0?`<br>Drehrichtung: ${dir>0?'hoch':'runter'} → ${dir>0?'Hallzelle 1':'Hallzelle 2'} sieht den Magnetwechsel zuerst`:'')+(learned?'':'<br><b>Antippautomatik: AUS</b>');
+    const W=cv.width,H=cv.height, css=getComputedStyle(document.body); cx.clearRect(0,0,W,H);
+    const plot=(k,y0,h,col)=>{cx.beginPath();cx.strokeStyle=col;cx.lineWidth=2;hist.forEach((p,i)=>{const x=i*2,y=y0-p[k]*h;i?cx.lineTo(x,y):cx.moveTo(x,y);});cx.stroke();};
+    cx.fillStyle=css.getPropertyValue('--muted');cx.font='11px system-ui';cx.fillText('Drehzahl',W-60,14);cx.fillText('Hall 1',W-60,110);cx.fillText('Hall 2',W-60,170);
+    cx.strokeStyle='rgba(192,57,43,.5)';cx.setLineDash([4,4]);cx.beginPath();cx.moveTo(0,75-0.5*60);cx.lineTo(W-70,75-0.5*60);cx.stroke();cx.setLineDash([]);
+    cx.fillText('Abschaltschwelle',4,75-0.5*60-4);
+    plot(0,75,60,css.getPropertyValue('--ink')); plot(1,125,30,'#8e44ad'); plot(2,185,30,css.getPropertyValue('--blue'));
+  }
+  const fhIv=setInterval(()=>tick(performance.now()),33);
+}},
+
+/* ---------- DWA ---------- */
+dwa: { titel: "Diebstahlwarnanlage – was löst Alarm aus?", init(el){
+  el.innerHTML = `
+  <div class="dwacar" id="dw-car"><span class="blk l">●</span><span class="car">🚗</span><span class="blk r">●</span><span class="sir" id="dw-sir">🔇</span></div>
+  <div class="simout" id="dw-st"></div>
+  <div class="simrow"><button class="btn" id="dw-lock">Mit Funk verriegeln (DWA scharf)</button><button class="btn" id="dw-unlock">Mit Funk entriegeln</button>
+    <label class="chk"><input type="checkbox" id="dw-batt" checked> Schlüsselbatterie leer</label></div>
+  <div class="simrow"><button class="btn" id="dw-not">Tür mit Notschlüssel öffnen</button><button class="btn" id="dw-zs">Schlüssel ins Zündschloss / an Notspule</button></div>
+  <div class="simrow"><button class="btn" id="dw-ahk">13-pol. Anhängerstecker abziehen</button><button class="btn" id="dw-tow">Fahrzeug abschleppen (anheben)</button><button class="btn" id="dw-dog">Hund bleibt im Auto</button></div>
+  <div class="simrow"><label class="chk"><input type="checkbox" id="dw-as"> Abschleppschutz AUS</label><label class="chk"><input type="checkbox" id="dw-irs"> Innenraumüberwachung AUS</label></div>
+  <ul class="simlog" id="dw-log"></ul>`;
+  const $=id=>el.querySelector('#'+id);
+  let scharf=true, cd=null, alarm=0, iv=null;
+  const log=m=>{const li=document.createElement('li');li.innerHTML=m;$('dw-log').prepend(li);};
+  const stat=()=>{$('dw-st').innerHTML= alarm>0?`🚨 <b>ALARM</b> – Sirene H3/1 + Blinker · noch ${alarm} s (max. 30 s nach StVZO)`:
+     cd!==null?`⏱ Tür offen ohne Berechtigung – Alarm in <b>${cd} s</b>`: scharf?'🔒 verriegelt, DWA <b>scharf</b>':'🔓 entriegelt, DWA aus';
+    $('dw-car').classList.toggle('alarm',alarm>0); $('dw-sir').textContent=alarm>0?'🔊':'🔇';};
+  const loop=()=>{ if(iv) return; iv=setInterval(()=>{ if(!el.isConnected){clearInterval(iv);return;}
+      if(cd!==null){cd--; if(cd<=0){cd=null; alarm=30; log('Keine Zugangsberechtigung nach 15 s → <b>Alarm</b> (Türkontakt S17/3).');}}
+      else if(alarm>0){alarm--; if(!alarm) log('Alarm nach 30 s beendet (Anlage bleibt scharf).');}
+      if(cd===null&&alarm===0){clearInterval(iv);iv=null;} stat(); },1000); };
+  const trig=g=>{ if(!scharf){log(`${g}: DWA nicht scharf – kein Alarm.`);return;} cd=null; alarm=30; log(`${g} → <b>sofort Alarm</b>.`); loop(); stat(); };
+  $('dw-lock').onclick=()=>{ if($('dw-batt').checked){log('Funk geht nicht – Schlüsselbatterie leer.');return;} scharf=true;cd=null;alarm=0;log('Verriegelt, DWA scharf.');stat();};
+  $('dw-unlock').onclick=()=>{ if($('dw-batt').checked){log('Funk geht nicht – Schlüsselbatterie leer.');return;} scharf=false;cd=null;alarm=0;log('Per Funk entriegelt: Zugangsberechtigung erkannt, DWA aus.');stat();};
+  $('dw-not').onclick=()=>{ if(!scharf){log('Tür geöffnet (DWA aus).');return;} if(cd!==null||alarm)return; cd=15; log('Tür mechanisch geöffnet: Türkontakt meldet, DWA wartet 15 s auf Berechtigung …'); loop(); stat();};
+  $('dw-zs').onclick=()=>{ if(scharf||alarm||cd!==null){ scharf=false;cd=null;alarm=0;log('Transponder erkannt (EZS/Notspule) → <b>DWA entschärft</b>, Info über CAN-B an alle Steuergeräte.');} else log('Schlüssel erkannt.'); stat();};
+  $('dw-ahk').onclick=()=>trig('Anhängerstecker abgezogen (N28/1)');
+  $('dw-tow').onclick=()=>{ if($('dw-as').checked&&scharf){log('Abschleppen: Abschleppschutz (Neigungsgeber B33) ist aus – kein Alarm.');return;} trig('Neigung erkannt (B33)');};
+  $('dw-dog').onclick=()=>{ if($('dw-irs').checked&&scharf){log('Hund bewegt sich: Innenraumüberwachung ist aus – kein Alarm.');return;} trig('Bewegung im Innenraum (A26/4, A26/14)');};
+  stat();
+}},
+
+/* ---------- Wegfahrsperre: Challenge-Response ---------- */
+wfs: { titel: "Wegfahrsperre: Challenge-Response durchspielen", init(el){
+  el.innerHTML = `
+  <div class="wfs"><div class="wbox"><b>🔑 Transponder</b><div id="wf-k"></div></div><div class="wbox"><b>📡 Transceiver</b><div id="wf-t"></div></div><div class="wbox"><b>🖥 Steuergerät</b><div id="wf-s"></div></div></div>
+  <div class="simrow"><button class="btn sol" id="wf-next">Nächster Schritt ▶</button><button class="btn" id="wf-att">Angreifer sendet aufgezeichnete Response</button>
+    <label class="chk"><input type="checkbox" id="wf-leer"> Schlüsselbatterie leer</label></div>
+  <div class="simout" id="wf-out"></div>`;
+  const $=id=>el.querySelector('#'+id), hex=n=>n.toString(16).toUpperCase().padStart(4,'0');
+  const SECRET=0x5A3C; let code=0x1F42, step=0, ch=0, resp=null, rec=null;
+  const f=(c,k)=>(((c*31)^(k*7)^((c<<3)&0xFFFF))+k)&0xFFFF;
+  const show=(k,t,s,o)=>{$('wf-k').innerHTML=k;$('wf-t').innerHTML=t;$('wf-s').innerHTML=s;$('wf-out').innerHTML=o;};
+  const reset=()=>{step=0;show(`Schlüsselcode ${hex(code)}<br>Algorithmus gespeichert`,'wartet …','kennt Schlüsselcode + Algorithmus','Drücke „Nächster Schritt“.');};
+  $('wf-next').onclick=()=>{ const leer=$('wf-leer').checked;
+    if(step===0){ show(`sendet Schlüsselcode <b>${hex(code)}</b>`+(leer?'<br><i>Energie: Kondensator wird über die Notspule induktiv geladen ⚡</i>':''),'→ leitet weiter','prüft Schlüsselcode ✔','1. Schlüsselcode'); step=1; }
+    else if(step===1){ ch=Math.floor(Math.random()*0xFFFF); show(`empfängt Challenge`, '← Abfragecode', `erzeugt Zufallszahl <b>${hex(ch)}</b> (Challenge)`,'2. Abfragecode „Challenge“ – jedes Mal neu!'); step=2; }
+    else if(step===2){ resp=f(ch,SECRET); rec={ch,resp}; show(`berechnet aus ${hex(ch)} mit Algorithmus → <b>${hex(resp)}</b>`,'→ Zugangscode','vergleicht …','3. Zugangscode „Response“'); step=3; }
+    else if(step===3){ const ok=resp===f(ch,SECRET); code=(code*17+0x2B)&0xFFFF; show(`erhält neuen Schlüsselcode <b>${hex(code)}</b>`,'← neuer Schlüsselcode', ok?'Response korrekt ✔ → <b>Freigabe</b> (Motor darf starten)':'✗',`4. neuer Schlüsselcode – Ablauf fertig. Ein Dieb, der „${hex(resp)}“ mitgeschnitten hat, kann damit nichts anfangen.`); step=0; }
+  };
+  $('wf-att').onclick=()=>{ if(!rec){$('wf-out').innerHTML='Erst einmal den normalen Ablauf durchspielen – dann hat der Angreifer etwas zum Aufzeichnen.';return;}
+    const nch=Math.floor(Math.random()*0xFFFF), soll=f(nch,SECRET);
+    show('—','← neue Challenge '+hex(nch), `erwartet <b>${hex(soll)}</b>, erhält <b>${hex(rec.resp)}</b> ✗ → <b>keine Freigabe</b>`,'Der aufgezeichnete Zugangscode passte nur zur alten Challenge. Jeder Code ist nur einmal gültig.'); step=0; };
+  reset();
+}},
+
+/* ---------- ACC ---------- */
+acc: { titel: "ACC: Freifahrt und Folgefahrt + Justage-Rechner", init(el){
+  el.innerHTML = `
+  <canvas id="ac-cv" width="520" height="150" class="simcv"></canvas>
+  <div class="simout" id="ac-out"></div>
+  <div class="simgrid">
+    <label>Wunschgeschwindigkeit <b id="ac-sv"></b> km/h<input type="range" id="ac-set" min="30" max="200" step="5" value="130"></label>
+    <label>Zeitlücke <b id="ac-gv"></b> s<input type="range" id="ac-gap" min="1" max="2.5" step="0.1" value="1.8"></label>
+    <label>Vorausfahrender <b id="ac-lv"></b> km/h<input type="range" id="ac-lead" min="0" max="160" step="5" value="90"></label></div>
+  <div class="simrow"><label class="chk"><input type="checkbox" id="ac-on" checked> Fahrzeug voraus auf meiner Spur</label>
+    <label class="chk"><input type="checkbox" id="ac-sg"> Stop&amp;Go</label><button class="btn" id="ac-reset">Neustart</button></div>
+  <h4>Justage: Was macht 1° Fehlstellung aus?</h4>
+  <div class="simgrid"><label>Winkelfehler <b id="ac-av"></b>°<input type="range" id="ac-a" min="0" max="3" step="0.1" value="1"></label>
+    <label>Entfernung <b id="ac-dv"></b> m<input type="range" id="ac-d" min="10" max="200" step="5" value="130"></label></div>
+  <div class="simout" id="ac-j"></div>`;
+  const $=id=>el.querySelector('#'+id), cv=$('ac-cv'), cx=cv.getContext('2d');
+  let v=100/3.6, x=0, lx=80, off=false, last=performance.now(), scroll=0;
+  $('ac-reset').onclick=()=>{v=100/3.6;lx=80;off=false;};
+  function step(now){
+    if(!el.isConnected){clearInterval(acIv);return;} if(!visible(el)){last=now;return;}
+    const dt=Math.min(0.05,(now-last)/1000); last=now;
+    const vset=+$('ac-set').value/3.6, tz=+$('ac-gap').value, vl=+$('ac-lead').value/3.6, on=$('ac-on').checked, sg=$('ac-sg').checked;
+    $('ac-sv').textContent=$('ac-set').value;$('ac-gv').textContent=fmt(tz,1);$('ac-lv').textContent=$('ac-lead').value;
+    const d=lx, inRange=on&&d<150; let mode='Freifahrt', vt=vset;
+    if(inRange){ mode='Folgefahrt'; const soll=Math.max(5,tz*v); vt=Math.min(vset, vl+0.4*(d-soll)); }
+    if(off){ mode='ACC aus (Fahrer muss übernehmen)'; vt=v; }
+    let a=Math.max(-3.5,Math.min(2,(vt-v)*0.8)); if(off) a=0; v=Math.max(0,v+a*dt);
+    if(!sg && !off && v<30/3.6 && inRange){ off=true; }
+    if(on){ lx+= (vl-v)*dt; if(lx<4){lx=4; v=Math.min(v,vl);} if(lx>220) lx=220; } else lx=220;
+    scroll=(scroll+v*dt*4)%40;
+    const W=cv.width,H=cv.height,css=getComputedStyle(document.body); cx.clearRect(0,0,W,H);
+    cx.fillStyle='#555';cx.fillRect(0,30,W,90);cx.fillStyle='#fff';
+    for(let i=-40;i<W+40;i+=40){cx.fillRect(i-scroll,74,20,3);} cx.fillRect(0,32,W,2);cx.fillRect(0,116,W,2);
+    const ex=40, m2px=2.2;
+    cx.fillStyle='rgba(106,168,224,.25)';cx.beginPath();cx.moveTo(ex+36,95);cx.lineTo(ex+36+150*m2px,80);cx.lineTo(ex+36+150*m2px,112);cx.closePath();cx.fill();
+    cx.fillStyle=css.getPropertyValue('--blue');cx.fillRect(ex,86,36,18);
+    if(on&&lx<200){cx.fillStyle='#e67e22';cx.fillRect(ex+36+lx*m2px,86,36,18);}
+    cx.fillStyle='#ddd';cx.font='12px system-ui';cx.fillText(`v = ${fmt(v*3.6,0)} km/h`,8,20);
+    if(on&&lx<200)cx.fillText(`Abstand ${fmt(d,0)} m (Soll ${fmt(tz*v,0)} m)`,190,20);
+    cx.fillStyle=css.getPropertyValue('--ink');
+    $('ac-out').innerHTML=`<b>${mode}</b> · eigene Geschwindigkeit ${fmt(v*3.6,0)} km/h`+(mode==='Folgefahrt'?` – Abstand wird über Bremsen/Beschleunigen auf ≈ ${fmt(tz*v,0)} m gehalten (Zeitlücke ${fmt(tz,1)} s)`:mode==='Freifahrt'?' – hält die Wunschgeschwindigkeit wie ein Tempomat':' – unter 30 km/h ohne Stop&Go schaltet ACC ab. Mit Stop&Go (ACCplus) bis zum Stillstand.');
+  }
+  const acIv=setInterval(()=>step(performance.now()),33);
+  const j=()=>{const a=+$('ac-a').value,d=+$('ac-d').value,s=d*Math.tan(a*Math.PI/180); $('ac-av').textContent=fmt(a,1);$('ac-dv').textContent=d;
+    $('ac-j').innerHTML=`seitliche Abweichung s = d · tan α = ${d} m · tan ${fmt(a,1)}° = <b>${fmt(s,2)} m</b> `+(s>1.75?'→ der Radar „schaut“ schon in die <b>Nachbarspur</b> (halbe Spurbreite ≈ 1,75 m)!':'→ noch in der eigenen Spur');};
+  $('ac-a').oninput=j;$('ac-d').oninput=j;j();
+}},
+
+/* ---------- Spurhalteassistent ---------- */
+spur: { titel: "Spurhalteassistent: Bedingungen und Kamerasicht", init(el){
+  el.innerHTML = `
+  <div class="simgrid">
+    <label>Geschwindigkeit <b id="sp-vv"></b> km/h<input type="range" id="sp-v" min="0" max="180" step="5" value="100"></label>
+    <label>Spurbreite <b id="sp-bv"></b> m<input type="range" id="sp-b" min="2" max="4" step="0.1" value="3.5"></label>
+    <label>Markierung <select id="sp-m"><option value="gut">weiß, gut erkennbar</option><option value="alt">abgefahren/verschmutzt</option><option value="gelb">gelbe Baustellenmarkierung</option></select></label></div>
+  <div class="simrow"><label class="chk"><input type="checkbox" id="sp-on" checked> Spurhalteassistent eingeschaltet</label><label class="chk"><input type="checkbox" id="sp-akt" checked> aktive Variante (Lenkeingriff)</label>
+    <label class="chk"><input type="checkbox" id="sp-bl"> Blinker gesetzt</label><button class="btn" id="sp-drift">Fahrzeug driftet über die Linie</button></div>
+  <div class="simout" id="sp-out"></div>
+  <h4>So sieht es die Kamera (Graustufen)</h4>
+  <div class="simrow"><label class="chk"><input type="checkbox" id="sp-gray"> Kameraansicht</label></div>
+  <svg viewBox="0 0 300 120" class="simsvg" id="sp-road"><rect width="300" height="120" fill="#8a8a8a"/><polygon points="60,120 140,0 160,0 240,120" fill="#8a8a8a"/>
+    <polygon points="62,120 140,0 144,0 74,120" fill="#ffffff"/><polygon points="238,120 160,0 156,0 226,120" fill="#d1a400"/>
+    <text x="8" y="16" font-size="11" fill="#fff">weiß</text><text x="250" y="16" font-size="11" fill="#fff">gelb</text></svg>
+  <div class="simout" id="sp-lum"></div>`;
+  const $=id=>el.querySelector('#'+id); let msg='';
+  const L=(r,g,b)=>Math.round(0.299*r+0.587*g+0.114*b);
+  $('sp-lum').innerHTML=`Helligkeit (0–255): Fahrbahn <b>${L(138,138,138)}</b> · weiß <b>${L(255,255,255)}</b> · gelb <b>${L(209,164,0)}</b> → Gelb unterscheidet sich in Graustufen kaum von der Fahrbahn.`;
+  $('sp-gray').onchange=e=>$('sp-road').style.filter=e.target.checked?'grayscale(1)':'';
+  const upd=()=>{const v=+$('sp-v').value,b=+$('sp-b').value,m=$('sp-m').value; $('sp-vv').textContent=v;$('sp-bv').textContent=fmt(b,1);
+    const g=[]; if(!$('sp-on').checked)g.push('System ausgeschaltet'); if(v<60)g.push('unter Aktivierungsschwelle (z. B. 60 km/h)');
+    if(b<2.4)g.push('Spur zu schmal (mind. 2,3–2,5 m)'); if(m!=='gut')g.push(m==='gelb'?'gelbe Markierung – Kamera sieht nur Graustufen':'Markierung nicht eindeutig erkennbar');
+    $('sp-out').innerHTML=(g.length?`⚪ <b>passiv</b> (Warnbereitschaft fehlt): ${g.join(' · ')}`:'🟢 <b>aktiv</b> – Warnbereitschaft (Symbol im Display)')+(msg?'<br>'+msg:''); return !g.length;};
+  ['sp-v','sp-b','sp-m','sp-on','sp-akt','sp-bl'].forEach(i=>$(i).oninput=()=>{msg='';upd();});
+  $('sp-drift').onclick=()=>{ msg=''; const akt=upd();
+    msg= !akt?'Keine Reaktion – System ist nicht aktiv.': $('sp-bl').checked?'Blinker gesetzt → beabsichtigter Spurwechsel, keine Warnung.':
+      ($('sp-akt').checked?'📳 Lenkradvibration + Warnton → Fahrer reagiert nicht → <b>Lenkeingriff</b> über elektromechanische Lenkung (bzw. ESP-Bremseingriff an einzelnen Rädern).':'📳 Warnung: Lenkradvibration / Warnton / Symbol.');
+    upd(); };
+  upd();
+}},
+
+/* ---------- Sitzbelegung: Widerstandsmessung mit Wackelkontakt ---------- */
+wackel: { titel: "Widerstandsmessung mit Wackelkontakt (Aufgabe 4)", init(el){
+  el.innerHTML = `
+  <div class="mm"><div class="mmdisp" id="wk-d">– – –</div><div class="mmunit">Ω</div></div>
+  <div class="simrow"><label class="chk"><input type="checkbox" id="wk-tr"> Stecker A4.1 und X19.11 getrennt</label>
+    <select id="wk-mp"><option value="1">A4.1 Pin 32 ↔ X19.11 Pin 1</option><option value="2">X19.11 Pin 2 ↔ A4.1 Pin 36</option></select>
+    <label class="chk"><input type="checkbox" id="wk-s" checked> S1.108 auf ON</label></div>
+  <div class="simrow"><button class="btn" id="wk-w">Stecker X19.11 bewegen (halten)</button></div>
+  <div class="simout" id="wk-o"></div>`;
+  const $=id=>el.querySelector('#'+id); let w=false;
+  const b=$('wk-w'); b.onpointerdown=()=>w=true; b.onpointerup=b.onpointerleave=()=>w=false;
+  const iv=setInterval(()=>{ if(!el.isConnected){clearInterval(iv);return;} if(!visible(el))return;
+    if(!$('wk-tr').checked){$('wk-d').textContent='Err';$('wk-o').innerHTML='⚠ Widerstand nur an spannungsfreien, getrennten Steckern messen (System vorher außer Betrieb setzen)!';return;}
+    const mp=$('wk-mp').value; let r;
+    if(mp==='1'){ r = (w? Math.random()<0.6 : Math.random()<0.15) ? Infinity : 0.7+Math.random()*0.15; }
+    else r = $('wk-s').checked ? 0.8 : Infinity;
+    $('wk-d').textContent = r===Infinity?'O.L.':fmt(r,2);
+    $('wk-o').innerHTML=`Soll 0,3–1,5 Ω → ${r===Infinity?(mp==='2'&&!$('wk-s').checked?'∞ – Deaktivierungsschalter steht auf OFF (Hinweis beachten!)':'<b>Unterbrechung!</b>'):'<b>i. O.</b>'}`+(mp==='1'?' · Wert springt → Wackelkontakt':'');
+  },300);
+}}
+};
 
 /* ===================================================================== */
 const app = document.getElementById('app');
@@ -431,6 +1565,8 @@ function page(s){
   html += `<div class="progress" id="prog"></div>`;
   s.bloecke.forEach(b => {
     html += `<div class="block"><h2>${b.titel}</h2>`;
+    if (b.sim && SIMS[b.sim]) html += `<div class="simcard"><button class="btn simbtn" data-sim="${b.sim}">🧪 Simulation: ${SIMS[b.sim].titel}</button><div class="simbody" hidden></div></div>`;
+    if (b.simkfz && b.simkfz.length) html += `<div class="simkfz"><span>SimKfz (Europathek-Login nötig):</span> ${b.simkfz.map(([id,t])=>`<a class="kfzlink" href="https://www.europathek.de/de/#/book/europa.5480?id=${id}" target="_blank" rel="noopener">${id} · ${t} ↗</a>`).join(' ')}</div>`;
     b.aufgaben.forEach(a => {
       const k = s.id+'|'+a.nr, st = state[k] || '';
       html += `<div class="task ${st==='ok'?'done':st==='no'?'redo':''}" data-k="${k}">
@@ -464,6 +1600,14 @@ function page(s){
     sb.onclick = () => { sol.hidden = !sol.hidden; sb.textContent = sol.hidden ? '✔ Lösung anzeigen' : 'Lösung ausblenden'; };
     t.querySelector('.btn.ok').onclick = () => mark(t, 'ok');
     t.querySelector('.btn.no').onclick = () => mark(t, 'no');
+  });
+  app.querySelectorAll('.simbtn').forEach(btn => {
+    const body = btn.nextElementSibling;
+    btn.onclick = () => {
+      if (!body.dataset.init) { body.dataset.init = 1; body.hidden = false; try { SIMS[btn.dataset.sim].init(body); } catch(e) { body.textContent = 'Simulation konnte nicht geladen werden.'; console.error(e); } }
+      else body.hidden = !body.hidden;
+      btn.classList.toggle('on', !body.hidden);
+    };
   });
   app.querySelector('.reset').onclick = () => {
     allTasks(s).forEach(a => delete state[s.id+'|'+a.nr]); save(); page(s);
