@@ -431,6 +431,103 @@ const SEITEN = [
   ]
 }
 ,{
+  id: "lf3-ladebordwand",
+  kapitel: "Lernfeld 3 – Elektrische und elektronische Systeme",
+  titel: "Ladebordwand",
+  seiten: "Arbeitsblätter Kfz-Technik LF 1–4 · S. 204–207",
+  situation: "Ein Kunde kommt mit seinem Mercedes Actros in die Werkstatt. Er bemängelt, dass die Ladebordwand bei größeren Lasten nur noch sehr langsam bzw. nicht mehr anhebt.",
+  bloecke: [
+    { titel: "Seite 204 – Fehlerursachen, Aufbau, Belastung", sim:"lbwlast", aufgaben: [
+      { nr:"1", frage:"Geben Sie drei mögliche Fehlerursachen an.",
+        hinweise:["Die Ladebordwand wird hydraulisch angehoben. Was braucht man dafür? Druck und Ölmenge – und beides darf nicht verloren gehen.","Denke auch an die Bedienung: <i>Wo</i> und <i>wie</i> steht die Last auf der Plattform?"],
+        loesung:`• Undichtigkeit im System.<br>• Hydraulikpumpenleistung zu gering.<br>• Ladung wird nicht im richtigen Abstand bzw. nicht mittig auf die Ladebordwand gestellt.` },
+      { nr:"2", frage:"Ordnen Sie im Bild die fehlenden Ziffern richtig zu.",
+        hinweise:["Die Plattform (1) ist die große Fläche, der Abrollschutz (12) sind die Leisten darauf. Das Hydraulikaggregat (7) ist der Kasten oben.","Es gibt zwei Zylinderarten: Hubzylinder heben die Plattform, Schließzylinder klappen sie hoch. Bedient wird mit Bodensteuerung (Joystick), Hängetaster und Plattformsteuerung."],
+        loesung:`<div class="tablewrap"><table><tr><th>Nr.</th><th>Bauteil</th><th>Nr.</th><th>Bauteil</th></tr>
+<tr><td>1</td><td>Plattform</td><td>7</td><td>Hydraulikaggregat</td></tr>
+<tr><td>2</td><td>Einstellauge Schließzylinder</td><td>8</td><td>Bodensteuerung (Joystick)</td></tr>
+<tr><td>3</td><td>Hubschwinge</td><td>9</td><td>Schließzylinder</td></tr>
+<tr><td>4</td><td>Haupttragrohr</td><td>10</td><td>Hubzylinder</td></tr>
+<tr><td>5</td><td>Anbaublech</td><td>11</td><td>Plattformsteuerung</td></tr>
+<tr><td>6</td><td>Hängetaster</td><td>12</td><td>Abrollschutz</td></tr></table></div>` },
+      { nr:"3.1", frage:"Mit welcher maximalen Last darf die Ladebordwand in den im Bild gekennzeichneten Abständen (600, 800, 1000, 1200, 1400 mm) belastet werden?", toleranz:true,
+        hinweise:["Geh im Belastungsdiagramm auf der x-Achse (Lastabstand) zum Wert, senkrecht hoch bis zur Kurve, dann waagrecht nach links zur Belastung in kg.","Bis 600 mm ist die Kurve waagrecht – dort gilt die volle Hublast. Probiere es in der Simulation aus."],
+        loesung:`<div class="tablewrap"><table><tr><th>Lastabstand</th><td>600 mm</td><td>800 mm</td><td>1000 mm</td><td>1200 mm</td><td>1400 mm</td></tr>
+<tr><th>max. Last</th><td>1500 kg</td><td>1100 kg</td><td>900 kg</td><td>750 kg</td><td>700 kg</td></tr></table></div>
+<small>Je weiter die Last vom Drehpunkt A entfernt ist, desto größer ist das Drehmoment (Last × Abstand) – deshalb sinkt die zulässige Last.</small>` },
+      { nr:"3.2", frage:"Zum Überprüfen der Kundenbeanstandung belasten Sie die Ladebordwand mit 500 kg in einem Abstand von 1000 mm. Die Ladebordwand hebt sich nach einem kurzen Ruck nicht weiter an. Welche Arbeitsschritte schlagen Sie vor, um den Fehler weiter einzugrenzen?",
+        hinweise:["500 kg bei 1000 mm liegt unter der zulässigen Last (900 kg) – die Bedienung ist also nicht schuld.","Die Sichtkontrolle war ohne Befund. Was kann man in einer Hydraulikanlage messen?"],
+        loesung:`Prüfen der Hydraulikpumpenleistung.<br>Prüfung des Systemdrucks/Arbeitsdrucks an verschiedenen Stellen.` }
+    ]},
+    { titel: "Seite 205 – Sicherheit und Elektrik", simkfz:[["K3","zu Aufgabe 5 (Schaltplan)"]], aufgaben: [
+      { nr:"4", frage:"Beim Bedienen der Ladebordwand sind Betriebssituationen zu vermeiden, bei denen die Mindestabstände nicht eingehalten werden. Begründen Sie die Vorschrift.",
+        hinweise:["Schau auf das Warnschild: Was passiert, wenn sich zwei Bauteile zueinander bewegen und dazwischen ein Körperteil ist?"],
+        loesung:`Werden die vorgeschriebenen Mindestabstände nicht eingehalten, besteht erhebliche Verletzungsgefahr (<b>Quetschgefahr</b>).<br><small>Mindestabstände: Körper 500 mm · Bein 180 mm · Fuß/Arm 120 mm · Hand 100 mm · Finger 25 mm</small>` },
+      { nr:"5.1", frage:"Kennzeichnen Sie im Schaltplanausschnitt den Steuerstromkreis und den Arbeitsstromkreis des Elektromotors verschiedenfarbig.",
+        hinweise:["Der Motor braucht über 100 A – dieser Strom fließt über die große Sicherung (150 A) und den <i>Schaltkontakt</i> des Relais K01.","Der Steuerstromkreis schaltet nur die Relais<i>spule</i> K01 – über die 15-A-Sicherung und das Steuergerät (X9)."],
+        loesung:`<b style="color:var(--blue)">Steuerstromkreis (blau):</b> Batterie → Sicherung 15 A → X7 Pin 1 → Steuergerät → X9 Pin 3 → Spule K01 → zurück.<br>
+<b style="color:var(--red)">Arbeitsstromkreis (rot):</b> Batterie → Sicherung 150 A (24 V) → Schaltkontakt K01 → Elektromotor M → Masse.` },
+      { nr:"5.2", frage:"Berechnen Sie die Stromaufnahme des Elektromotors. Auf dem Typenschild ist die Leistung mit 2,5 kW angegeben. Die Batteriespannung beträgt 24 V.", ref:"Tabellenbuch",
+        hinweise:["Leistungsformel: P = U · I. Nach I umstellen.","2,5 kW = 2500 W einsetzen."],
+        loesung:`I = P / U = 2500 W / 24 V = <b>104,2 A</b>` },
+      { nr:"5.3", frage:"Bei der Messung erhalten Sie 24,3 V und 102 A. Beurteilen Sie die Messergebnisse mit i. O. bzw. n. i. O.",
+        hinweise:["Vergleiche mit der Batteriespannung (24 V) und deinem Ergebnis aus 5.2 (104,2 A)."],
+        loesung:`<div class="tablewrap"><table><tr><th>Istwerte</th><td>24,3 V</td><td>102 A</td></tr><tr><th>Beurteilung</th><td>i. O.</td><td>i. O.</td></tr></table></div>
+→ Die elektrische Versorgung des Motors ist in Ordnung – der Fehler liegt woanders.` }
+    ]},
+    { titel: "Seite 206 – Hydraulikplan und Ventilansteuerung", sim:"lbwhyd", simkfz:[["K82","zu Aufgabe 6 (Hydraulikplan)"]], aufgaben: [
+      { nr:"6.1", frage:"Ordnen Sie den Bauteilen der Hydraulikanlage die richtigen Ziffern zu.",
+        hinweise:["Beginne im Tank: Ölfluss Saugfilter → Pumpe (mit Motor) → Rückschlagventil … bis zu den Zylindern.","Die Zylinder mit Feder rechts: oben/unten Schließzylinder, in der Mitte Hubzylinder. Vor jedem Zylinder sitzen ein Senkbremsventil und ein 2/2-Wegeventil."],
+        loesung:`<div class="tablewrap"><table><tr><th>Nr.</th><th>Bauteil</th><th>Nr.</th><th>Bauteil</th></tr>
+<tr><td>1</td><td>Saugfilter</td><td>7</td><td>Schließzylinder</td></tr>
+<tr><td>2</td><td>Hydraulikpumpe</td><td>8</td><td>Hubzylinder</td></tr>
+<tr><td>3</td><td>Druckbegrenzungsventil</td><td>9</td><td>Elektromotor</td></tr>
+<tr><td>4</td><td>2/2-Wegeventile (Schaltventile) Y1, Y2, Y3</td><td>10</td><td>2/2-Wegeventil Hubzylinder (SVHZ)</td></tr>
+<tr><td>5</td><td>Rückschlagventil</td><td>11</td><td>2/2-Wegeventil Schließzylinder (SVNZ)</td></tr>
+<tr><td>6</td><td>Senkbremsventile</td><td>12</td><td>Druckschalter</td></tr></table></div>` },
+      { nr:"6.2", frage:"Kennzeichnen Sie farbig den Hydraulikkreis von der Hydraulikpumpe zu den Hubzylindern.",
+        hinweise:["Zum Anheben wird nur Y3 angesteuert (siehe 6.5).","Die Ventile SVHZ (Y5.1/Y5.2) lassen in Ruhestellung Öl in Richtung Zylinder durch (Rückschlagfunktion)."],
+        loesung:`Tank → Saugfilter (1) → Hydraulikpumpe (2) → Rückschlagventil (5) → Wegeventil <b>Y3</b> → Senkbremsventile (6) → Wegeventile SVHZ <b>Y5.1/Y5.2</b> (10) → Hubzylinder (8).` },
+      { nr:"6.3", frage:"Übertragen Sie die Bezeichnung der Schaltventile aus dem Elektroschaltplan (Aufgabe 5) in den Hydraulikplan.",
+        hinweise:["Im Schaltplan steht unter X10: Schließzyl. rechts/links = Y4.1/Y4.2, Hubzyl. rechts/links = Y5.1/Y5.2.","Unter X9: Ventil Y1, Ventil Y2 – und Y3 ist das dritte Ventil am Aggregat."],
+        loesung:`• Wegeventile am Aggregat: <b>Y3</b> (orange), <b>Y2</b> (blau), <b>Y1</b> (grau)<br>• SVNZ (11) vor den Schließzylindern: <b>Y4.1</b> (oben) und <b>Y4.2</b> (unten)<br>• SVHZ (10) vor den Hubzylindern: <b>Y5.1</b> und <b>Y5.2</b>` },
+      { nr:"6.4", frage:"Kennzeichnen Sie mit einem farbigen Pfeil die Bewegung des Zylinders und der Ladebordwand für: Anheben/Schließen – Kolbenstange im Zylinder bewegt sich nach rechts.",
+        hinweise:["Die Pumpe drückt Öl auf die Kolbenfläche – der Kolben wird gegen die Feder verschoben.","Was macht die Plattform, wenn der Hubzylinder bzw. der Schließzylinder Druck bekommt?"],
+        loesung:`Pfeil am Zylinder: Kolben/Kolbenstange bewegt sich <b>nach rechts</b> (Öl drückt auf den Kolben).<br>Pfeil an der Ladebordwand: Hubzylinder → Plattform wird <b>angehoben</b>; Schließzylinder → Plattform klappt <b>nach oben zu</b> (schließt).` },
+      { nr:"6.5", frage:"Ergänzen Sie in der Tabelle die Ansteuerung der Wegeventile. Die jeweils angesteuerten Wegeventile sind mit „X“ zu kennzeichnen.",
+        hinweise:["Anheben und Schließen brauchen die Pumpe: Es reicht <i>ein</i> Ventil, das den Weg zum Zylinder freigibt (Y3 bzw. Y2).","Öffnen und Absenken laufen durch das Eigengewicht: Das Öl muss aus dem Zylinder zurück in den Tank – dazu werden Y1 und die Ventile direkt vor den Zylindern geöffnet. Teste es in der Simulation."],
+        loesung:`<div class="tablewrap"><table><tr><th></th><th>Y1</th><th>Y2</th><th>Y3</th><th>Y4.1</th><th>Y4.2</th><th>Y5.1</th><th>Y5.2</th></tr>
+<tr><th>Öffnen</th><td>X</td><td>X</td><td></td><td>X</td><td>X</td><td></td><td></td></tr>
+<tr><th>Absenken</th><td>X</td><td></td><td>X</td><td></td><td></td><td>X</td><td>X</td></tr>
+<tr><th>Anheben</th><td></td><td></td><td>X</td><td></td><td></td><td></td><td></td></tr>
+<tr><th>Schließen</th><td></td><td>X</td><td></td><td></td><td></td><td></td><td></td></tr></table></div>` }
+    ]},
+    { titel: "Seite 207 – Senkbremsventile, Druckprüfung, Wartung", aufgaben: [
+      { nr:"7", frage:"Welche Aufgabe haben die Senkbremsventile?",
+        hinweise:["Öffnen und Absenken passieren durch das Gewicht der Plattform (und der Last). Was wäre ohne Bremse?"],
+        loesung:`Sie bewirken eine gleichmäßige Öffnungs- bzw. Senkgeschwindigkeit der Ladebordwand.` },
+      { nr:"8 a", frage:"Rechnen Sie den maximalen Betriebsdruck (19,5 MPa) in bar um.", ref:"Tabellenbuch S. 104",
+        hinweise:["1 Pa = 1 N/m², 1 MPa = 1 000 000 Pa.","1 bar = 10 N/cm² (1 m² = 10 000 cm²)."],
+        loesung:`p = 19,5 MPa = 19 500 000 N/m² = 1950 N/cm² = <b>195 bar</b>` },
+      { nr:"8 b", frage:"Beurteilen Sie die Messergebnisse (A: 162 bar · B laufend: 148 bar · B abgestellt nach Prüfzeit: 50 bar) mit i. O. bzw. n. i. O. und legen Sie fest, welches Bauteil zu tauschen ist. Begründen Sie Ihre Aussage.",
+        hinweise:["Vergleiche jeden Messwert mit dem maximalen Betriebsdruck aus 8 a.","Wenn der Druck bei abgestellter Pumpe vor Y2/Y3 stark abfällt, muss das Öl irgendwo zurück in den Tank laufen. Welches Ventil verbindet diese Leitung mit dem Tank? (Simulation: „Y1 undicht“)"],
+        loesung:`<div class="tablewrap"><table><tr><th>Messstelle</th><th>Istwert</th><th>Bewertung</th></tr>
+<tr><td>A: nach der Pumpe vor dem Druckbegrenzungsventil, Pumpe läuft</td><td>162 bar</td><td>n. i. O.</td></tr>
+<tr><td>B: nach dem Rückschlagventil vor Y2/Y3, Pumpe läuft</td><td>148 bar</td><td>n. i. O.</td></tr>
+<tr><td>B: Pumpe abgestellt, nach definierter Prüfzeit</td><td>50 bar</td><td>n. i. O.</td></tr></table></div>
+<b>Begründung:</b> Da der Druck vor den Ventilen Y2/Y3 stark abfällt, liegt eine Undichtigkeit bei Ventil Y1 vor. Y1 bzw. die Hydraulikeinheit ist zu tauschen.` },
+      { nr:"9", frage:"Nach dem Instandsetzen führen Sie eine Wartung durch. Ordnen Sie die Ziffern des Wartungsplanes der Ladebordwand im Bild zu.",
+        hinweise:["Die Fett-Symbole (1–3) gehören an Lagerstellen: Hubzylinder, Hubschwinge, Schließzylinder – jeweils oben und unten.","Sichtkontrolle (4, 5): Bedienelemente und Ölstand. Schraubenschlüssel (6, 7): Hydraulikverbindungen und Anbauschrauben."],
+        loesung:`• <b>1</b> Lagerung Hubzylinder, <b>2</b> Lagerung Hubschwinge, <b>3</b> Lagerung Schließzylinder (jeweils oben an der Plattform und unten am Rahmen) – abschmieren<br>
+• <b>4</b> Selbstrückstellung und Leichtgängigkeit der Bedienelemente → am Hängetaster/Bedienteil<br>
+• <b>5</b> Ölstandskontrolle → am Hydraulikaggregat<br>
+• <b>6</b> Leckagen an Verbindungen von Hydraulikkomponenten → an Schlauch-/Leitungsverbindungen<br>
+• <b>7</b> Anbauschrauben nachziehen (halbjährlich) → Befestigung am Fahrzeugrahmen<br>
+<small>1–6: alle 50 Stunden oder nach Standzeiten von mehr als 2 Monaten.</small>` }
+    ]}
+  ]
+}
+,{
   id: "lf9-airbag",
   kapitel: "Lernfeld 9 – Komfort- und Sicherheitssysteme",
   titel: "Airbag, Gurtstraffer",
@@ -1499,6 +1596,105 @@ spur: { titel: "Spurhalteassistent: Bedingungen und Kamerasicht", init(el){
       ($('sp-akt').checked?'📳 Lenkradvibration + Warnton → Fahrer reagiert nicht → <b>Lenkeingriff</b> über elektromechanische Lenkung (bzw. ESP-Bremseingriff an einzelnen Rädern).':'📳 Warnung: Lenkradvibration / Warnton / Symbol.');
     upd(); };
   upd();
+}},
+
+/* ---------- Ladebordwand: Belastungsdiagramm ---------- */
+lbwlast: { titel: "Belastungsdiagramm – zulässige Last (Aufgabe 3)", init(el){
+  el.innerHTML = `
+  <p class="simnote">Stell Lastabstand und Last ein. Der Punkt zeigt, ob die Ladebordwand die Last heben darf.</p>
+  <canvas id="ll-cv" width="520" height="260" class="simcv"></canvas>
+  <div class="simrow"><label>Lastabstand <b id="ll-av">1000</b> mm</label><input type="range" id="ll-a" min="0" max="1400" step="50" value="1000"></div>
+  <div class="simrow"><label>Last <b id="ll-mv">500</b> kg</label><input type="range" id="ll-m" min="0" max="1800" step="50" value="500"></div>
+  <div class="simout" id="ll-o"></div>`;
+  const $=id=>el.querySelector('#'+id), XS=[0,600,800,1000,1200,1400], YS=[1500,1500,1100,900,750,700];
+  const cv=$('ll-cv'), c=cv.getContext('2d'), css=n=>getComputedStyle(el).getPropertyValue(n).trim();
+  const X=a=>50+a/1400*450, Y=m=>230-(m-400)/(1700-400)*210;
+  function upd(){
+    const a=+$('ll-a').value, m=+$('ll-m').value, max=lerpTab(XS,YS,a);
+    $('ll-av').textContent=a; $('ll-mv').textContent=m;
+    c.clearRect(0,0,520,260); c.font='12px system-ui'; c.lineWidth=1;
+    c.strokeStyle=css('--line'); c.fillStyle=css('--muted');
+    for(let g=400; g<=1600; g+=200){ c.beginPath(); c.moveTo(50,Y(g)); c.lineTo(500,Y(g)); c.stroke(); c.fillText(g,12,Y(g)+4); }
+    for(let g=0; g<=1400; g+=200){ c.beginPath(); c.moveTo(X(g),Y(1700)); c.lineTo(X(g),230); c.stroke(); c.fillText(g,X(g)-10,246); }
+    c.fillText('kg',20,16); c.fillText('mm',486,258);
+    c.strokeStyle=css('--red'); c.lineWidth=3; c.beginPath();
+    for(let x=0;x<=1400;x+=10){ const p=[X(x),Y(lerpTab(XS,YS,x))]; x?c.lineTo(...p):c.moveTo(...p); } c.stroke();
+    c.setLineDash([4,4]); c.lineWidth=1.5; c.strokeStyle=css('--blue');
+    c.beginPath(); c.moveTo(X(a),230); c.lineTo(X(a),Y(max)); c.lineTo(50,Y(max)); c.stroke(); c.setLineDash([]);
+    const ok=m<=max; c.fillStyle=ok?css('--sol-b'):css('--red');
+    c.beginPath(); c.arc(X(a),Y(Math.max(400,m)),7,0,7); c.fill();
+    $('ll-o').innerHTML=`Zulässige Last bei ${a} mm: <b>${fmt(max,0)} kg</b> · Drehmoment um A: ${fmt(m*9.81*a/1000/1000,2)} kNm<br>`+
+      (ok?`✅ ${m} kg dürfen gehoben werden.`:`⛔ Überlast! ${m} kg liegen über der Kurve – Last näher an das Fahrzeug stellen oder verringern.`);
+  }
+  $('ll-a').oninput=$('ll-m').oninput=upd; upd();
+}},
+
+/* ---------- Ladebordwand: Ventilansteuerung + Druckprüfung ---------- */
+lbwhyd: { titel: "Ladebordwand bedienen – Ventile und Druckprüfung (Aufgabe 6.5 und 8)", init(el){
+  el.innerHTML = `
+  <p class="simnote">Taste <b>gedrückt halten</b> (Totmannschaltung). Beobachte, welche Ventile angesteuert werden und ob der Motor läuft.</p>
+  <svg viewBox="0 0 520 200" class="simsvg" aria-label="Ladebordwand Seitenansicht">
+    <rect x="10" y="20" width="230" height="45" rx="4" fill="var(--chip)" stroke="var(--line)" stroke-width="2"/>
+    <text x="125" y="48" text-anchor="middle" font-size="13" fill="var(--muted)">Ladefläche Lkw</text>
+    <circle cx="60" cy="78" r="13" fill="var(--ink)"/><circle cx="190" cy="78" r="13" fill="var(--ink)"/>
+    <line x1="0" y1="185" x2="520" y2="185" stroke="var(--muted)" stroke-width="2"/>
+    <line id="lh-arm" x1="232" y1="72" x2="250" y2="65" stroke="var(--blue)" stroke-width="6" stroke-linecap="round"/>
+    <line id="lh-pl" x1="250" y1="65" x2="410" y2="65" stroke="var(--accent-d)" stroke-width="8" stroke-linecap="round"/>
+    <rect id="lh-load" x="330" y="35" width="34" height="30" fill="#e8b04a" stroke="var(--line)"/>
+    <text id="lh-lt" x="347" y="55" text-anchor="middle" font-size="10" fill="#333">kg</text>
+  </svg>
+  <div class="simrow">
+    <button class="btn" data-f="oeffnen">⤵ Öffnen</button><button class="btn" data-f="absenken">⬇ Absenken</button>
+    <button class="btn" data-f="anheben">⬆ Anheben</button><button class="btn" data-f="schliessen">⤴ Schließen</button></div>
+  <div class="wfs" id="lh-v"></div>
+  <div class="simrow"><label>Last <b id="lh-mv">0</b> kg</label><input type="range" id="lh-m" min="0" max="900" step="50" value="0">
+    <label class="chk"><input type="checkbox" id="lh-f"> Fehler: Ventil Y1 undicht</label></div>
+  <div class="simout" id="lh-o">Ladebordwand ist geschlossen. Zuerst öffnen.</div>
+  <h4>Druckprüfung mit Manometer (Aufgabe 8) – Sollwert max. 195 bar</h4>
+  <div class="simrow"><select id="lh-mp"><option value="A">Prüfanschluss A – Pumpe läuft</option><option value="B">Prüfanschluss B – Pumpe läuft</option><option value="B0">Prüfanschluss B – Pumpe abgestellt, nach Prüfzeit</option></select>
+    <button class="btn" id="lh-mess">Messen</button></div>
+  <div class="mm"><div class="mmdisp" id="lh-d">– – –</div><div class="mmunit">bar</div></div>
+  <div class="simout" id="lh-mo"></div>`;
+  const $=id=>el.querySelector('#'+id);
+  const F={ oeffnen:{v:['Y1','Y2','Y4.1','Y4.2'],mot:false}, absenken:{v:['Y1','Y3','Y5.1','Y5.2'],mot:false},
+            anheben:{v:['Y3'],mot:true}, schliessen:{v:['Y2'],mot:true} };
+  const VS=['Y1','Y2','Y3','Y4.1','Y4.2','Y5.1','Y5.2'];
+  let h=1, w=1, act=null, jolt=0; // h: 1 = Ladeflächenhöhe, 0 = Boden; w: 1 = geschlossen (senkrecht), 0 = waagrecht
+  function draw(){
+    const py=65+h*115, ang=w*Math.PI/2, L=160, ex=250+L*Math.cos(ang), ey=py-L*Math.sin(ang);
+    $('lh-arm').setAttribute('y2',py); $('lh-arm').setAttribute('x2',250);
+    const pl=$('lh-pl'); pl.setAttribute('y1',py); pl.setAttribute('x2',ex); pl.setAttribute('y2',ey);
+    const m=+$('lh-m').value, ld=$('lh-load'), lt=$('lh-lt'), show=m>0&&w<0.05;
+    ld.style.display=lt.style.display=show?'':'none';
+    ld.setAttribute('y',py-30); lt.setAttribute('y',py-10); lt.textContent=m+' kg';
+    $('lh-v').innerHTML = VS.map(v=>`<div class="wbox" style="min-height:0;text-align:center;${act&&F[act].v.includes(v)?'background:var(--blue);color:#fff':''}"><b>${v}</b><br>${act&&F[act].v.includes(v)?'angesteuert':'Ruhe'}</div>`).join('')+
+      `<div class="wbox" style="min-height:0;text-align:center;${act&&F[act].mot?'background:var(--red);color:#fff':''}"><b>Motor (K01)</b><br>${act&&F[act].mot?'läuft':'aus'}</div>`;
+  }
+  function step(){
+    if(!act) return; const m=+$('lh-m').value, fault=$('lh-f').checked, sp=0.012; let msg='';
+    if(act==='oeffnen'){ if(h<0.99){msg='Öffnen nur in Ladeflächenhöhe.';} else if(w>0){w=Math.max(0,w-sp);msg='Plattform klappt durch Eigengewicht auf – Senkbremsventile sorgen für gleichmäßige Geschwindigkeit.';} else msg='Plattform ist waagrecht.'; }
+    if(act==='schliessen'){ if(h<0.99) msg='Schließen nur in Ladeflächenhöhe.'; else if(m>0&&w<0.05) msg='⚠ Erst die Last von der Plattform nehmen!'; else if(w<1){w=Math.min(1,w+sp);msg='Pumpe drückt Öl über Y2 in die Schließzylinder.';} else msg='Ladebordwand ist geschlossen.'; }
+    if(act==='absenken'){ if(w>0.01) msg='Erst öffnen (Plattform waagrecht).'; else if(h>0){h=Math.max(0,h-sp);msg='Plattform senkt sich durch Eigengewicht – Öl fließt über Y5 und Y1 zurück in den Tank.';} else msg='Plattform steht am Boden.'; }
+    if(act==='anheben'){ if(w>0.01) msg='Erst öffnen (Plattform waagrecht).';
+      else if(h>=1) msg='Ladeflächenhöhe erreicht.';
+      else { const max=900; if(m>max){msg='⛔ Überlast.';}
+        else if(fault && m>=300){ if(jolt<0.03){h+=0.006;jolt+=0.006;msg='Kurzer Ruck …';} else msg='❌ Ladebordwand hebt nicht weiter an! Das Öl fließt über das undichte Y1 in den Tank zurück, der Druck bricht ein.'; }
+        else { h=Math.min(1,h+sp*(fault?0.35:1)); msg=fault?'Hebt nur sehr langsam (Druckverlust über Y1).':'Pumpe drückt Öl über Y3 und Y5 in die Hubzylinder.'; } } }
+    $('lh-o').innerHTML=msg; draw();
+  }
+  let iv=null;
+  el.querySelectorAll('[data-f]').forEach(b=>{
+    b.onpointerdown=e=>{ e.preventDefault(); act=b.dataset.f; jolt=0; b.classList.add('on'); clearInterval(iv); iv=setInterval(()=>{ if(!el.isConnected){clearInterval(iv);return;} step(); },40); };
+    b.onpointerup=b.onpointerleave=b.onpointercancel=()=>{ if(act===b.dataset.f){act=null;clearInterval(iv);b.classList.remove('on');draw();} };
+  });
+  $('lh-m').oninput=()=>{ $('lh-mv').textContent=$('lh-m').value; draw(); };
+  $('lh-mess').onclick=()=>{
+    const f=$('lh-f').checked, mp=$('lh-mp').value;
+    const val = f ? {A:162,B:148,B0:50}[mp] : {A:195,B:193,B0:190}[mp];
+    $('lh-d').textContent=val; const ok=val>=185;
+    $('lh-mo').innerHTML = `${val} bar → <b>${ok?'i. O.':'n. i. O.'}</b>` + (f&&mp==='B0'?' – starker Druckabfall bei stehender Pumpe: Öl entweicht über Y1 zum Tank.':'');
+  };
+  draw();
 }},
 
 /* ---------- Sitzbelegung: Widerstandsmessung mit Wackelkontakt ---------- */
