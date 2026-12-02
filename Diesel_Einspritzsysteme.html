@@ -343,6 +343,42 @@
     @media (min-width: 701px) {
       .compare-diagram .cutaway { max-height: 440px; max-height: min(53svh, 466px); }
     }
+
+    .chart-injection-windows rect { fill: #b7adff22; }
+    .chart .chart-injection-windows text { fill: #d7edff; font-size: 11px; }
+    .pde-phases { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .4rem; margin-block: .4rem .5rem; }
+    .pde-phases button {
+      display: flex;
+      align-items: flex-start;
+      text-align: left;
+      min-height: 3.9rem;
+      gap: .44rem;
+      padding: .55rem;
+      border: 1px solid #b8c9e6;
+      border-radius: .45rem;
+      background: #f3f6fe;
+      line-height: 1.24;
+      font-size: .88rem;
+      font-weight: 690;
+    }
+    .pde-phases button:hover { background: #e7eefb; }
+    .pde-phases button[aria-pressed="true"] { border-color: var(--primary); background: #e2ebff; color: var(--primary-dark); }
+    .pde-phases .phase-marker {
+      flex: 0 0 1.25rem;
+      text-align: center;
+      background: #dbe5f8;
+      border-radius: .24rem;
+      color: #1a3e90;
+    }
+    .pde-phases button[aria-pressed="true"] .phase-marker { background: var(--primary); color: white; }
+    .pilot-purpose { font-size: .88rem; color: var(--muted); margin-block: .35rem .15rem; }
+    .source-note { display: inline-flex; align-items: center; min-height: 38px; font-size: .83rem; color: var(--muted); }
+    @media (max-width: 720px) {
+      .pde-phases { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 460px) {
+      .pde-phases { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
   </style>
 </head>
 <body>
@@ -533,6 +569,7 @@
               <div><dt>Einspritzung</dt><dd data-readout="injection"></dd></div>
             </dl>
             <svg class="chart" viewBox="0 0 360 112" role="img" aria-label="Qualitativer Verlauf von elektrischem Signal, Druck und Düsennadelhub">
+              
               <g class="chart-grid">
                 <path d="M100 26H346M100 57H346M100 87H346M100 9V91M161.5 9V91M223 9V91M284.5 9V91M346 9V91"/>
               </g>
@@ -565,6 +602,7 @@
             <div class="sources">
               <a class="source" href="https://www.cld.uni-rostock.de/storages/uni-rostock/Alle_MSF/LKV/Lehre_19/Verbrennungsmotoren_2/Vorlesung/2019_ss_7_Vorlesung-VM2_Brennverfahren_Diesel.pdf#page=61" target="_blank" rel="noopener">Universität Rostock, PDF-Seite 61</a>
               <a class="source" href="https://www.cld.uni-rostock.de/storages/uni-rostock/Alle_MSF/LKV/Lehre_19/Verbrennungsmotoren_2/Vorlesung/2019_ss_7_Vorlesung-VM2_Brennverfahren_Diesel.pdf#page=63" target="_blank" rel="noopener">Funktionsdetail, PDF-Seite 63</a>
+              
             </div>
             <p>Zeitlupe mit qualitativen Druckverläufen und vergrößerten Hüben.</p>
           </div>
@@ -721,6 +759,7 @@
               <div><dt>Einspritzung</dt><dd data-readout="injection"></dd></div>
             </dl>
             <svg class="chart" viewBox="0 0 360 112" role="img" aria-label="Qualitativer Verlauf von elektrischem Signal, Druck und Düsennadelhub">
+              
               <g class="chart-grid">
                 <path d="M100 26H346M100 57H346M100 87H346M100 9V91M161.5 9V91M223 9V91M284.5 9V91M346 9V91"/>
               </g>
@@ -753,6 +792,7 @@
             <div class="sources">
               <a class="source" href="https://www.cld.uni-rostock.de/storages/uni-rostock/Alle_MSF/LKV/Lehre_19/Verbrennungsmotoren_2/Vorlesung/2019_ss_7_Vorlesung-VM2_Brennverfahren_Diesel.pdf#page=69" target="_blank" rel="noopener">Universität Rostock, PDF-Seite 69</a>
               <a class="source" href="https://www.cld.uni-rostock.de/storages/uni-rostock/Alle_MSF/LKV/Lehre_19/Verbrennungsmotoren_2/Vorlesung/2019_ss_7_Vorlesung-VM2_Brennverfahren_Diesel.pdf#page=72" target="_blank" rel="noopener">Funktionsdetail, PDF-Seite 72</a>
+              
             </div>
             <p>Zeitlupe mit qualitativen Druckverläufen und vergrößerten Hüben.</p>
           </div>
@@ -762,13 +802,13 @@
       <figure class="panel" id="panel-pde" role="tabpanel" aria-labelledby="tab-pde" data-lesson="pde" hidden>
         <div class="panel-heading">
           <h2>Pumpe-Düse-Einheit mit Magnetventil</h2>
-          <span>Eine Einheit pro Zylinder</span>
+          <span>Eine Einheit pro Zylinder · mit Vor- und Haupteinspritzung</span>
         </div>
         <div class="workbench">
           <div class="drawing">
-            <svg class="cutaway pde-cutaway" viewBox="0 0 640 560" role="img" aria-label="Pumpe-Düse-Einheit im Schnitt mit Antriebsnocken, Rollenkipphebel, Pumpenkolben, Magnetventil und Düsennadel" data-system="pde">
+            <svg class="cutaway pde-cutaway" viewBox="0 0 640 560" role="img" aria-label="Pumpe-Düse-Einheit im Schnitt mit Pumpenkolben, Magnetventil, Ausweichkolben und Düsennadel" data-system="pde">
               <title>Pumpe-Düse-Einheit mit Magnetventil</title>
-              <desc>Der Antriebsnocken drückt über den Kipphebel auf den Pumpenkolben. Der Pumpenraum ist mit der Düsennadel und über das seitliche Magnetventil mit dem Niederdruckkreis verbunden.</desc>
+              <desc>Der Antriebsnocken drückt über den Kipphebel auf den Pumpenkolben. Der Hochdruckraum ist mit der Düsennadel verbunden. Das Magnetventil sperrt die Verbindung zum Kraftstoff-Vorlauf für beide Einspritzungen. Der Ausweichkolben vergrößert den Hochdruckraum und spannt die Düsenfeder weiter vor.</desc>
 
               <!-- Schnittkörper mit Führungsbohrung, seitlichem Magnetventil und Düsenträger. -->
               <path class="shell" d="M216 218H285L302 235V258H429V209L443 195H474L485 206V258H514L532 276V324L514 342H309V375L296 396V465L276 493H222L202 465V397L193 374V242Z"/>
@@ -782,13 +822,13 @@
                 <path class="control-fill" d="M236 252H264V281H276V318Q276 326 268 328H232Q224 326 224 318V281H236Z"/>
                 <path class="hydro control-line" style="stroke-width:11" d="M271 299H379M263 321H289V428L268 444"/>
                 <path class="control-fill" d="M228 423H272L282 437V457L272 475L250 497L228 475L218 457V437Z"/>
-                <path class="leader" d="M162 294H191L225 305"/>
+                <path class="leader" d="M186 294H200L225 305"/>
                 <circle class="pin" cx="225" cy="305" r="3"/>
-                <text class="label" x="20" y="299">Pumpenraum</text>
+                <text class="label" x="20" y="299">Hochdruckraum</text>
                 <text class="sub-label" x="20" y="320">Druck entsteht hier</text>
               </g>
 
-              <!-- Zulauf und Rücklauf teilen sich den gemeinsamen Niederdruckanschluss. -->
+              <!-- Der Vorlauf füllt den Hochdruckraum und nimmt beim Entlasten Kraftstoff auf. -->
               <path class="lo-fill" d="M432 212H466V223H453V270H469V326H399L382 305V293L398 270H441V223H432Z"/>
               <path class="hydro lo-line" style="stroke-width:12" d="M448 214V196H504"/>
               <path class="metal" d="M500 186H522V206H500Z"/>
@@ -804,8 +844,11 @@
                 <path class="flow-lo" d="M437 276H398L383 299H297"/>
               </g>
               <path class="leader" d="M545 198H529"/><circle class="pin" cx="529" cy="198" r="3"/>
-              <text class="label" x="621" y="166" text-anchor="end">Niederdruck</text>
-              <text class="sub-label" x="621" y="188" text-anchor="end">Zulauf / Rücklauf</text>
+              <text class="label" x="621" y="161" text-anchor="end">
+                <tspan x="621">Kraftstoff-</tspan>
+                <tspan x="621" dy="22">Vorlauf</tspan>
+              </text>
+              <text class="sub-label" x="621" y="206" text-anchor="end">Niederdruck</text>
 
               <!-- Der kegelige Schließkörper sitzt links am Zulauf des Magnetventils. -->
               <g data-part="valve">
@@ -871,11 +914,26 @@
                 <path class="motion" d="M457 196Q478 175 477 149" data-show="up"/>
               </g>
 
-              <!-- Die Düsenfeder wirkt von oben. Druckkraft an der Nadelschulter hebt die Nadel. -->
-              <path class="metal" d="M226 351H274V359H226Z"/>
-              <g style="transform-origin:250px 362px;transform:scaleY(var(--pde-nozzle-spring-scale, 1))">
-                <path class="spring" d="M250 362L240 366L259 371L240 377L259 383L240 389L259 395L250 401"/>
+              <!-- Ausweichkolben und oberer Federteller verschieben sich gemeinsam. -->
+              <g data-part="deflection">
+                <path class="bore" d="M266 326V353H261V365H239V353H234V326"/>
+                <rect class="control-fill" x="236" y="326" width="28" height="15"
+                      style="height:calc(15px + var(--deflection-y, 0px));stroke:none"/>
+                <g style="transform:translateY(var(--deflection-y, 0px))">
+                  <path class="mechanical" d="M235 341H265V350H257V354H274V362H226V354H243V350H235Z"/>
+                  <path d="M240 344H260" fill="none" stroke="#f5fffb" stroke-opacity=".72" stroke-width="2"/>
+                </g>
+                <path class="leader" d="M192 356H202L225 358"/>
+                <circle class="pin" cx="225" cy="358" r="3"/>
+                <text class="label" x="20" y="362">Ausweichkolben</text>
+                <path class="motion" d="M211 329V350" data-show="deflectionMoving"/>
+                <path class="motion" d="M211 350V329" data-show="deflectionReturn"/>
+                <path class="flow-hi" d="M250 313V339" data-show="deflectionMoving"/>
+                <g style="transform-origin:250px 362px;transform:translateY(var(--deflection-y, 0px)) scaleY(var(--pde-nozzle-spring-scale, 1))">
+                  <path class="spring" d="M250 362L240 366L259 371L240 377L259 383L240 389L259 395L250 401"/>
+                </g>
               </g>
+              <!-- Die Düsenfeder wirkt von oben. Druckkraft an der Nadelschulter hebt die Nadel. -->
               <path class="metal" d="M226 405H241V423H233L226 429ZM274 405H259V423H267L274 429Z"/>
               <g data-part="needle">
                 <g class="needle">
@@ -884,6 +942,7 @@
                 </g>
                 <path class="leader" d="M147 453H193L244 458"/><circle class="pin" cx="244" cy="458" r="3"/>
                 <text class="label" x="20" y="459">Düsennadel</text>
+                <text class="sub-label" x="20" y="480" data-show="pilot">gedämpfter Nadelhub</text>
                 <path class="motion" d="M312 465V429" data-show="needleOpens"/>
                 <path class="motion" d="M312 429V465" data-show="needleCloses"/>
               </g>
@@ -896,9 +955,15 @@
               <path class="leader" d="M175 511H218M280 511H331" stroke-dasharray="4 5"/>
               <text class="sub-label" x="340" y="516">Brennraum</text>
               <g class="spray" data-show="inject">
-                <path class="hi-fill" d="M237 501L176 529L189 542ZM263 501L324 529L311 542Z" opacity=".58"/>
-                <path class="hi-fill" d="M237 502L215 547L228 546ZM263 502L285 547L272 546Z" opacity=".43"/>
-                <path class="hydro hi-line" style="stroke-width:2.4" d="M237 502L183 535M263 502L317 535M237 502L221 545M263 502L279 545" stroke-dasharray="2 7"/>
+                <g data-show="pilot">
+                  <path class="hi-fill" d="M237 501L208 515L214 522ZM263 501L292 515L286 522Z" opacity=".62"/>
+                  <path class="hydro hi-line" style="stroke-width:1.55" d="M237 502L211 519M263 502L289 519" stroke-dasharray="2 5"/>
+                </g>
+                <g data-show="main">
+                  <path class="hi-fill" d="M237 501L176 529L189 542ZM263 501L324 529L311 542Z" opacity=".58"/>
+                  <path class="hi-fill" d="M237 502L215 547L228 546ZM263 502L285 547L272 546Z" opacity=".43"/>
+                  <path class="hydro hi-line" style="stroke-width:2.4" d="M237 502L183 535M263 502L317 535M237 502L221 545M263 502L279 545" stroke-dasharray="2 7"/>
+                </g>
               </g>
             </svg>
           </div>
@@ -913,7 +978,8 @@
               <div><dt data-label="pressure"></dt><dd data-readout="pressure"></dd></div>
               <div><dt>Einspritzung</dt><dd data-readout="injection"></dd></div>
             </dl>
-            <svg class="chart" viewBox="0 0 360 112" role="img" aria-label="Qualitativer Verlauf von elektrischem Signal, Druck und Düsennadelhub">
+            <svg class="chart" viewBox="0 0 360 112" role="img" aria-label="Qualitativer Verlauf mit durchgehendem Signal, zwei Nadelhüben und Spritzpause">
+              <g class="chart-injection-windows" aria-hidden="true"></g>
               <g class="chart-grid">
                 <path d="M100 26H346M100 57H346M100 87H346M100 9V91M161.5 9V91M223 9V91M284.5 9V91M346 9V91"/>
               </g>
@@ -932,6 +998,14 @@
           </div>
         </div>
         <div class="panel-footer">
+          <div class="pde-phases" role="group" aria-label="Fünf Phasen wie im Schaubild">
+            <button type="button" data-pde-phase="fill" aria-pressed="false"><span class="phase-marker" aria-hidden="true">a</span><span class="phase-name">Befüllen</span></button>
+            <button type="button" data-pde-phase="pilot" aria-pressed="false"><span class="phase-marker" aria-hidden="true">b</span><span class="phase-name">Beginn der Vor<wbr>einspritzung</span></button>
+            <button type="button" data-pde-phase="pause" aria-pressed="false"><span class="phase-marker" aria-hidden="true">c</span><span class="phase-name">Ende der Vor<wbr>einspritzung</span></button>
+            <button type="button" data-pde-phase="main" aria-pressed="false"><span class="phase-marker" aria-hidden="true">d</span><span class="phase-name">Beginn der Haupt<wbr>einspritzung</span></button>
+            <button type="button" data-pde-phase="end" aria-pressed="false"><span class="phase-marker" aria-hidden="true">e</span><span class="phase-name">Ende der Haupt<wbr>einspritzung</span></button>
+          </div>
+          <p class="pilot-purpose">Die kleine Voreinspritzung bereitet die Zündung der Hauptmenge vor. Dadurch steigt der Druck im Brennraum weniger abrupt an und der Motor läuft leiser.</p>
           <div class="timeline">
             <label for="timeline-pde">Ablaufposition</label>
             <input id="timeline-pde" type="range" min="0" max="1000" value="0">
@@ -945,7 +1019,8 @@
           <div class="panel-notes">
             <div class="sources">
               <a class="source" href="https://www.cld.uni-rostock.de/storages/uni-rostock/Alle_MSF/LKV/Lehre_19/Verbrennungsmotoren_2/Vorlesung/2019_ss_7_Vorlesung-VM2_Brennverfahren_Diesel.pdf#page=43" target="_blank" rel="noopener">Universität Rostock, PDF-Seite 43</a>
-              
+              <a class="source" href="https://vwcampersite.wordpress.com/wp-content/uploads/2015/01/ssp_209-19tdi-motor-mit-pumpe-duse-einspritzsystem.pdf#page=11" target="_blank" rel="noopener">Volkswagen SSP 209, S. 11–16</a>
+              <span class=source-note>Bildvorlage · Fachkunde Fahrzeugtechnik, Europa-Lehrmittel, S. 351</span>
             </div>
             <p>Zeitlupe mit qualitativen Druckverläufen und vergrößerten Hüben.</p>
           </div>
@@ -1133,27 +1208,42 @@
       ]
     };
 
+    const pdeMilestones = [
+      ["fill", 0],
+      ["pilot", .406],
+      ["pause", .469],
+      ["main", .616],
+      ["end", .804]
+    ];
+
     const pde = {
       valveName: "Magnetventil / Abfluss",
-      pressureName: "Pumpenraumdruck",
+      pressureName: "Druck im Hochdruckraum",
       pressureShort: "Pumpendruck",
-      signal: [.158, .565],
-      valve: [[0, 0], [.184, 0], [.25, 1], [.587, 1], [.658, 0], [1, 0]],
-      pressure: [[0, .08], [.247, .08], [.263, .12], [.323, .35], [.362, .56], [.423, .84], [.55, .91], [.625, .88], [.658, .59], [.688, .36], [.749, .08]],
-      cam: [[0, 0], [.12, 47], [.19, 58], [.25, 68], [.34, 78], [.43, 91], [.59, 101], [.66, 113], [.72, 124], [.78, 152], [.96, 272], [1, 360]],
+      signal: [.262, .718],
+      valve: [[0, 0], [.274, 0], [.319, 1], [.729, 1], [.756, 0], [1, 0]],
+      // Qualitative, zeitlich gespreizte Stützpunkte, keine Messwerte.
+      pressure: [[0, .02], [.315, .02], [.352, .16], [.392, .31], [.419, .39],
+        [.438, .28], [.476, .17], [.5, .2], [.555, .35], [.586, .52],
+        [.642, .74], [.704, .93], [.745, .89], [.774, .38], [.804, .02]],
+      deflection: [[0, 0], [.419, 0], [.468, 1], [.77, 1], [.817, 0], [1, 0]],
+      // Eine Nockenumdrehung ab Mitte des Rückhubs, ohne Sprung im Bild.
+      cam: [[0, 203], [.08, 253], [.14, 300], [.17, 360], [.25, 405], [.29, 417],
+        [.369, 429], [.418, 439], [.469, 446], [.555, 455], [.616, 465],
+        [.718, 481], [.804, 499], [.877, 512], [1, 563]],
       steps: [
-        [0, "pressure", "Pumpenraum ist gefüllt", "Jeder Zylinder hat eine eigene Pumpe-Düse-Einheit. Der Kraftstoff steht vor dem Förderhub unter niedrigem Druck."],
-        [.12, "drive", "Förderhub bei offenem Abfluss", "Der Nocken bewegt den Kipphebel und drückt den Pumpenkolben abwärts. Der Kraftstoff weicht zum Niederdruckkreis aus."],
-        [.175, "signal", "Magnetspule erhält Strom", "Das Motorsteuergerät bestromt das Magnetventil noch während des Förderhubs."],
-        [.25, "valve", "Magnetventil schließt den Abfluss", "Das Ventil sperrt die Verbindung zum Niederdruckkreis und schließt den Kraftstoff im Pumpenraum ein."],
-        [.34, "pressure", "Weiterer Kolbenhub baut Druck auf", "Der weiterlaufende Pumpenkolben verdichtet den eingeschlossenen Kraftstoff. Der Hochdruck entsteht in dieser Einheit."],
-        [.43, "needle", "Düsennadel hebt ab", "Der Kraftstoffdruck ist jetzt hoch genug, um die Düsennadel gegen die Federkraft zu öffnen."],
-        [.578, "signal", "Magnetspule wird stromlos", "Das Motorsteuergerät schaltet den Strom im Magnetventil ab."],
-        [.65, "valve", "Magnetventil öffnet den Abfluss", "Kraftstoff strömt aus dem Pumpenraum in den Niederdruckkreis."],
-        [.67, "pressure", "Pumpenraumdruck fällt", "Durch den offenen Abfluss sinkt der Druck im Pumpenraum und an der Nadelschulter."],
-        [.72, "needle", "Düsennadel sitzt wieder", "Die Düsenfeder schließt die Nadel. Der Pumpenkolben läuft zunächst weiter abwärts."],
-        [.88, "plunger", "Pumpenraum füllt sich", "Die Rückstellfeder bewegt den Pumpenkolben aufwärts. Kraftstoff strömt über das offene Ventil nach."],
-        [1, "pressure", "Pumpenraum ist wieder gefüllt", "Die Einheit ist für den nächsten Förderhub bereit."]
+        [0, "plunger", "Befüllen", "Die Kolbenfeder hebt den Pumpenkolben an. Das stromlose Magnetventil ist offen, sodass Kraftstoff aus dem Vorlauf in den Hochdruckraum strömt."],
+        [.22, "drive", "Förderhub beginnt", "Der Einspritznocken drückt den Pumpenkolben über den Rollenkipphebel nach unten. Kraftstoff weicht zunächst in den Vorlauf aus."],
+        [.268, "signal", "Magnetspule erhält Strom", "Das Motorsteuergerät bestromt das Magnetventil während des Förderhubs."],
+        [.32, "valve", "Magnetventil schließt", "Die Magnetventilnadel sperrt den Weg zum Vorlauf. Der Pumpenkolben fördert weiter und baut Druck auf."],
+        [.356, "pressure", "Druck steigt", "Der weiterlaufende Pumpenkolben verdichtet den eingeschlossenen Kraftstoff in der Pumpe-Düse-Einheit dieses Zylinders."],
+        [.406, "needle", "Voreinspritzung beginnt", "Der Druck hebt die Düsennadel leicht an. Eine hydraulische Dämpfung begrenzt den Hub. Eine kleine Kraftstoffmenge tritt aus."],
+        [.469, "deflection", "Voreinspritzung endet", "Der Druck schiebt den Ausweichkolben nach unten. Der Hochdruckraum wird größer, der Druck fällt kurz und die stärker gespannte Düsenfeder schließt die Nadel. Das Magnetventil bleibt geschlossen."],
+        [.525, "pressure", "Spritzpause", "Der Pumpenkolben läuft weiter abwärts. Der Druck steigt erneut, bis er die höher vorgespannte Düsenfeder überwinden kann."],
+        [.616, "needle", "Haupteinspritzung beginnt", "Der höhere Druck hebt die Düsennadel erneut an. Sie öffnet weiter und die Hauptmenge wird eingespritzt."],
+        [.724, "signal", "Magnetspule wird stromlos", "Das Motorsteuergerät beendet die Ansteuerung. Die Feder des Magnetventils öffnet den Weg zum Niederdruck-Vorlauf."],
+        [.804, "valve", "Haupteinspritzung endet", "Durch das offene Magnetventil entweicht Kraftstoff in den Vorlauf. Der Druck fällt, die Düsennadel schließt und die Feder drückt den Ausweichkolben zurück."],
+        [.968, "plunger", "Hochdruckraum füllt sich erneut", "Die Kolbenfeder hebt den Pumpenkolben wieder an. Das offene Magnetventil gibt den Weg vom Vorlauf zum Hochdruckraum frei."]
       ]
     };
 
@@ -1177,17 +1267,36 @@
       const actor = lesson.actor ? interpolate(lesson.actor, t, true) : 0;
       const on = t >= lesson.signal[0] && t < lesson.signal[1];
       const cam = isPump ? interpolate(lesson.cam, t) : 0;
+      const camPhase = cam % 360;
       const open = isPump ? valve < .88 : valve > (system === "piezo" ? .48 : .12);
-      const lift = smooth(isPump ? (pressure - .51) / .31 : (.70 - pressure) / .22);
+      const deflection = isPump ? interpolate(lesson.deflection, t, true) : 0;
+      const beforeMain = isPump && t < .51;
+      const lift = isPump
+        ? (beforeMain ? .31 : 1) * smooth((pressure - (.26 + .14 * deflection)) / (beforeMain ? .07 : .24))
+        : smooth((.70 - pressure) / .22);
       const injecting = lift > .014;
-      const down = isPump && cam > 0 && cam < 152;
-      const up = isPump && cam > 152 && cam < 272;
+      const pilot = beforeMain && injecting;
+      const main = isPump && !beforeMain && injecting;
+      const down = isPump && camPhase > 0 && camPhase < 152;
+      const up = isPump && camPhase > 152 && camPhase < 272;
       const bleed = !isPump && open;
       const refill = isPump ? up && open : !open && trend > .0005;
       const spill = isPump && open && down;
+      const deflectionMoving = isPump && t >= .419 && t <= .469;
+      const deflectionReturn = isPump && t >= .77 && t < .817;
+      const pause = isPump && !open && deflection > .45 && !injecting && t < .6;
+      let milestone = "";
+      if (isPump) {
+        if (t <= .17) milestone = "fill";
+        else if (pilot) milestone = "pilot";
+        else if (pause) milestone = "pause";
+        else if (main) milestone = "main";
+        else if (t >= .774 && down) milestone = "end";
+        else if (refill) milestone = "fill";
+      }
       return {
-        actor, bleed, cam, down, injecting, lift, on, open, pressure, refill, spill, trend, up, valve,
-        t
+        actor, bleed, cam, deflection, deflectionMoving, deflectionReturn, down, injecting, lift, main,
+        milestone, on, open, pause, pilot, pressure, refill, spill, trend, up, valve, t
       };
     }
 
@@ -1218,6 +1327,10 @@
         bleed: state.bleed,
         refill: state.refill,
         inject: state.injecting,
+        pilot: state.pilot,
+        main: state.main,
+        deflectionMoving: state.deflectionMoving,
+        deflectionReturn: state.deflectionReturn,
         needleOpens: part === "needle" && state.injecting && (isPump ? state.trend >= -.004 : state.trend <= .004),
         needleCloses: part === "needle" ? !state.injecting : state.lift > 0 && (isPump ? state.trend < -.008 : state.trend > .008),
         valveLifts: part === "valve" && state.open && state.on,
@@ -1254,12 +1367,14 @@
       svg.style.setProperty("--flow-offset", (-360 * state.t).toFixed(1));
       svg.style.setProperty("--spray-opacity", String(.42 + .58 * state.lift));
       if (isPump) {
-        const { plunger, rocker } = camMotion(state.cam);
+        const { plunger, rocker } = camMotion(state.cam % 360);
+        const deflectionY = 9 * state.deflection;
+        svg.style.setProperty("--deflection-y", deflectionY.toFixed(3) + "px");
         svg.style.setProperty("--plunger-y", plunger.toFixed(3) + "px");
         svg.style.setProperty("--rocker-angle", rocker.toFixed(3) + "deg");
         svg.style.setProperty("--cam-angle", (-state.cam).toFixed(3) + "deg");
         svg.style.setProperty("--pump-spring-scale", (1 - plunger / 104).toFixed(4));
-        svg.style.setProperty("--pde-nozzle-spring-scale", (1 + needleY / 39).toFixed(4));
+        svg.style.setProperty("--pde-nozzle-spring-scale", (1 - (Math.abs(needleY) + deflectionY) / 39).toFixed(4));
         svg.style.setProperty("--pde-valve-spring-scale", (1 - 12 * state.valve / 36).toFixed(4));
       }
     }
@@ -1273,6 +1388,27 @@
         { field: "lift", bottom: 87, height: 18, css: "needle-trace" }
       ];
       const samples = Array.from({ length: 201 }, (_, i) => sample(system, i / 200));
+      const windows = chart.querySelector(".chart-injection-windows");
+      if (windows) {
+        [["pilot", "Vor"], ["main", "Haupt"]].forEach(([key, title]) => {
+          const first = samples.findIndex(item => item[key]);
+          const last = samples.reduce((found, item, i) => item[key] ? i : found, first);
+          const left = from + width * samples[first].t;
+          const span = width * (samples[last].t - samples[first].t);
+          const shade = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+          shade.setAttribute("x", left);
+          shade.setAttribute("y", 9);
+          shade.setAttribute("width", span);
+          shade.setAttribute("height", 82);
+          windows.appendChild(shade);
+          const label = document.createElementNS("http://www.w3.org/2000/svg", "text");
+          label.setAttribute("x", left + span / 2);
+          label.setAttribute("y", 105);
+          label.setAttribute("text-anchor", "middle");
+          label.textContent = title;
+          windows.appendChild(label);
+        });
+      }
       lanes.forEach(({ field, bottom, height, css }) => {
         const path = samples.map((state, index) => {
           const x = from + width * state.t;
@@ -1317,6 +1453,8 @@
       const slider = panel.querySelector("input[type='range']");
       const chart = panel.querySelector(".chart");
       const cursor = chart.querySelector(".chart-cursor");
+      const milestoneButtons = Array.from(panel.querySelectorAll("[data-pde-phase]"));
+      const duration = system === "pde" ? 20500 : 14500;
       const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
       let time = 0;
       let index = 0;
@@ -1342,7 +1480,13 @@
         }
         setText(valve, state.open ? "Offen" : "Geschlossen");
         setText(pressure, pressureText(system, state));
-        setText(injection, state.injecting ? "Aktiv" : "Aus");
+        const injectionLabel = state.pilot ? "Voreinspritzung" : state.main ? "Haupteinspritzung"
+          : state.pause ? "Spritzpause" : state.injecting ? "Aktiv" : "Aus";
+        setText(injection, injectionLabel);
+        milestoneButtons.forEach(button => {
+          const active = String(button.dataset.pdePhase === state.milestone);
+          if (button.getAttribute("aria-pressed") !== active) button.setAttribute("aria-pressed", active);
+        });
         injection.parentElement.classList.toggle("injection-active", state.injecting);
         back.disabled = index === 0 && time <= point;
         step.disabled = index === last;
@@ -1371,7 +1515,7 @@
       }
 
       function advance(now) {
-        const target = clamp((now - origin) / 14500);
+        const target = clamp((now - origin) / duration);
         if (!motionPreference.matches) {
           seek(target);
         } else {
@@ -1390,6 +1534,11 @@
       back.addEventListener("click", () => goTo(time - steps[index][0] > .002 ? index : index - 1));
       step.addEventListener("click", () => goTo(index + 1));
       reset.addEventListener("click", () => goTo(0));
+      milestoneButtons.forEach(button => button.addEventListener("click", () => {
+        const [, point] = pdeMilestones.find(([key]) => key === button.dataset.pdePhase);
+        stop();
+        seek(point);
+      }));
       slider.addEventListener("input", () => {
         stop();
         seek(Number(slider.value) / 1000);
@@ -1400,7 +1549,7 @@
           return;
         }
         if (time >= 1) seek(0);
-        origin = performance.now() - time * 14500;
+        origin = performance.now() - time * duration;
         setText(play, "Wiedergabe pausieren");
         frame = requestAnimationFrame(advance);
       });
@@ -1439,6 +1588,8 @@
       });
     });
 
+    if (location.hash === "#tab-pde") selectTab(tabs.findIndex(tab => tab.id === "tab-pde"));
+
     document.addEventListener("visibilitychange", () => {
       if (document.hidden) panels.forEach(lesson => lesson.stop());
     });
@@ -1451,10 +1602,10 @@
         [.46, "needle", "Düsennadel hebt ab", "Raildruck an der Nadelschulter überwiegt und hebt die Nadel an."]
       ],
       pde: [
-        [.12, "valve", "Abfluss offen", "Der Pumpenkolben fördert bereits. Kraftstoff weicht in den Niederdruckkreis aus."],
-        [.25, "valve", "Abfluss schließt", "Das Magnetventil sperrt den Abfluss. Der Pumpenkolben bewegt sich weiter."],
-        [.34, "pressure", "Pumpenraumdruck steigt", "Der Pumpenkolben verdichtet den eingeschlossenen Kraftstoff."],
-        [.43, "needle", "Düsennadel hebt ab", "Der im Pumpenraum erzeugte Druck überwindet die Federkraft."]
+        [.22, "valve", "Abfluss offen", "Der Pumpenkolben fördert bereits. Kraftstoff weicht in den Niederdruck-Vorlauf aus."],
+        [.32, "valve", "Abfluss schließt", "Das Magnetventil sperrt den Weg zum Vorlauf. Der Pumpenkolben bewegt sich weiter."],
+        [.356, "pressure", "Druck im Hochdruckraum steigt", "Der Pumpenkolben verdichtet den eingeschlossenen Kraftstoff."],
+        [.406, "needle", "Düsennadel hebt ab", "Der Druck überwindet die Federkraft. Beim gezeigten Pumpe-Düse-System beginnt dabei die Voreinspritzung."]
       ]
     };
     const compareButtons = Array.from(document.querySelectorAll("[data-compare]"));
