@@ -1,0 +1,1531 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Interaktive Schnittzeichnungen zu Common Rail und Pumpe-Düse für den Kfz-Unterricht der 11. Klasse.">
+  <title>Diesel-Einspritzsysteme · Kfz-Technik</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #13233e;
+      --muted: #506079;
+      --primary: #2450bd;
+      --primary-dark: #193d95;
+      --border: #cbd6e6;
+      --paper: #fff;
+      --wash: #edf2f8;
+      --navy: #101f3a;
+      --hi-fill: #f49f3d;
+      --hi-line: #ab4b14;
+      --lo-fill: #9cdaf3;
+      --lo-line: #237aa6;
+      --electric: #7643a6;
+      --mechanical: #13765c;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 100%;
+      color: var(--ink);
+      background: var(--wash);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; line-height: 1.48; }
+    button, a, input { -webkit-tap-highlight-color: transparent; }
+    button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; }
+    button:disabled { cursor: default; }
+    a { color: var(--primary-dark); }
+    a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-visible {
+      outline: 3px solid #3475de;
+      outline-offset: 3px;
+    }
+    [hidden] { display: none !important; }
+    .skip {
+      position: absolute;
+      z-index: 4;
+      inset: .5rem auto auto .5rem;
+      padding: .8rem 1rem;
+      border-radius: .4rem;
+      background: var(--paper);
+      transform: translateY(-160%);
+    }
+    .skip:focus { transform: none; }
+    .wrap { width: min(100% - 3.2rem, 76rem); margin-inline: auto; }
+    .site-header { border-bottom: 1px solid #d5deec; background: var(--paper); }
+    .header-inner { min-height: 3.65rem; display: flex; justify-content: space-between; align-items: center; gap: .45rem 1rem; }
+    .brand { display: flex; align-items: center; gap: .65rem; text-decoration: none; font-weight: 720; color: var(--ink); }
+    .brand svg { flex: 0 0 auto; width: 32px; height: 32px; }
+    .grade { color: var(--muted); font-weight: 550; }
+    nav { display: flex; align-items: center; gap: .2rem; }
+    nav a {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      padding: 0 .65rem;
+      font-size: .92rem;
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 640;
+      border-radius: .4rem;
+    }
+    nav a:hover { background: #e8eefb; color: var(--primary-dark); }
+    main.wrap { padding-bottom: 4rem; }
+    .intro {
+      position: relative;
+      isolation: isolate;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(16rem, auto);
+      align-items: center;
+      gap: .85rem 2rem;
+      margin: 1rem 0 1.15rem;
+      padding: clamp(1.2rem, 2.8vw, 2.2rem);
+      border-radius: 1rem;
+      background: linear-gradient(115deg, #10203d 42%, #213d74 100%);
+      color: #fff;
+    }
+    .intro::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      border-radius: inherit;
+      background: repeating-linear-gradient(90deg, transparent 0 31px, #dce7ff13 31px 32px),
+                  repeating-linear-gradient(0deg, transparent 0 31px, #dce7ff13 31px 32px);
+      mask-image: linear-gradient(90deg, transparent 40%, black);
+    }
+    h1, h2, h3, p { margin: 0; }
+    h1, h2, h3 { line-height: 1.14; }
+    h1 { font-size: clamp(2.07rem, 4vw, 3.55rem); letter-spacing: -.042em; font-weight: 780; }
+    .intro > div > p { margin-top: .48rem; font-size: clamp(1rem, 1.7vw, 1.19rem); color: #d3e2ff; }
+    .questions { border-left: 2px solid #93b7ff; padding-left: .95rem; }
+    .questions > span { display: block; font-size: .8rem; font-weight: 750; color: #b6d0ff; letter-spacing: .045em; text-transform: uppercase; }
+    .questions ol { margin: .26rem 0 0; padding-left: 1.15rem; font-weight: 610; }
+    .questions li + li { margin-top: .14rem; }
+    .questions li::marker { color: #b6d0ff; font-weight: 750; }
+    .lesson, .section-block { scroll-margin-top: 1rem; }
+    .tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .32rem; padding: .32rem; border: 1px solid var(--border); background: #e1e9f4; border-radius: .73rem; }
+    .tabs button {
+      min-height: 3.05rem;
+      padding: .38rem .72rem;
+      border: 1px solid transparent;
+      border-radius: .45rem;
+      background: transparent;
+      font-weight: 720;
+      line-height: 1.3;
+      text-align: left;
+    }
+    .tabs button span { display: block; font-size: .76rem; font-weight: 650; color: var(--muted); }
+    .tabs button[aria-selected="true"] { background: var(--paper); color: var(--primary-dark); border-color: #bacae9; box-shadow: 0 1px 3px #16264518; }
+    .tabs button[aria-selected="false"]:hover { background: #f0f4fb; }
+    .legend-bar { display: flex; align-items: center; flex-wrap: wrap; column-gap: 1rem; row-gap: .3rem; padding: .72rem .05rem; }
+    .legend { display: flex; flex-wrap: wrap; column-gap: .86rem; row-gap: .3rem; padding: 0; margin: 0; list-style: none; }
+    .legend li { display: inline-flex; align-items: center; gap: .38rem; font-size: .88rem; font-weight: 640; }
+    .key { width: 1rem; height: .75rem; flex: 0 0 auto; border: 2px solid; border-radius: .2rem; }
+    .key.high { background: var(--hi-fill); border-color: var(--hi-line); }
+    .key.low { background: var(--lo-fill); border-color: var(--lo-line); }
+    .key.electric { height: 0; border-top: 3px dashed var(--electric); border-inline: 0; border-bottom: 0; border-radius: 0; }
+    .key.movement { background: #a9dec7; border-color: var(--mechanical); }
+    .legend-bar p { font-size: .84rem; color: var(--muted); }
+    .panel { margin: 0; border: 1px solid var(--border); border-radius: .95rem; overflow: hidden; background: var(--paper); box-shadow: 0 .4rem 1.55rem #172d4a0b; }
+    .panel-heading { padding: .65rem 1rem; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .25rem .8rem; }
+    .panel-heading h2 { font-size: clamp(1.1rem, 2.15vw, 1.51rem); letter-spacing: -.025em; }
+    .panel-heading span { font-size: .85rem; color: var(--muted); }
+    .workbench { display: grid; grid-template-columns: minmax(0, 1fr) minmax(16.1rem, 29%); }
+    .drawing {
+      padding: .25rem 0;
+      display: grid;
+      place-items: center;
+      min-width: 0;
+      background-color: #f7faff;
+      background-image: linear-gradient(#dae5f48c 1px, transparent 1px), linear-gradient(90deg, #dae5f48c 1px, transparent 1px);
+      background-size: 19px 19px;
+    }
+    .cutaway { display: block; width: 100%; height: auto; max-width: 43.5rem; }
+    .drawing > .cutaway { max-height: 460px; max-height: clamp(404px, 55svh, 560px); }
+    .step-panel {
+      background: var(--navy);
+      color: #f3f7ff;
+      padding: clamp(.85rem, 1.8vw, 1.3rem);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-width: 0;
+    }
+    .step-count { align-self: flex-start; background: #263d66; color: #dceaff; padding: .22rem .58rem; border-radius: .38rem; font-size: .81rem; font-weight: 720; font-variant-numeric: tabular-nums; }
+    .step-title { margin-top: .8rem; font-size: clamp(1.17rem, 1.8vw, 1.57rem); letter-spacing: -.015em; }
+    .step-text { min-height: 5.85em; margin-top: .45rem; color: #d2dff4; font-size: .96rem; }
+    .readout { margin: .55rem 0 .65rem; border-top: 1px solid #3b4e6d; font-size: .87rem; }
+    .readout > div { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .1rem .5rem; border-bottom: 1px solid #3b4e6d; padding-block: .38rem; }
+    .readout dt { color: #bbcce7; }
+    .readout dd { margin: 0; font-weight: 720; }
+    .injection-active dd { color: #9eeac6; }
+    .chart { display: block; width: 100%; min-height: 5.25rem; max-height: 7rem; border-radius: .48rem; background: #162847; }
+    .chart text { font: 650 12px system-ui, -apple-system, sans-serif; }
+    .chart path { fill: none; vector-effect: non-scaling-stroke; }
+    .chart-grid path { stroke: #536789; stroke-width: .8; }
+    .chart .electrical-text { fill: #d3b3ff; }
+    .chart .pressure-text { fill: #ffd5a1; }
+    .chart .needle-text { fill: #9ee5bf; }
+    .chart .electrical-trace { stroke: #d3b3ff; stroke-width: 1.65; }
+    .chart .pressure-trace { stroke: #ffc07c; stroke-width: 1.65; }
+    .chart .needle-trace { stroke: #9ee5bf; stroke-width: 1.65; }
+    .chart .chart-time { fill: #c6d6ef; font-size: 11px; }
+    .chart-cursor { fill: #e5eeff; stroke: #e5eeff; stroke-width: 1.1; }
+    .panel-footer { border-top: 1px solid var(--border); padding: .48rem 1rem .48rem; }
+    .timeline { display: flex; align-items: center; gap: .8rem; margin-bottom: .15rem; }
+    .timeline label { font-size: .86rem; color: var(--muted); font-weight: 675; }
+    .timeline input { --progress: 0%; flex: 1; min-width: 0; width: 100%; margin: 0; height: 44px; padding: 0; appearance: none; -webkit-appearance: none; background: none; cursor: pointer; border-radius: .35rem; }
+    .timeline input::-webkit-slider-runnable-track { height: 5px; background: linear-gradient(90deg, var(--primary) var(--progress), #d5dfed var(--progress)); border-radius: 3px; }
+    .timeline input::-moz-range-track { height: 5px; background: linear-gradient(90deg, var(--primary) var(--progress), #d5dfed var(--progress)); border-radius: 3px; }
+    .timeline input::-webkit-slider-thumb { width: 22px; height: 22px; margin-top: -8.5px; appearance: none; -webkit-appearance: none; background: var(--primary); border: 3px solid #fff; box-shadow: 0 0 0 1px var(--primary); border-radius: 50%; }
+    .timeline input::-moz-range-thumb { width: 16px; height: 16px; background: var(--primary); border: 3px solid #fff; box-shadow: 0 0 0 1px var(--primary); border-radius: 50%; }
+    .controls { display: flex; flex-wrap: wrap; gap: .5rem; }
+    .controls button, .compare-toggle button {
+      min-height: 46px;
+      padding: .5rem .85rem;
+      border: 1px solid #aebed7;
+      background: white;
+      border-radius: .48rem;
+      font-weight: 690;
+    }
+    .controls button:hover:not(:disabled), .compare-toggle button:hover:not([aria-pressed="true"]) { background: #edf2ff; }
+    .controls .primary, .compare-toggle button[aria-pressed="true"] { background: var(--primary); color: white; border-color: var(--primary); }
+    .controls .primary:hover:not(:disabled) { background: var(--primary-dark); }
+    .controls button:disabled { background: #edf1f7; color: #607087; border-color: #d4dfed; }
+    .controls [data-action="play"] { min-width: 13.7rem; }
+    .panel-notes { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 0 .8rem; margin-top: .18rem; }
+    .sources { display: flex; flex-wrap: wrap; gap: 0 .8rem; }
+    .source { display: inline-flex; align-items: center; min-height: 38px; font-size: .83rem; font-weight: 650; text-underline-offset: .15em; }
+    .panel-notes p { font-size: .82rem; color: var(--muted); padding-block: .35rem; }
+    .section-block { margin-top: clamp(2.65rem, 5vw, 4.2rem); }
+    .section-intro { margin-bottom: .9rem; }
+    .section-intro h2 { font-size: clamp(1.7rem, 3.15vw, 2.5rem); font-weight: 765; letter-spacing: -.036em; }
+    .section-intro p { margin-top: .42rem; color: var(--muted); }
+    .compare-toggle { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: .75rem; }
+    .compare-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+    .compare-card { display: grid; grid-template-rows: auto minmax(6.6rem, 1fr) auto; min-width: 0; overflow: hidden; border: 1px solid var(--border); border-radius: .72rem; background: var(--paper); }
+    .compare-card h3 { padding: .72rem .95rem .24rem; font-size: clamp(1.08rem, 2vw, 1.42rem); }
+    .compare-card h3 span { color: var(--muted); display: block; margin-top: .23rem; font-size: .73em; font-weight: 600; }
+    .compare-diagram { display: grid; place-items: center; border-top: 1px solid var(--border); background: #f7faff; }
+    .compare-diagram .cutaway { max-width: 600px; }
+    .compare-caption { padding: .5rem .95rem .75rem; }
+    .compare-caption strong { display: block; margin-bottom: .16rem; color: var(--primary-dark); font-size: clamp(1.02rem, 2.18vw, 1.26rem); }
+    .table-wrap { background: white; border: 1px solid var(--border); border-radius: .72rem; overflow: auto; }
+    table { border-collapse: collapse; width: 100%; text-align: left; }
+    th, td { padding: .83rem .95rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+    thead { background: var(--navy); color: white; }
+    tbody th { white-space: nowrap; }
+    tbody th span { color: var(--muted); font-size: .9em; font-weight: 600; }
+    tbody tr:nth-child(even) { background: #f5f8fe; }
+    tbody tr:last-child > * { border-bottom: 0; }
+    .quiz-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; }
+    .quiz-card { min-width: 0; margin: 0; border: 1px solid var(--border); border-radius: .72rem; padding: .8rem; background: var(--paper); }
+    .quiz-card legend { margin-inline: .1rem; padding-inline: .35rem; max-width: calc(100% - .2rem); font-weight: 740; }
+    .answers { display: grid; gap: .45rem; }
+    .answers button { min-height: 46px; text-align: left; border: 1px solid #b5c5df; border-radius: .45rem; background: #f7f9ff; padding: .47rem .64rem; }
+    .answers button:hover { background: #e8eefb; }
+    .answers button.correct { border-color: #267959; background: #e0f1e7; color: #154b35; font-weight: 700; }
+    .answers button.incorrect { border-color: #a75e3b; background: #fcefdf; color: #783719; font-weight: 700; }
+    .feedback { margin-top: .7rem; min-height: 4.6em; color: var(--muted); }
+    .feedback.correct { color: #154b35; }
+    .feedback.incorrect { color: #783719; }
+
+    .shared-defs { position: absolute; width: 0; height: 0; overflow: hidden; pointer-events: none; }
+    .cutaway {
+      --control-fill: var(--hi-fill);
+      --control-line: var(--hi-line);
+    }
+    .cutaway .shell { fill: url(#section-hatch); stroke: #395562; stroke-width: 2; stroke-linejoin: round; }
+    .cutaway .bore { fill: #f7fafb; stroke: #6b8491; stroke-width: 1.6; stroke-linejoin: round; }
+    .cutaway .metal { fill: url(#section-steel); stroke: #3a5663; stroke-width: 1.8; stroke-linejoin: round; }
+    .cutaway .mechanical { fill: #a9dec7; stroke: #286954; stroke-width: 2; stroke-linejoin: round; }
+    .cutaway .coil { fill: #e5dfee; stroke: #635675; stroke-width: 1.8; }
+    .cutaway .wire { fill: none; stroke: #746983; stroke-width: 3; stroke-dasharray: 6 4; stroke-linecap: round; stroke-linejoin: round; }
+    .cutaway .signal-on { stroke: var(--electric); stroke-width: 4; }
+    .cutaway .hydro, .cutaway .control-line { fill: none; stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
+    .cutaway .hi-line { stroke: var(--hi-line); }
+    .cutaway .lo-line { stroke: var(--lo-line); }
+    .cutaway .control-line { stroke: var(--control-line);  }
+    .cutaway .hi-fill { fill: var(--hi-fill); stroke: var(--hi-line); stroke-width: 1.5; }
+    .cutaway .lo-fill { fill: var(--lo-fill); stroke: var(--lo-line); stroke-width: 1.5; }
+    .cutaway .control-fill { fill: var(--control-fill); stroke: var(--control-line); stroke-width: 1.5;  }
+    .cutaway .leader { fill: none; stroke: #647f8d; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+    .cutaway .pin { fill: #52717f; }
+    .cutaway .label, .cutaway .sub-label {
+      font: 730 21px system-ui, -apple-system, sans-serif;
+      fill: #173441;
+      paint-order: stroke;
+      stroke: #f7faff;
+      stroke-width: 3px;
+      stroke-linejoin: round;
+    }
+    .cutaway .sub-label { font-weight: 560; font-size: 15px; fill: #3d5a69; }
+    .cutaway .flow-hi, .cutaway .flow-lo, .cutaway .motion {
+      fill: none;
+      stroke-width: 2.6;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      pointer-events: none;
+    }
+    .cutaway .flow-hi { stroke: #9d3e09; stroke-dasharray: 5 5; stroke-dashoffset: var(--flow-offset, 0); marker-end: url(#arrow-hi); }
+    .cutaway .flow-lo { stroke: #075a83; stroke-dasharray: 5 5; stroke-dashoffset: var(--flow-offset, 0); marker-end: url(#arrow-lo); }
+    .cutaway .motion { stroke: var(--mechanical); marker-end: url(#arrow-move); }
+    .cutaway .needle { transform: translateY(var(--needle-y, 0px));  }
+    .cutaway .valve-move { transform: translate(var(--valve-x, 0px), var(--valve-y, 0px));  }
+    .cutaway .actor-move { transform: translateY(var(--actor-y, 0px));  }
+    .cutaway .piezo-stack { transform: scaleY(var(--actor-scale, 1)); transform-box: fill-box; transform-origin: 50% 0;  }
+    .cutaway [data-show]:not([data-active]), .cutaway:not([data-inject="true"]) .spray { display: none; }
+    .cutaway .spray { fill: #e17a28; opacity: var(--spray-opacity, 1); }
+    .cutaway :is(path, rect, circle).focus-part,
+    .cutaway g.focus-part :is(path, rect, circle):not(.leader, .pin, .motion) {
+      filter: drop-shadow(0 0 2.7px #365baf);
+    }
+    .cutaway .label.focus-part, .cutaway g.focus-part .label {
+      fill: #193d95;
+      text-decoration: underline;
+    }
+
+    .cutaway .piezo-layers { fill: none; stroke: #756a8b; stroke-width: 1.55; stroke-linecap: round; }
+    .cutaway .piezo-coupler-fluid { fill: #d7e9e9; stroke: #667e8a; stroke-width: 1.25; }
+    .cutaway .spring { fill: none; stroke: #59717d; stroke-width: 2.5; }
+    .cutaway .spray .hydro { stroke-width: 3; }
+
+    @media (max-width: 900px) {
+      .wrap { width: calc(100% - 1.9rem); }
+      .intro { padding: 1.2rem; }
+      .workbench { grid-template-columns: minmax(0, 1fr) minmax(13.5rem, 30%); }
+      .step-panel { padding: .8rem; }
+      .step-text { min-height: 0; }
+      .panel-heading, .panel-footer { padding-inline: .75rem; }
+      .table-wrap th, .table-wrap td { padding: .7rem .6rem; }
+      .quiz-grid { grid-template-columns: 1fr; }
+      .feedback { min-height: 2.9em; }
+    }
+    @media (max-width: 700px) {
+      .intro { grid-template-columns: 1fr; gap: .85rem; }
+      .header-inner { flex-wrap: wrap; align-content: center; padding-block: .32rem; }
+      .workbench { grid-template-columns: 1fr; }
+      .drawing > .cutaway { max-height: none; }
+      .step-panel { border-top: 1px solid var(--border); }
+      .chart { max-width: 380px; }
+      .step-title { margin-top: .52rem; }
+      .readout { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 .5rem; }
+      .readout div { display: block; }
+      .compare-caption { padding: .5rem .6rem .65rem; }
+      .compare-card h3 { padding: .62rem .6rem .2rem; }
+      table { min-width: 620px; }
+    }
+    @media (max-width: 480px) {
+      .wrap { width: calc(100% - 1.1rem); }
+      .intro { padding: 1rem .86rem; }
+      nav { width: 100%; justify-content: space-between; gap: 0; }
+      nav a { min-height: 42px; font-size: .82rem; padding-inline: .26rem; }
+      h1 { font-size: clamp(1.72rem, 7.6vw, 2.45rem); overflow-wrap: anywhere; }
+      .tabs { gap: .18rem; padding: .23rem; }
+      .tabs button { font-size: .86rem; padding-inline: .33rem; }
+      .tabs button span { font-size: .73rem; }
+      .controls { display: grid; grid-template-columns: 1fr 1fr; }
+      .controls button { padding-inline: .3rem; font-size: .89rem; }
+      .controls [data-action="play"] { min-width: 0; }
+      .compare-toggle { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .3rem; }
+      .compare-toggle button { padding-inline: .22rem; font-size: .88rem; }
+      .compare-grid { gap: .35rem; }
+      .compare-caption { font-size: .9rem; }
+      .compare-diagram text { display: none; }
+    }
+    @media (forced-colors: active) {
+      .tabs button[aria-selected="true"], .compare-toggle button[aria-pressed="true"] { border-color: Highlight; }
+      .timeline input { appearance: auto; }
+    }
+    @media (701px <= width <= 900px) {
+      .chart text { font-size: 13px; }
+      .chart .chart-time { font-size: 12px; }
+    }
+    @media (min-width: 701px) {
+      .compare-diagram .cutaway { max-height: 440px; max-height: min(53svh, 466px); }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#schnittzeichnungen">Zu den Schnittzeichnungen</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="klasse-11.html" aria-label="Zur Themenübersicht der 11. Klasse">
+        <svg viewBox="0 0 32 32" width="36" height="36" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#244cb5"/>
+          <path d="M16 5v4m-5 0h10v5h-2v8l-3 3-3-3v-8h-2zM21 11h4m-9 16v2m-5-3-2 2m12-2 2 2" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span><span class="grade">Themenübersicht</span> · 11. Klasse</span>
+      </a>
+      <nav aria-label="Abschnitte">
+        <a href="#schnittzeichnungen">Schnittzeichnungen</a>
+        <a href="#vergleich">Vergleich</a>
+        <a href="#wissenstest">Wissenstest</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="start" class="wrap">
+    <section class="intro" aria-labelledby="page-title">
+      <div>
+        <h1 id="page-title">Diesel-Einspritzsysteme</h1>
+        <p>Druckaufbau und Einspritzbeginn im Schnitt</p>
+      </div>
+      <div class="questions">
+        <span>Leitfragen</span>
+        <ol>
+          <li>Wo entsteht der Einspritzdruck?</li>
+          <li>Wie wird die Einspritzung ausgelöst?</li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="schnittzeichnungen" class="lesson" aria-label="Interaktive Schnittzeichnungen">
+      <div class="tabs" role="tablist" aria-label="Einspritzsystem auswählen">
+        <button type="button" id="tab-solenoid" role="tab" aria-selected="true" aria-controls="panel-solenoid"><span>Common Rail</span> Magnetventil</button>
+        <button type="button" id="tab-piezo" role="tab" aria-selected="false" aria-controls="panel-piezo" tabindex="-1"><span>Common Rail</span> Piezoaktor</button>
+        <button type="button" id="tab-pde" role="tab" aria-selected="false" aria-controls="panel-pde" tabindex="-1"><span>Pumpe-Düse</span> Magnetventil</button>
+      </div>
+
+      <div class="legend-bar">
+        <ul class="legend" aria-label="Gemeinsame Farblegende">
+          <li><span class="key high" aria-hidden="true"></span>Hochdruck</li>
+          <li><span class="key low" aria-hidden="true"></span>Niederdruck / Rücklauf</li>
+          <li><span class="key electric" aria-hidden="true"></span>Elektrisches Signal</li>
+          <li><span class="key movement" aria-hidden="true"></span>Mechanische Bewegung</li>
+        </ul>
+        <p>Pfeile zeigen die Richtung. Der Farbverlauf von Blau zu Orange zeigt den Druckanstieg.</p>
+      </div>
+
+      <figure class="panel" id="panel-solenoid" role="tabpanel" aria-labelledby="tab-solenoid" data-lesson="solenoid">
+        <div class="panel-heading">
+          <h2>Common-Rail-Injektor mit Magnetventil</h2>
+          <span>Bei Raildruck wirkt die größere Kolbenfläche in Schließrichtung.</span>
+        </div>
+        <div class="workbench">
+          <div class="drawing">
+            <svg class="cutaway rail-solenoid" viewBox="0 0 640 560" role="img" aria-label="Schnittzeichnung eines Common-Rail-Injektors mit Magnetventil" data-system="solenoid">
+              <title>Common-Rail-Injektor mit Magnetventil</title>
+              <desc>Das Rail versorgt den Düsenraum und den Steuerraum mit Hochdruck. Das Magnetventil gibt beim Anziehen den Ablauf aus dem Steuerraum zum Rücklauf frei.</desc>
+              <g stroke-linecap="round" stroke-linejoin="round">
+                <!-- Gehäuseschnitt mit axialem Rücklauf, elektrischem Stecker und Railverschraubung. -->
+                <path class="shell" d="M282 27H358V42H349V66H365L412 20L449 57L396 109V161L434 123L450 108L490 148L473 164L425 212L408 224V380L416 391V422L396 450H364V488L344 508L324 515H316L296 508L276 488V451H263L237 429V227L224 207V106H245V75H282V62H289V42H282Z"/>
+                <path class="metal" d="M282 27H358V42H282ZM285 62H353V73H285ZM403 29L412 20L449 57L440 66Z"/>
+                <path class="metal" d="M439 119L450 108L490 148L479 159ZM427 130L434 123L473 164L466 171Z"/>
+                <path class="leader" d="M240 387H269M240 397H265M240 407H262M382 387H409M384 397H415M384 407H415"/>
+                <path class="bore" d="M249 105H389V191L367 217H273L249 192Z"/>
+                <path class="bore" d="M287 273H353V320H368V405L350 426H290L272 405V320H287Z"/>
+
+                <!-- Railbohrung und Zulaufdrossel. Der Raildruck bleibt an der Nadelschulter erhalten. -->
+                <path class="hi-fill" data-part="supply" d="M457 115L482 140L409 218Q400 227 400 240V410Q400 432 373 439L351 446L349 433L369 426Q384 422 384 409V233Q384 216 395 204Z"/>
+                <path class="metal" d="M448 110L457 115L444 128L438 123ZM482 140L489 147L476 160L469 153Z"/>
+                <path class="hi-fill" d="M385 232H368L359 237H352V246H362L371 241H385Z"/>
+                <path class="metal" d="M366 229L369 233L361 238H356V233H360ZM367 247L365 243L361 245H356V250H361Z"/>
+
+                <!-- Niederdruckführung um die Magnetspule herum. -->
+                <path class="lo-fill" d="M308 26H324V47Q324 62 311 68L273 86Q262 91 262 103V171Q262 185 275 187H286V200H275Q249 197 249 172V100Q249 81 267 73L306 55Q308 53 308 47Z"/>
+                <path class="lo-fill" d="M272 176H364V188L346 202L323 206H317L294 202L272 188Z"/>
+
+                <!-- Spule, Ventilfeder, Anker und Kugel. Echte geometrische Sperrstelle zwischen den Druckbereichen. -->
+                <g data-part="signal">
+                  <path class="wire" d="M429 47L376 96V124M418 36L362 90V124"/>
+                  <path class="wire signal-on" data-show="signal" d="M429 47L376 96V124M418 36L362 90V124"/>
+                  <rect class="coil" x="274" y="117" width="31" height="46" rx="3"/>
+                  <rect class="coil" x="335" y="117" width="31" height="46" rx="3"/>
+                  <path class="wire" d="M279 126H300M279 135H300M279 144H300M279 153H300M340 126H361M340 135H361M340 144H361M340 153H361"/>
+                  <path class="wire signal-on" data-show="signal" d="M279 126H300M279 135H300M279 144H300M279 153H300M340 126H361M340 135H361M340 144H361M340 153H361"/>
+                </g>
+                <path class="metal" d="M302 102H338V109H302ZM304 120H310V155H304ZM330 120H336V155H330Z"/>
+                <path class="spring" style="transform-origin:320px 109px;transform:scaleY(var(--valve-spring-scale,1))" d="M320 109V115L314 120L326 126L314 132L326 138L314 144L320 149V151"/>
+                <path class="control-fill" d="M315 204H325V215H324V230H327V237H313V230H316V215H315Z"/>
+                <path class="metal" d="M287 198H301L315 204V213H308L297 206H287ZM353 198H339L325 204V213H332L343 206H353Z"/>
+                <g class="valve-move" data-part="valve">
+                  <path class="mechanical" d="M314 151H326V162H344V172H326V190L323 192H317L314 190V172H296V162H314Z"/>
+                  <circle class="metal" cx="320" cy="199" r="8"/>
+                </g>
+                <path class="motion" data-show="valveLifts" d="M357 205V182"/>
+                <path class="motion" data-show="valveCloses" d="M357 182V205"/>
+
+                <!-- Führungen, Steuerraum und Feder der gekoppelten Kolben-Nadel-Einheit. -->
+                <path class="metal" d="M276 228H287V283H276ZM353 228H364V283H353Z"/>
+                <rect class="control-fill" data-part="pressure" x="287" y="231" width="66" height="28" style="height:calc(28px + var(--needle-y,0px))"/>
+                <path class="metal" d="M285 315H313V324H285ZM327 315H355V324H327Z"/>
+                <path class="spring" style="transform-origin:320px 324px;transform:scaleY(var(--needle-spring-scale,1))" d="M300 324V330L306 336L295 342L306 348L295 354L306 360L295 366L306 372L295 378L306 384L300 390M340 324V330L334 336L345 342L334 348L345 354L334 360L345 366L334 372L345 378L334 384L340 390"/>
+
+                <!-- Düsenvorraum und Hochdruckring um die bewegliche Nadel. -->
+                <path class="hi-fill" d="M290 420H350L362 431V444L344 456V481L320 507L296 481V456L283 444V431Z"/>
+                <path class="metal" d="M287 484V465H295V483L310 503L316 508L314 515L303 509ZM353 484V465H345V483L330 503L324 508L326 515L337 509Z"/>
+                <path class="metal" d="M281 407H301V423H287ZM359 407H339V423H353Z"/>
+                <g class="needle" data-part="needle">
+                  <path class="mechanical" d="M287 259H353V275H330V388H345V397H330V409H339V432L329 449V481Q329 493 320 511Q311 493 311 481V449L301 432V409H310V397H295V388H310V275H287Z"/>
+                  <path class="leader" d="M310 407H330"/>
+                </g>
+                <path class="metal" d="M296 490L311 501L318.5 507L317 511L316 515H312L306 509L296 500ZM344 490L329 501L321.5 507L323 511L324 515H328L334 509L344 500Z"/>
+                <path class="motion" data-show="needleOpens" d="M270 471V443"/>
+                <path class="motion" data-show="needleCloses" d="M270 443V471"/>
+
+                <!-- In Strömungsrichtung gezeichnet, nur während tatsächlicher Flüsse sichtbar. -->
+                <g data-show="bleed">
+                  <path class="flow-hi" d="M385 237H371L360 242H348"/>
+                  <path class="flow-lo" d="M320 242V215Q320 207 311 203L296 195H276Q255 191 255 173V148"/>
+                  <path class="flow-lo" d="M255 129V101Q255 84 272 78L308 61Q315 57 315 47V33"/>
+                </g>
+                <g data-show="refill">
+                  <path class="flow-hi" d="M385 237H371L360 242H342"/>
+                  <path class="flow-hi" d="M445 150L399 201"/>
+                </g>
+                <g data-show="inject">
+                  <path class="flow-hi" d="M467 133L406 199"/>
+                  <path class="flow-hi" d="M392 347V408Q392 423 374 430L347 439"/>
+                </g>
+                <g class="spray" data-show="inject">
+                  <path class="hi-fill" d="M318 506H322L324 512L329 516H322L320 512L318 516H311L316 512Z"/>
+                  <path class="hi-fill" opacity=".58" d="M313 514L258 544Q252 548 258 553L264 553L315 514ZM327 514L382 544Q388 548 382 553L376 553L325 514Z"/>
+                  <path class="hi-fill" opacity=".35" d="M313 514L267 540L274 543L315 514ZM327 514L373 540L366 543L325 514Z"/>
+                  <path d="M308 516L266 548M332 516L374 548" stroke="white" stroke-width="1.5" stroke-dasharray="2 6" stroke-dashoffset="var(--flow-offset,0)" fill="none"/>
+                </g>
+
+                <!-- Beschriftungen mit Bezugslinien außerhalb der Bewegungsbereiche. -->
+                <g>
+                  <path class="leader" d="M131 42H258L308 33M185 133H273M148 207H251L311 204M158 253H241L286 246M161 457H246L314 469"/>
+                  <circle class="pin" cx="308" cy="33" r="3"/>
+                  <circle class="pin" cx="273" cy="133" r="3"/>
+                  <circle class="pin" cx="311" cy="204" r="3"/>
+                  <circle class="pin" cx="286" cy="246" r="3"/>
+                  <circle class="pin" cx="314" cy="469" r="3"/>
+                  <text class="label" x="27" y="48">Rücklauf</text>
+                  <text class="label" x="27" y="139" data-part="valve">Magnetventil</text>
+                  <text class="label" x="27" y="205">Kugelsitz</text>
+                  <text class="sub-label" x="27" y="225">mit Ablaufdrossel</text>
+                  <text class="label" x="27" y="259" data-part="pressure">Steuerraum</text>
+                  <text class="label" x="27" y="463" data-part="needle">Düsennadel</text>
+
+                  <path class="leader" d="M469 43H452L436 48M474 179H467L465 145M436 253H402L365 239M435 299H386L330 289M435 343H416L393 343M435 388H418L345 362M429 459H402L335 440"/>
+                  <circle class="pin" cx="436" cy="48" r="3"/>
+                  <circle class="pin" cx="465" cy="145" r="3"/>
+                  <circle class="pin" cx="365" cy="239" r="3"/>
+                  <circle class="pin" cx="330" cy="289" r="3"/>
+                  <circle class="pin" cx="393" cy="343" r="3"/>
+                  <circle class="pin" cx="345" cy="362" r="3"/>
+                  <circle class="pin" cx="335" cy="440" r="3"/>
+                  <text class="label" x="474" y="39" data-part="signal">Elektrischer</text>
+                  <text class="label" x="474" y="63" data-part="signal">Anschluss</text>
+                  <text class="label" x="481" y="185" data-part="supply">Railanschluss</text>
+                  <text class="sub-label" x="481" y="207">Hochdruck vom Rail</text>
+                  <text class="label" x="444" y="259">Zulaufdrossel</text>
+                  <text class="label" x="444" y="305">Steuerkolben</text>
+                  <text class="label" x="444" y="349">Hochdruckkanal</text>
+                  <text class="label" x="444" y="394">Düsenfeder</text>
+                  <text class="label" x="438" y="465">Druckschulter</text>
+                  <text class="sub-label" x="438" y="485">an der Düsennadel</text>
+                </g>
+              </g>
+            </svg>
+          </div>
+          <div class="step-panel">
+            <div class="step-count"></div>
+            <div aria-live="polite" aria-atomic="true">
+              <h3 class="step-title"></h3>
+              <p class="step-text"></p>
+            </div>
+            <dl class="readout">
+              <div><dt data-label="valve"></dt><dd data-readout="valve"></dd></div>
+              <div><dt data-label="pressure"></dt><dd data-readout="pressure"></dd></div>
+              <div><dt>Einspritzung</dt><dd data-readout="injection"></dd></div>
+            </dl>
+            <svg class="chart" viewBox="0 0 360 112" role="img" aria-label="Qualitativer Verlauf von elektrischem Signal, Druck und Düsennadelhub">
+              <g class="chart-grid">
+                <path d="M100 26H346M100 57H346M100 87H346M100 9V91M161.5 9V91M223 9V91M284.5 9V91M346 9V91"/>
+              </g>
+              <text class="electrical-text" x="4" y="24">Signal</text>
+              <text class="chart-pressure-label pressure-text" x="4" y="54"></text>
+              <text class="needle-text" x="4" y="84">Nadelhub</text>
+              <text class="chart-time" x="346" y="105" text-anchor="end">Ablaufzeit</text>
+              <path class="electrical-trace"></path>
+              <path class="pressure-trace"></path>
+              <path class="needle-trace"></path>
+              <g class="chart-cursor">
+                <path d="M0 9V91"/>
+                <circle cy="9" r="3.1"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+        <div class="panel-footer">
+          <div class="timeline">
+            <label for="timeline-solenoid">Ablaufposition</label>
+            <input id="timeline-solenoid" type="range" min="0" max="1000" value="0">
+          </div>
+          <div class="controls" role="group" aria-label="Schrittsteuerung">
+            <button type="button" data-action="back">Zurück</button>
+            <button type="button" data-action="step" class="primary">Einzelschritt</button>
+            <button type="button" data-action="play">Automatisch abspielen</button>
+            <button type="button" data-action="reset">Zurücksetzen</button>
+          </div>
+          <div class="panel-notes">
+            <div class="sources">
+              <a class="source" href="https://www.cld.uni-rostock.de/storages/uni-rostock/Alle_MSF/LKV/Lehre_19/Verbrennungsmotoren_2/Vorlesung/2019_ss_7_Vorlesung-VM2_Brennverfahren_Diesel.pdf#page=61" target="_blank" rel="noopener">Universität Rostock, PDF-Seite 61</a>
+              <a class="source" href="https://www.cld.uni-rostock.de/storages/uni-rostock/Alle_MSF/LKV/Lehre_19/Verbrennungsmotoren_2/Vorlesung/2019_ss_7_Vorlesung-VM2_Brennverfahren_Diesel.pdf#page=63" target="_blank" rel="noopener">Funktionsdetail, PDF-Seite 63</a>
+            </div>
+            <p>Zeitlupe mit qualitativen Druckverläufen und vergrößerten Hüben.</p>
+          </div>
+        </div>
+      </figure>
+
+      <figure class="panel" id="panel-piezo" role="tabpanel" aria-labelledby="tab-piezo" data-lesson="piezo" hidden>
+        <div class="panel-heading">
+          <h2>Common-Rail-Injektor mit Piezoaktor</h2>
+          <span>Der Hub des Piezoaktors ist vergrößert dargestellt.</span>
+        </div>
+        <div class="workbench">
+          <div class="drawing">
+            <svg class="cutaway piezo-cutaway" viewBox="0 0 640 560" role="img" aria-label="Schnittzeichnung des Common-Rail-Piezo-Inline-Injektors" data-system="piezo">
+              <title>Common-Rail-Injektor mit Piezoaktor</title>
+              <desc>Der Piezoaktor betätigt über einen hydraulischen Koppler das Servoventil. Dieses verbindet den Steuerraum zum Einspritzen mit dem Rücklauf und zum Befüllen mit dem Hochdruck-Bypass. Raildruck an der Nadelschulter hebt die Düsennadel bei abgesenktem Steuerraumdruck an. Die Bewegung ist vergrößert dargestellt.</desc>
+
+              <!-- Links der Niederdruckrücklauf, rechts der durchgehende Railkanal. -->
+              <path class="shell" d="M225 64H233V46H262V64H340V43H370V64H394L423 36L454 68L414 108V345L394 373V445L362 475V497L338 521H301L278 497V474L251 448V373L229 342V104H225Z"/>
+              <path class="metal" d="M402 57L423 36L454 68L434 88Z"/>
+              <path class="bore" d="M411 57L422 46L444 68L433 79Z"/>
+              <path class="metal" d="M227 46H268V57H227ZM334 43H376V54H334Z"/>
+
+              <path class="bore" d="M285 90H355V196L366 212V261L355 273V314L339 332H302L286 314V269L275 258V213L285 194Z"/>
+              <path class="bore" d="M266 368H371V396L385 421V447L353 477V498L335 514H305L287 498V477L260 447V419L266 398Z"/>
+
+              <g data-part="supply">
+                <path class="hydro hi-line" style="stroke-width:11" d="M354 46V69L394 112V398Q394 411 381 418L365 427"/>
+                <path class="hi-fill" d="M346 46H362V65L358 70H350L346 65Z"/>
+              </g>
+              <path class="hydro lo-line" style="stroke-width:10" d="M248 49V249Q248 259 258 259H309Q321 259 321 269V276"/>
+              <path class="lo-fill" d="M241 49H255V65H241Z"/>
+
+              <!-- Verkabelung, Piezo-Lagen und der geschlossene Fluidraum des Kopplers. -->
+              <g data-part="signal">
+                <path class="wire" d="M426 59L392 91H351L335 111M432 66L396 99H355L342 112"/>
+                <path class="wire signal-on" data-show="signal" d="M426 59L392 91H351L335 111M432 66L396 99H355L342 112"/>
+              </g>
+              <path class="metal" d="M285 97H355V112H285Z"/>
+              <g data-part="actor">
+                <g class="piezo-stack">
+                  <rect x="295" y="113" width="50" height="84" rx="3" class="coil"/>
+                  <path class="piezo-layers" d="M301 120H339M301 126H339M301 132H339M301 138H339M301 144H339M301 150H339M301 156H339M301 162H339M301 168H339M301 174H339M301 180H339M301 186H339M301 192H339"/>
+                </g>
+                <path class="actor-move mechanical" d="M292 197H348V205H327V222H336V230H304V222H313V205H292Z"/>
+                <path class="motion" data-show="extended" d="M368 177V209"/>
+                <path class="motion" data-show="actorReturns" d="M368 209V177"/>
+                <path class="metal" d="M287 218H304V254H309V266H292L287 259ZM353 218H336V254H331V266H348L353 259Z"/>
+                <path class="piezo-coupler-fluid" d="M304 230H336V245H331V254H309V245H304Z"/>
+                <path class="piezo-coupler-fluid actor-move" d="M304 228H336V235H304Z"/>
+                <path class="valve-move mechanical" d="M309 245H331V254H325V275H315V254H309Z"/>
+              </g>
+
+              <!-- Zwei gegenüberliegende Sitze. Der gemeinsame Anschluss links führt über
+                   die Ablaufdrossel zum Steuerraum. Der Zustellhub schließt unten und öffnet oben. -->
+              <g data-part="valve">
+                <path class="hydro hi-line" style="stroke-width:9" d="M394 323H330Q321 323 321 315V310"/>
+                <path class="control-fill" d="M311 279H331V285H346V304H331V309H311V304H291V285H311Z"/>
+                <path class="lo-fill" data-show="valveOpen" d="M311 274H331V287H311Z"/>
+                <path class="hi-fill" data-show="valveClosed" d="M312 301H330V315H312Z"/>
+                <path class="metal" d="M297 274H312V278L316 282H311L306 286H293V279ZM345 274H330V278L326 282H331L336 286H349V279Z"/>
+                <path class="metal" d="M293 303H307L312 307H317L313 311V316H298L293 310ZM349 303H335L330 307H325L329 311V316H344L349 310Z"/>
+                <path class="valve-move mechanical" d="M315 268H325V274L330 279L336 286V293L329 301L321 307L313 301L306 293V286L312 279L315 274Z"/>
+              </g>
+
+              <!-- Gesteuerter Druckraum oberhalb der Nadel und Düsenseite mit Raildruck. -->
+              <g data-part="pressure">
+                <path class="control-fill" d="M287 290H304V302H297V328H295V341H297V369H287V341H289V328H287Z"/>
+                <path class="control-fill" d="M275 366H364V395H348V403H292V395H275Z"/>
+                <path class="control-fill" d="M276 389H285V409H282V420H279V409H276Z"/>
+                <path class="hi-fill" d="M268 431V418H276V410H285V422H290V431Z"/>
+                <path class="metal" d="M279 326H288V342H279ZM296 326H305V342H296ZM270 408H277V420H270ZM284 408H291V420H284Z"/>
+              </g>
+              <path class="hi-fill" d="M277 422H363L376 430V442L349 469V492L332 511H308L291 492V469L266 442V431Z"/>
+              <path class="metal" d="M291 393H304V414L292 422H286V398ZM349 393H336V414L348 422H354V398Z"/>
+              <path class="spring" d="M290 403L295 406L290 409L295 412L291 415M350 403L345 406L350 409L345 412L349 415"/>
+
+              <g data-part="needle">
+                <path class="needle mechanical" d="M304 383H336V388L333 391V420L341 432V444L329 456V481L320 503L311 481V456L299 444V432L307 420V391L304 388Z"/>
+                <path class="motion" data-show="needleOpens" d="M372 468V439"/>
+                <path class="motion" data-show="needleCloses" d="M372 439V468"/>
+              </g>
+              <path class="metal" d="M290 480H300L318 501L314 507H306L290 495ZM350 480H340L322 501L326 507H334L350 495Z"/>
+              <path class="spring" d="M316 509L305 516M324 509L335 516" style="stroke-width:3"/>
+
+              <!-- Pfeile stehen für tatsächlichen Fluss, Flächen für das qualitative Druckniveau. -->
+              <g data-show="bleed">
+                <path class="flow-hi" d="M274 425L281 416V392"/>
+                <path class="flow-lo" d="M292 362V301L302 295L307 289L315 281V273L302 259H271"/>
+                <path class="flow-lo" d="M248 203V67"/>
+              </g>
+              <g data-show="refill">
+                <path class="flow-hi" d="M274 425L281 416V392"/>
+                <path class="flow-hi" d="M382 323H329L321 318V309L309 302H296"/>
+                <path class="flow-hi" d="M292 304V362"/>
+              </g>
+              <g data-show="inject">
+                <path class="flow-hi" d="M354 55V69L394 112V158"/>
+                <path class="flow-hi" d="M394 329V395Q394 410 381 418L364 427"/>
+                <path class="flow-hi" d="M344 450L333 467V482L325 498"/>
+              </g>
+              <g class="spray" data-show="inject">
+                <path class="hi-fill" opacity=".7" d="M309 514L262 543L266 549L312 515ZM331 514L378 543L374 549L328 515ZM320 515L313 553H327Z"/>
+                <path class="hi-fill" opacity=".45" d="M267 544L254 550L244 551L259 542ZM373 544L386 550L396 551L381 542Z"/>
+              </g>
+
+              <!-- Mechanische und hydraulische Begriffe bleiben an ihren Bauteilen verankert. -->
+              <g class="piezo-callouts">
+                <path class="leader" d="M133 53H209L248 58M153 153H248L296 158M183 235H233L287 238M174 331H252L285 334M149 374H228L275 379M162 423H224L276 416M147 473H254L311 472"/>
+                <path class="leader" d="M453 34H380L357 48M454 119H438L433 75M431 283H382L333 292M431 323H364M432 401H394M432 511H382L333 511"/>
+                <circle class="pin" cx="248" cy="58" r="3"/>
+                <circle class="pin" cx="296" cy="158" r="3"/>
+                <circle class="pin" cx="287" cy="238" r="3"/>
+                <circle class="pin" cx="285" cy="334" r="3"/>
+                <circle class="pin" cx="275" cy="379" r="3"/>
+                <circle class="pin" cx="276" cy="416" r="3"/>
+                <circle class="pin" cx="311" cy="472" r="3"/>
+                <circle class="pin" cx="357" cy="48" r="3"/>
+                <circle class="pin" cx="433" cy="75" r="3"/>
+                <circle class="pin" cx="333" cy="292" r="3"/>
+                <circle class="pin" cx="364" cy="323" r="3"/>
+                <circle class="pin" cx="394" cy="401" r="3"/>
+                <circle class="pin" cx="333" cy="511" r="3"/>
+                <text class="label" x="22" y="58">Rücklauf</text>
+                <text class="sub-label" x="22" y="79">Niederdruck</text>
+                <text class="label" x="22" y="159" data-part="actor">Piezoaktor</text>
+                <text class="sub-label" x="22" y="179">Längenänderung vergrößert</text>
+                <text class="label" x="22" y="229">Hydraulischer</text>
+                <text class="label" x="22" y="254">Koppler</text>
+                <text class="label" x="22" y="339">Ablaufdrossel</text>
+                <text class="label" x="22" y="382" data-part="pressure">Steuerraum</text>
+                <text class="label" x="22" y="431">Zulaufdrossel</text>
+                <text class="label" x="22" y="479" data-part="needle">Düsennadel</text>
+                <text class="label" x="461" y="39" data-part="supply">Railanschluss</text>
+                <text class="sub-label" x="461" y="60">Hochdruck vom Rail</text>
+                <text class="label" x="462" y="115" data-part="signal">Elektrisches</text>
+                <text class="label" x="462" y="141" data-part="signal">Signal</text>
+                <text class="label" x="439" y="291" data-part="valve">Servoventil</text>
+                <text class="label" x="439" y="331">Bypass</text>
+                <text class="label" x="440" y="408">Zulauf zur Düse</text>
+                <text class="label" x="440" y="518">Spritzlöcher</text>
+              </g>
+            </svg>
+          </div>
+          <div class="step-panel">
+            <div class="step-count"></div>
+            <div aria-live="polite" aria-atomic="true">
+              <h3 class="step-title"></h3>
+              <p class="step-text"></p>
+            </div>
+            <dl class="readout">
+              <div><dt data-label="valve"></dt><dd data-readout="valve"></dd></div>
+              <div><dt data-label="pressure"></dt><dd data-readout="pressure"></dd></div>
+              <div><dt>Einspritzung</dt><dd data-readout="injection"></dd></div>
+            </dl>
+            <svg class="chart" viewBox="0 0 360 112" role="img" aria-label="Qualitativer Verlauf von elektrischem Signal, Druck und Düsennadelhub">
+              <g class="chart-grid">
+                <path d="M100 26H346M100 57H346M100 87H346M100 9V91M161.5 9V91M223 9V91M284.5 9V91M346 9V91"/>
+              </g>
+              <text class="electrical-text" x="4" y="24">Signal</text>
+              <text class="chart-pressure-label pressure-text" x="4" y="54"></text>
+              <text class="needle-text" x="4" y="84">Nadelhub</text>
+              <text class="chart-time" x="346" y="105" text-anchor="end">Ablaufzeit</text>
+              <path class="electrical-trace"></path>
+              <path class="pressure-trace"></path>
+              <path class="needle-trace"></path>
+              <g class="chart-cursor">
+                <path d="M0 9V91"/>
+                <circle cy="9" r="3.1"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+        <div class="panel-footer">
+          <div class="timeline">
+            <label for="timeline-piezo">Ablaufposition</label>
+            <input id="timeline-piezo" type="range" min="0" max="1000" value="0">
+          </div>
+          <div class="controls" role="group" aria-label="Schrittsteuerung">
+            <button type="button" data-action="back">Zurück</button>
+            <button type="button" data-action="step" class="primary">Einzelschritt</button>
+            <button type="button" data-action="play">Automatisch abspielen</button>
+            <button type="button" data-action="reset">Zurücksetzen</button>
+          </div>
+          <div class="panel-notes">
+            <div class="sources">
+              <a class="source" href="https://www.cld.uni-rostock.de/storages/uni-rostock/Alle_MSF/LKV/Lehre_19/Verbrennungsmotoren_2/Vorlesung/2019_ss_7_Vorlesung-VM2_Brennverfahren_Diesel.pdf#page=69" target="_blank" rel="noopener">Universität Rostock, PDF-Seite 69</a>
+              <a class="source" href="https://www.cld.uni-rostock.de/storages/uni-rostock/Alle_MSF/LKV/Lehre_19/Verbrennungsmotoren_2/Vorlesung/2019_ss_7_Vorlesung-VM2_Brennverfahren_Diesel.pdf#page=72" target="_blank" rel="noopener">Funktionsdetail, PDF-Seite 72</a>
+            </div>
+            <p>Zeitlupe mit qualitativen Druckverläufen und vergrößerten Hüben.</p>
+          </div>
+        </div>
+      </figure>
+
+      <figure class="panel" id="panel-pde" role="tabpanel" aria-labelledby="tab-pde" data-lesson="pde" hidden>
+        <div class="panel-heading">
+          <h2>Pumpe-Düse-Einheit mit Magnetventil</h2>
+          <span>Eine Einheit pro Zylinder</span>
+        </div>
+        <div class="workbench">
+          <div class="drawing">
+            <svg class="cutaway pde-cutaway" viewBox="0 0 640 560" role="img" aria-label="Pumpe-Düse-Einheit im Schnitt mit Antriebsnocken, Rollenkipphebel, Pumpenkolben, Magnetventil und Düsennadel" data-system="pde">
+              <title>Pumpe-Düse-Einheit mit Magnetventil</title>
+              <desc>Der Antriebsnocken drückt über den Kipphebel auf den Pumpenkolben. Der Pumpenraum ist mit der Düsennadel und über das seitliche Magnetventil mit dem Niederdruckkreis verbunden.</desc>
+
+              <!-- Schnittkörper mit Führungsbohrung, seitlichem Magnetventil und Düsenträger. -->
+              <path class="shell" d="M216 218H285L302 235V258H429V209L443 195H474L485 206V258H514L532 276V324L514 342H309V375L296 396V465L276 493H222L202 465V397L193 374V242Z"/>
+              <path class="bore" d="M219 218H282V235H264V279H278V319L266 334H234L221 321V279H236V235H219Z"/>
+              <path class="bore" d="M222 340H277V368L269 385V418L282 434V459L269 478L250 495L231 478L218 459V434L231 418V385L222 368Z"/>
+              <path class="metal" d="M206 385L219 393H224V466L237 481L250 495L263 481L276 466V393H281L292 385V467L272 490L258 501H242L228 490L208 467Z"/>
+              <path class="leader" d="M218 392H282M218 397H282M224 470L236 484M276 470L264 484"/>
+
+              <!-- Pumpendruck liegt bei geschlossenem Ventil bis an den Sitz und an der Nadelschulter an. -->
+              <g data-part="pressure">
+                <path class="control-fill" d="M236 252H264V281H276V318Q276 326 268 328H232Q224 326 224 318V281H236Z"/>
+                <path class="hydro control-line" style="stroke-width:11" d="M271 299H379M263 321H289V428L268 444"/>
+                <path class="control-fill" d="M228 423H272L282 437V457L272 475L250 497L228 475L218 457V437Z"/>
+                <path class="leader" d="M162 294H191L225 305"/>
+                <circle class="pin" cx="225" cy="305" r="3"/>
+                <text class="label" x="20" y="299">Pumpenraum</text>
+                <text class="sub-label" x="20" y="320">Druck entsteht hier</text>
+              </g>
+
+              <!-- Zulauf und Rücklauf teilen sich den gemeinsamen Niederdruckanschluss. -->
+              <path class="lo-fill" d="M432 212H466V223H453V270H469V326H399L382 305V293L398 270H441V223H432Z"/>
+              <path class="hydro lo-line" style="stroke-width:12" d="M448 214V196H504"/>
+              <path class="metal" d="M500 186H522V206H500Z"/>
+              <path class="hydro lo-line" style="stroke-width:9" d="M501 196H525"/>
+              <path class="lo-fill" data-show="valveOpen" d="M370 293H400V305H370Z"/>
+              <g data-show="spill">
+                <path class="flow-lo" d="M292 299H365"/>
+                <path class="flow-lo" d="M383 299L398 276H448V213"/>
+                <path class="flow-lo" d="M457 196H519"/>
+              </g>
+              <g data-show="refill">
+                <path class="flow-lo" d="M519 196H448V273"/>
+                <path class="flow-lo" d="M437 276H398L383 299H297"/>
+              </g>
+              <path class="leader" d="M545 198H529"/><circle class="pin" cx="529" cy="198" r="3"/>
+              <text class="label" x="621" y="166" text-anchor="end">Niederdruck</text>
+              <text class="sub-label" x="621" y="188" text-anchor="end">Zulauf / Rücklauf</text>
+
+              <!-- Der kegelige Schließkörper sitzt links am Zulauf des Magnetventils. -->
+              <g data-part="valve">
+                <path class="metal" d="M364 277H403L381 294H364ZM364 304H381L403 322H364Z"/>
+                <rect class="coil" x="461" y="268" width="57" height="62" rx="8"/>
+                <path class="bore" d="M458 290H521V309H458Z"/>
+                <path class="leader" d="M470 274V285M478 274V285M486 274V285M494 274V285M502 274V285M510 274V285M470 315V324M478 315V324M486 315V324M494 315V324M502 315V324M510 315V324"/>
+                <path class="wire signal-on" data-show="signal" d="M471 276V284M479 276V284M487 276V284M495 276V284M503 276V284M511 276V284M471 315V322M479 315V322M487 315V322M495 315V322M503 315V322M511 315V322"/>
+                <g class="valve-move">
+                  <path class="mechanical" d="M387 299L407 282H414L427 291H497V307H427L414 316H407Z"/>
+                  <path class="leader" d="M430 295H492"/>
+                </g>
+                <g style="transform-origin:428px 317px;transform:scaleX(var(--pde-valve-spring-scale, 1))">
+                  <path class="spring" d="M428 317H432L437 312L443 323L449 312L455 323L461 317H464"/>
+                </g>
+                <path class="leader" d="M492 351H481L463 330"/><circle class="pin" cx="463" cy="330" r="3"/>
+                <text class="label" x="621" y="360" text-anchor="end">Magnetventil</text>
+                <text class="sub-label" x="621" y="383" text-anchor="end" data-show="valveOpen">Abfluss offen</text>
+                <text class="sub-label" x="621" y="383" text-anchor="end" data-show="valveClosed">Abfluss geschlossen</text>
+              </g>
+              <g data-part="signal">
+                <path class="wire" d="M575 246H528L507 268"/>
+                <path class="wire signal-on" data-show="signal" d="M575 246H528L507 268"/>
+                <text class="label" x="621" y="235" text-anchor="end">Elektrisches Signal</text>
+              </g>
+
+              <!-- Kolbenstirn und Zylinder sind gleich breit. Das sichtbare Flüssigkeitsvolumen nimmt beim Hub ab. -->
+              <g data-part="plunger">
+                <g style="transform-origin:250px 238px;transform:scaleY(var(--pump-spring-scale, 1))">
+                  <path class="spring" d="M226 134V146L217 157L227 171L217 185L227 199L217 213L226 226V238M274 134V146L283 157L273 171L283 185L273 199L283 213L274 226V238"/>
+                </g>
+                <g class="pde-plunger" style="transform:translateY(var(--plunger-y, 0px))">
+                  <path class="mechanical" d="M213 119H287V132H271V151H264V252L261 257H239L236 252V151H229V132H213Z"/>
+                  <path d="M243 155V248" fill="none" stroke="#f5fffb" stroke-opacity=".72" stroke-width="3"/>
+                </g>
+                <path class="leader" d="M184 189H200L239 199"/><circle class="pin" cx="239" cy="199" r="3"/>
+                <text class="label" x="20" y="195">Pumpenkolben</text>
+                <path class="motion" d="M202 158V185" data-show="down"/>
+                <path class="motion" d="M202 185V158" data-show="up"/>
+              </g>
+
+              <!-- Die aus dem Rollenmittelpunkt abgeleitete Nockenkontur hält den Rollenkontakt während des gesamten Hubs. -->
+              <g data-part="drive">
+                <g class="pde-cam" style="transform-origin:398px 147px;transform:rotate(var(--cam-angle, 0deg))">
+                  <path class="mechanical" d="M390.19 97.83C391.68 97.59 393.27 97.39 394.82 97.25C396.37 97.10 397.94 97.01 399.51 96.97C401.08 96.93 402.65 96.94 404.23 97.01C405.81 97.08 407.40 97.20 408.99 97.38C410.58 97.55 412.17 97.78 413.76 98.08C415.35 98.37 416.94 98.72 418.53 99.13C420.11 99.54 421.69 100.01 423.26 100.54C424.83 101.07 426.39 101.67 427.94 102.32C429.48 102.98 431.02 103.70 432.53 104.48C434.04 105.27 435.54 106.12 437.00 107.03C438.47 107.94 439.92 108.92 441.32 109.96C442.73 111.00 444.11 112.11 445.45 113.28C446.78 114.44 448.09 115.68 449.34 116.97C450.59 118.26 451.81 119.62 452.96 121.03C454.11 122.44 455.22 123.91 456.26 125.44C457.30 126.96 458.29 128.55 459.20 130.18C460.11 131.81 460.97 133.49 461.74 135.22C462.51 136.94 463.22 138.72 463.84 140.52C464.46 142.33 465.00 144.18 465.45 146.06C465.91 147.94 466.28 149.85 466.56 151.78C466.84 153.71 467.03 155.68 467.12 157.64C467.21 159.61 467.21 161.60 467.11 163.58C467.01 165.57 466.81 167.56 466.51 169.54C466.21 171.53 465.80 173.51 465.30 175.47C464.80 177.42 464.19 179.38 463.48 181.29C462.77 183.20 461.96 185.09 461.05 186.93C460.14 188.77 459.13 190.58 458.02 192.33C456.92 194.08 455.71 195.78 454.41 197.42C453.12 199.05 451.72 200.63 450.25 202.12C448.78 203.61 447.21 205.05 445.59 206.38C443.97 207.70 442.28 208.94 440.54 210.05C438.79 211.17 436.97 212.19 435.10 213.09C433.23 213.99 431.29 214.79 429.31 215.47C427.34 216.14 425.31 216.71 423.27 217.15C421.22 217.59 419.14 217.91 417.06 218.11C414.98 218.31 412.88 218.39 410.81 218.35C408.73 218.32 406.65 218.16 404.61 217.90C402.57 217.63 400.55 217.25 398.57 216.77C396.60 216.30 394.66 215.71 392.78 215.04C390.89 214.37 389.06 213.60 387.29 212.76C385.52 211.92 383.80 210.98 382.16 210.00C380.51 209.01 378.93 207.94 377.42 206.83C375.91 205.71 374.47 204.53 373.10 203.32C371.73 202.10 370.43 200.84 369.20 199.54C367.96 198.24 366.80 196.90 365.70 195.54C364.60 194.18 363.57 192.79 362.59 191.38C361.61 189.97 360.70 188.54 359.85 187.09C358.99 185.64 358.19 184.18 357.44 182.70C356.69 181.22 355.99 179.73 355.34 178.23C354.69 176.73 354.09 175.22 353.53 173.70C352.98 172.17 352.46 170.64 351.99 169.10C351.52 167.56 351.09 166.01 350.70 164.46C350.31 162.90 349.96 161.33 349.65 159.76C349.34 158.18 349.06 156.55 348.84 155.00C348.62 153.46 348.44 151.97 348.33 150.49C348.23 149.01 348.19 147.59 348.22 146.15C348.24 144.70 348.33 143.25 348.48 141.81C348.63 140.37 348.85 138.94 349.12 137.52C349.40 136.10 349.74 134.68 350.14 133.29C350.53 131.90 350.99 130.52 351.51 129.17C352.03 127.82 352.61 126.49 353.24 125.19C353.88 123.89 354.57 122.61 355.31 121.37C356.06 120.13 356.86 118.92 357.71 117.75C358.56 116.58 359.46 115.44 360.41 114.35C361.36 113.26 362.36 112.20 363.40 111.20C364.44 110.19 365.53 109.23 366.65 108.32C367.78 107.41 368.95 106.54 370.14 105.73C371.34 104.92 372.58 104.16 373.85 103.46C375.11 102.76 376.41 102.11 377.73 101.52C379.05 100.93 380.41 100.40 381.77 99.93C383.14 99.46 384.54 99.04 385.94 98.69C387.34 98.34 388.71 98.07 390.19 97.83Z"/>
+                  <circle class="metal" cx="398" cy="147" r="17"/>
+                  <path class="leader" d="M389 141L407 153"/>
+                </g>
+                <g class="pde-rocker" style="transform-origin:324px 80px;transform:rotate(var(--rocker-angle, 0deg))">
+                  <path class="mechanical" d="M238 103L276 75L305 59Q324 48 344 62L356 71L384 68Q402 66 406 80L403 94L342 96L301 86L260 111L255 115H242Q236 113 238 103Z"/>
+                  <circle class="mechanical" cx="248" cy="110" r="9"/>
+                  <circle class="metal" cx="388" cy="84" r="14"/>
+                  <circle class="bore" cx="388" cy="84" r="5"/>
+                </g>
+                <circle class="shell" cx="324" cy="80" r="15"/>
+                <circle class="metal" cx="324" cy="80" r="7"/>
+                <path class="leader" d="M132 65H244L307 75M458 113H447L420 145"/>
+                <circle class="pin" cx="307" cy="75" r="3"/>
+                <circle class="pin" cx="420" cy="145" r="3"/>
+                <text class="label" x="20" y="71">Kipphebel</text>
+                <text class="label" x="621" y="118" text-anchor="end">Antriebsnocken</text>
+                <path class="motion" d="M457 196Q478 175 477 149" data-show="down"/>
+                <path class="motion" d="M457 196Q478 175 477 149" data-show="up"/>
+              </g>
+
+              <!-- Die Düsenfeder wirkt von oben. Druckkraft an der Nadelschulter hebt die Nadel. -->
+              <path class="metal" d="M226 351H274V359H226Z"/>
+              <g style="transform-origin:250px 362px;transform:scaleY(var(--pde-nozzle-spring-scale, 1))">
+                <path class="spring" d="M250 362L240 366L259 371L240 377L259 383L240 389L259 395L250 401"/>
+              </g>
+              <path class="metal" d="M226 405H241V423H233L226 429ZM274 405H259V423H267L274 429Z"/>
+              <g data-part="needle">
+                <g class="needle">
+                  <path class="mechanical" d="M235 398H265V407H256V426L267 436L256 448V477L250 493L244 477V448L233 436L244 426V407H235Z"/>
+                  <path d="M248 447V477" fill="none" stroke="#f5fffb" stroke-opacity=".7" stroke-width="2"/>
+                </g>
+                <path class="leader" d="M147 453H193L244 458"/><circle class="pin" cx="244" cy="458" r="3"/>
+                <text class="label" x="20" y="459">Düsennadel</text>
+                <path class="motion" d="M312 465V429" data-show="needleOpens"/>
+                <path class="motion" d="M312 429V465" data-show="needleCloses"/>
+              </g>
+              <path class="leader" d="M396 396H344L259 380"/><circle class="pin" cx="259" cy="380" r="3"/>
+              <text class="label" x="405" y="401">Düsenfeder</text>
+
+              <path class="flow-hi" d="M289 347V413L270 439" data-show="inject"/>
+              <path class="metal" d="M226 477L250 494L274 477L275 483L259 500H241L225 483Z"/>
+              <path d="M242 496L237 502M258 496L263 502" fill="none" stroke="#496472" stroke-width="2.5" stroke-linecap="round"/>
+              <path class="leader" d="M175 511H218M280 511H331" stroke-dasharray="4 5"/>
+              <text class="sub-label" x="340" y="516">Brennraum</text>
+              <g class="spray" data-show="inject">
+                <path class="hi-fill" d="M237 501L176 529L189 542ZM263 501L324 529L311 542Z" opacity=".58"/>
+                <path class="hi-fill" d="M237 502L215 547L228 546ZM263 502L285 547L272 546Z" opacity=".43"/>
+                <path class="hydro hi-line" style="stroke-width:2.4" d="M237 502L183 535M263 502L317 535M237 502L221 545M263 502L279 545" stroke-dasharray="2 7"/>
+              </g>
+            </svg>
+          </div>
+          <div class="step-panel">
+            <div class="step-count"></div>
+            <div aria-live="polite" aria-atomic="true">
+              <h3 class="step-title"></h3>
+              <p class="step-text"></p>
+            </div>
+            <dl class="readout">
+              <div><dt data-label="valve"></dt><dd data-readout="valve"></dd></div>
+              <div><dt data-label="pressure"></dt><dd data-readout="pressure"></dd></div>
+              <div><dt>Einspritzung</dt><dd data-readout="injection"></dd></div>
+            </dl>
+            <svg class="chart" viewBox="0 0 360 112" role="img" aria-label="Qualitativer Verlauf von elektrischem Signal, Druck und Düsennadelhub">
+              <g class="chart-grid">
+                <path d="M100 26H346M100 57H346M100 87H346M100 9V91M161.5 9V91M223 9V91M284.5 9V91M346 9V91"/>
+              </g>
+              <text class="electrical-text" x="4" y="24">Signal</text>
+              <text class="chart-pressure-label pressure-text" x="4" y="54"></text>
+              <text class="needle-text" x="4" y="84">Nadelhub</text>
+              <text class="chart-time" x="346" y="105" text-anchor="end">Ablaufzeit</text>
+              <path class="electrical-trace"></path>
+              <path class="pressure-trace"></path>
+              <path class="needle-trace"></path>
+              <g class="chart-cursor">
+                <path d="M0 9V91"/>
+                <circle cy="9" r="3.1"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+        <div class="panel-footer">
+          <div class="timeline">
+            <label for="timeline-pde">Ablaufposition</label>
+            <input id="timeline-pde" type="range" min="0" max="1000" value="0">
+          </div>
+          <div class="controls" role="group" aria-label="Schrittsteuerung">
+            <button type="button" data-action="back">Zurück</button>
+            <button type="button" data-action="step" class="primary">Einzelschritt</button>
+            <button type="button" data-action="play">Automatisch abspielen</button>
+            <button type="button" data-action="reset">Zurücksetzen</button>
+          </div>
+          <div class="panel-notes">
+            <div class="sources">
+              <a class="source" href="https://www.cld.uni-rostock.de/storages/uni-rostock/Alle_MSF/LKV/Lehre_19/Verbrennungsmotoren_2/Vorlesung/2019_ss_7_Vorlesung-VM2_Brennverfahren_Diesel.pdf#page=43" target="_blank" rel="noopener">Universität Rostock, PDF-Seite 43</a>
+              
+            </div>
+            <p>Zeitlupe mit qualitativen Druckverläufen und vergrößerten Hüben.</p>
+          </div>
+        </div>
+      </figure>
+    </section>
+
+    <section id="vergleich" class="comparison section-block" aria-labelledby="compare-title">
+      <div class="section-intro">
+        <h2 id="compare-title">Einspritzbeginn im Direktvergleich</h2>
+        <p>Beobachte in beiden Schnitten zuerst den Abfluss, dann den Druck und die Düsennadel.</p>
+      </div>
+      <div class="compare-toggle" role="group" aria-label="Zeitpunkt im Vergleich">
+        <button type="button" data-compare="0" aria-pressed="false">Vor dem Schalten</button>
+        <button type="button" data-compare="1" aria-pressed="true">Ventil schaltet</button>
+        <button type="button" data-compare="2" aria-pressed="false">Druck ändert sich</button>
+        <button type="button" data-compare="3" aria-pressed="false">Düse öffnet</button>
+      </div>
+      <div class="compare-grid">
+        <article class="compare-card">
+          <h3>Common Rail <span>mit Magnetventil</span></h3>
+          <div class="compare-caption" id="caption-solenoid" aria-live="polite" aria-atomic="true"></div>
+          <div class="compare-diagram" id="compare-solenoid"></div>
+        </article>
+        <article class="compare-card">
+          <h3>Pumpe-Düse <span>mit Magnetventil</span></h3>
+          <div class="compare-caption" id="caption-pde" aria-live="polite" aria-atomic="true"></div>
+          <div class="compare-diagram" id="compare-pde"></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="summary section-block" aria-labelledby="summary-title">
+      <div class="section-intro">
+        <h2 id="summary-title">Die drei Systeme auf einen Blick</h2>
+        <p>Hebt die Düsennadel ab, gelangt der Kraftstoff über die Spritzlöcher in den Brennraum.</p>
+      </div>
+      <div class="table-wrap" tabindex="0" role="region" aria-labelledby="summary-title">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">System</th>
+              <th scope="col">Wo entsteht der Hochdruck?</th>
+              <th scope="col">Was wird elektrisch betätigt?</th>
+              <th scope="col">Was bewirkt das Öffnen der Düsennadel?</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Common Rail<br><span>Magnetventil</span></th>
+              <td>Die separate Hochdruckpumpe erzeugt den Druck. Das Rail puffert den Druck und verteilt den Kraftstoff.</td>
+              <td>Das Magnetventil öffnet den Ablauf aus dem Steuerraum.</td>
+              <td>Der Druck im Steuerraum sinkt. Die hydraulische Kraft an der Nadelschulter überwiegt und hebt die Nadel an.</td>
+            </tr>
+            <tr>
+              <th scope="row">Common Rail<br><span>Piezoaktor</span></th>
+              <td>Die separate Hochdruckpumpe erzeugt den Druck. Das Rail versorgt den Injektor.</td>
+              <td>Der Piezoaktor verlängert sich und bewegt über den Koppler das Servoventil.</td>
+              <td>Das Servoventil entlastet den Steuerraum. Die hydraulische Kraft an der Nadelschulter hebt die Nadel an.</td>
+            </tr>
+            <tr>
+              <th scope="row">Pumpe-Düse<br><span>Magnetventil</span></th>
+              <td>Der Pumpenkolben erzeugt den Druck direkt in der Einheit des jeweiligen Zylinders.</td>
+              <td>Das Magnetventil schließt den Abfluss während des Förderhubs.</td>
+              <td>Der weiterlaufende Pumpenkolben erhöht den Druck, bis der Kraftstoff die Nadel gegen die Federkraft anhebt.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="wissenstest" class="quiz section-block" aria-labelledby="quiz-title">
+      <div class="section-intro">
+        <h2 id="quiz-title">Wissenstest</h2>
+        <p>Wähle zu jeder Frage eine Antwort.</p>
+      </div>
+      <div class="quiz-grid">
+        <fieldset class="quiz-card" data-quiz="pressure">
+          <legend>Wo entsteht beim Common Rail der Hochdruck?</legend>
+          <div class="answers">
+            <button type="button" aria-pressed="false" data-answer="rail">Im Rail</button>
+            <button type="button" aria-pressed="false" data-answer="pump">In der separaten Hochdruckpumpe</button>
+            <button type="button" aria-pressed="false" data-answer="injector">Im Injektor</button>
+          </div>
+          <p class="feedback" aria-live="polite"></p>
+        </fieldset>
+        <fieldset class="quiz-card" data-quiz="piezo">
+          <legend>Was setzt der Piezoaktor über den Koppler in Bewegung?</legend>
+          <div class="answers">
+            <button type="button" aria-pressed="false" data-answer="needle">Unmittelbar die Düsennadel</button>
+            <button type="button" aria-pressed="false" data-answer="pump">Den Kolben der Hochdruckpumpe</button>
+            <button type="button" aria-pressed="false" data-answer="servo">Das Servoventil</button>
+          </div>
+          <p class="feedback" aria-live="polite"></p>
+        </fieldset>
+        <fieldset class="quiz-card" data-quiz="trigger">
+          <legend>Was passiert zum Einspritzbeginn bei Pumpe-Düse?</legend>
+          <div class="answers">
+            <button type="button" aria-pressed="false" data-answer="close">Der Abfluss schließt, der Kolben fördert weiter.</button>
+            <button type="button" aria-pressed="false" data-answer="open">Der Abfluss öffnet, Kraftstoff strömt zurück.</button>
+            <button type="button" aria-pressed="false" data-answer="stop">Der Pumpenkolben bleibt stehen.</button>
+          </div>
+          <p class="feedback" aria-live="polite"></p>
+        </fieldset>
+      </div>
+    </section>
+  </main>
+
+  <svg class="shared-defs" width="0" height="0" aria-hidden="true">
+    <defs>
+      <pattern id="section-hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+        <rect width="9" height="9" fill="#e4ecf7"/>
+        <path d="M0 0v9" stroke="#b9c9de" stroke-width="2.1"/>
+      </pattern>
+      <linearGradient id="section-steel" x1="0%" x2="100%" y1="0%" y2="0%">
+        <stop offset="0%" stop-color="#98aebb"/>
+        <stop offset="43%" stop-color="#f8fafc"/>
+        <stop offset="100%" stop-color="#9bb0ba"/>
+      </linearGradient>
+      <marker id="arrow-hi" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5 0 10 2.5 5Z" fill="#9d3e09"/></marker>
+      <marker id="arrow-lo" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5 0 10 2.5 5Z" fill="#075a83"/></marker>
+      <marker id="arrow-move" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5 0 10 2.5 5Z" fill="#13765c"/></marker>
+    </defs>
+  </svg>
+
+  <script>
+    "use strict";
+
+    const clamp = (value, min = 0, max = 1) => Math.min(max, Math.max(min, value));
+    const smooth = value => {
+      const x = clamp(value);
+      return x * x * (3 - 2 * x);
+    };
+
+    function interpolate(points, t, ease = false) {
+      const next = points.findIndex(point => point[0] > t);
+      if (next < 0) return points[points.length - 1][1];
+      if (next === 0) return points[0][1];
+      const [a, from] = points[next - 1];
+      const [b, to] = points[next];
+      const ratio = (t - a) / (b - a);
+      return from + (to - from) * (ease ? smooth(ratio) : ratio);
+    }
+
+    const solenoid = {
+      valveName: "Steuerraumablauf",
+      pressureName: "Steuerraumdruck",
+      pressureShort: "Steuerdruck",
+      signal: [.12, .64],
+      valve: [[0, 0], [.145, 0], [.225, 1], [.655, 1], [.735, 0], [1, 0]],
+      pressure: [[0, 1], [.17, 1], [.24, .93], [.34, .71], [.42, .48], [.705, .48], [.77, .59], [.85, .82], [.98, 1]],
+      steps: [
+        [0, "supply", "Raildruck liegt an", "Die separate Hochdruckpumpe speist das Rail, das Düsenvorraum und Steuerraum mit Hochdruck versorgt."],
+        [.13, "signal", "Magnetspule erhält Strom", "Das Motorsteuergerät bestromt die Magnetspule."],
+        [.23, "valve", "Steuerraumablauf öffnet", "Der Magnet hebt den Anker und gibt die Ventilkugel frei. Kraftstoff kann über die Ablaufdrossel zum Rücklauf strömen."],
+        [.34, "pressure", "Steuerraumdruck sinkt", "Über die Ablaufdrossel fließt mehr ab, als über die Zulaufdrossel nachströmt."],
+        [.46, "needle", "Düsennadel hebt ab", "Der Raildruck an der Nadelschulter überwindet die kleinere Schließkraft. Die Düse spritzt ein."],
+        [.65, "signal", "Magnetspule wird stromlos", "Das Motorsteuergerät schaltet den Strom in der Magnetspule ab."],
+        [.74, "valve", "Steuerraumablauf schließt", "Die Ventilfeder drückt den Anker zurück und die Ventilkugel dichtet den Ablauf ab."],
+        [.79, "pressure", "Steuerraumdruck steigt", "Kraftstoff vom Rail strömt durch die Zulaufdrossel in den Steuerraum."],
+        [1, "needle", "Düsennadel sitzt wieder", "Die Kraft aus dem Steuerraum und die Düsenfeder drücken die Nadel in ihren Sitz. Die Einspritzung endet."]
+      ]
+    };
+
+    const piezo = {
+      valveName: "Steuerraumablauf",
+      pressureName: "Steuerraumdruck",
+      pressureShort: "Steuerdruck",
+      signal: [.105, .61],
+      actor: [[0, 0], [.135, 0], [.25, 1], [.625, 1], [.755, 0], [1, 0]],
+      valve: [[0, 0], [.196, 0], [.285, 1], [.661, 1], [.754, 0], [1, 0]],
+      pressure: [[0, 1], [.241, 1], [.29, .93], [.37, .70], [.445, .49], [.707, .49], [.79, .78], [.925, 1]],
+      steps: [
+        [0, "supply", "Raildruck liegt an", "Die separate Hochdruckpumpe speist das Rail. Bei geschlossenem Ablauf liegt Raildruck im Steuerraum und im Düsenvorraum an."],
+        [.115, "signal", "Piezoaktor erhält Spannung", "Das Motorsteuergerät lädt den Piezoaktor auf."],
+        [.18, "actor", "Piezoaktor verlängert sich", "Der Piezostapel drückt auf den hydraulischen Koppler. Der Hub ist im Schnitt vergrößert."],
+        [.29, "valve", "Servoventil schaltet", "Der Koppler verstellt das Servoventil. Es öffnet den Rücklauf und sperrt den Hochdruck-Bypass."],
+        [.37, "pressure", "Steuerraumdruck sinkt", "Über die Ablaufdrossel strömt mehr Kraftstoff zum Rücklauf, als über die Zulaufdrossel nachfließt."],
+        [.47, "needle", "Düsennadel hebt ab", "Der Raildruck an der Nadelschulter überwiegt und hebt die Nadel hydraulisch an."],
+        [.615, "signal", "Piezoaktor wird entladen", "Die elektrische Ansteuerung endet und der Aktor wird entladen."],
+        [.66, "actor", "Piezoaktor verkürzt sich", "Der Piezostapel geht in seine Ausgangslänge zurück und entlastet den hydraulischen Koppler."],
+        [.754, "valve", "Servoventil schaltet zurück", "Das Servoventil schließt den Rücklauf und gibt den Hochdruck-Bypass wieder frei."],
+        [.78, "pressure", "Steuerraumdruck steigt", "Kraftstoff fließt über die Zulaufdrossel und über Bypass und Ablaufdrossel in den Steuerraum zurück."],
+        [1, "needle", "Düsennadel sitzt wieder", "Der wieder anliegende Steuerraumdruck bewegt die Nadel mit Unterstützung der Düsenfeder in ihren Sitz."]
+      ]
+    };
+
+    const pde = {
+      valveName: "Magnetventil / Abfluss",
+      pressureName: "Pumpenraumdruck",
+      pressureShort: "Pumpendruck",
+      signal: [.158, .565],
+      valve: [[0, 0], [.184, 0], [.25, 1], [.587, 1], [.658, 0], [1, 0]],
+      pressure: [[0, .08], [.247, .08], [.263, .12], [.323, .35], [.362, .56], [.423, .84], [.55, .91], [.625, .88], [.658, .59], [.688, .36], [.749, .08]],
+      cam: [[0, 0], [.12, 47], [.19, 58], [.25, 68], [.34, 78], [.43, 91], [.59, 101], [.66, 113], [.72, 124], [.78, 152], [.96, 272], [1, 360]],
+      steps: [
+        [0, "pressure", "Pumpenraum ist gefüllt", "Jeder Zylinder hat eine eigene Pumpe-Düse-Einheit. Der Kraftstoff steht vor dem Förderhub unter niedrigem Druck."],
+        [.12, "drive", "Förderhub bei offenem Abfluss", "Der Nocken bewegt den Kipphebel und drückt den Pumpenkolben abwärts. Der Kraftstoff weicht zum Niederdruckkreis aus."],
+        [.175, "signal", "Magnetspule erhält Strom", "Das Motorsteuergerät bestromt das Magnetventil noch während des Förderhubs."],
+        [.25, "valve", "Magnetventil schließt den Abfluss", "Das Ventil sperrt die Verbindung zum Niederdruckkreis und schließt den Kraftstoff im Pumpenraum ein."],
+        [.34, "pressure", "Weiterer Kolbenhub baut Druck auf", "Der weiterlaufende Pumpenkolben verdichtet den eingeschlossenen Kraftstoff. Der Hochdruck entsteht in dieser Einheit."],
+        [.43, "needle", "Düsennadel hebt ab", "Der Kraftstoffdruck ist jetzt hoch genug, um die Düsennadel gegen die Federkraft zu öffnen."],
+        [.578, "signal", "Magnetspule wird stromlos", "Das Motorsteuergerät schaltet den Strom im Magnetventil ab."],
+        [.65, "valve", "Magnetventil öffnet den Abfluss", "Kraftstoff strömt aus dem Pumpenraum in den Niederdruckkreis."],
+        [.67, "pressure", "Pumpenraumdruck fällt", "Durch den offenen Abfluss sinkt der Druck im Pumpenraum und an der Nadelschulter."],
+        [.72, "needle", "Düsennadel sitzt wieder", "Die Düsenfeder schließt die Nadel. Der Pumpenkolben läuft zunächst weiter abwärts."],
+        [.88, "plunger", "Pumpenraum füllt sich", "Die Rückstellfeder bewegt den Pumpenkolben aufwärts. Kraftstoff strömt über das offene Ventil nach."],
+        [1, "pressure", "Pumpenraum ist wieder gefüllt", "Die Einheit ist für den nächsten Förderhub bereit."]
+      ]
+    };
+
+    const lessons = { solenoid, piezo, pde };
+
+    function camMotion(angle) {
+      const rise = angle <= 152 ? 14 * (1 - Math.cos(Math.PI * angle / 152)) : 0;
+      const fall = angle > 152 && angle < 272 ? 14 * (1 + Math.cos(Math.PI * (angle - 152) / 120)) : 0;
+      const plunger = rise + fall;
+      const radius = Math.hypot(76, 30);
+      const rocker = (Math.asin(30 / radius) - Math.asin((30 + plunger) / radius)) * 180 / Math.PI;
+      return { plunger, rocker };
+    }
+
+    function sample(system, t) {
+      const lesson = lessons[system];
+      const isPump = system === "pde";
+      const pressure = interpolate(lesson.pressure, t, true);
+      const trend = interpolate(lesson.pressure, clamp(t + .006), true) - interpolate(lesson.pressure, clamp(t - .006), true);
+      const valve = interpolate(lesson.valve, t, true);
+      const actor = lesson.actor ? interpolate(lesson.actor, t, true) : 0;
+      const on = t >= lesson.signal[0] && t < lesson.signal[1];
+      const cam = isPump ? interpolate(lesson.cam, t) : 0;
+      const open = isPump ? valve < .88 : valve > (system === "piezo" ? .48 : .12);
+      const lift = smooth(isPump ? (pressure - .51) / .31 : (.70 - pressure) / .22);
+      const injecting = lift > .014;
+      const down = isPump && cam > 0 && cam < 152;
+      const up = isPump && cam > 152 && cam < 272;
+      const bleed = !isPump && open;
+      const refill = isPump ? up && open : !open && trend > .0005;
+      const spill = isPump && open && down;
+      return {
+        actor, bleed, cam, down, injecting, lift, on, open, pressure, refill, spill, trend, up, valve,
+        t
+      };
+    }
+
+    function pressureColor(pressure, palette) {
+      const [start, finish, mix] = pressure < .48
+        ? [palette[0], palette[1], pressure / .48]
+        : [palette[1], palette[2], (pressure - .48) / .52];
+      const channels = start.map((channel, i) => Math.round(channel + (finish[i] - channel) * mix));
+      return "rgb(" + channels.join(", ") + ")";
+    }
+
+    const fillColors = [[156, 218, 243], [250, 222, 164], [244, 159, 61]];
+    const lineColors = [[35, 122, 166], [169, 116, 48], [171, 75, 20]];
+    const renderCache = new WeakMap();
+
+    function draw(svg, state, part) {
+      const system = svg.dataset.system;
+      const isPump = system === "pde";
+      const isPiezo = system === "piezo";
+      const needleY = -12 * state.lift;
+      const valveY = isPiezo ? 8 * state.valve : -13 * state.valve;
+      const flags = {
+        signal: state.on,
+        extended: part === "actor" && state.on && state.actor > .04,
+        actorReturns: part === "actor" && !state.on && state.actor > .04,
+        valveOpen: state.open,
+        valveClosed: !state.open,
+        bleed: state.bleed,
+        refill: state.refill,
+        inject: state.injecting,
+        needleOpens: part === "needle" && state.injecting && (isPump ? state.trend >= -.004 : state.trend <= .004),
+        needleCloses: part === "needle" ? !state.injecting : state.lift > 0 && (isPump ? state.trend < -.008 : state.trend > .008),
+        valveLifts: part === "valve" && state.open && state.on,
+        valveCloses: part === "valve" && !state.open && !state.on,
+        spill: state.spill,
+        down: state.down,
+        up: state.up
+      };
+      if (!renderCache.has(svg)) {
+        renderCache.set(svg, {
+          parts: Array.from(svg.querySelectorAll("[data-part]")),
+          flags: Array.from(svg.querySelectorAll("[data-show]")),
+          activePart: null
+        });
+      }
+      const cache = renderCache.get(svg);
+      if (cache.activePart !== part) {
+        cache.parts.forEach(node => node.classList.toggle("focus-part", node.dataset.part === part));
+        cache.activePart = part;
+      }
+      cache.flags.forEach(node => {
+        node.toggleAttribute("data-active", Boolean(flags[node.dataset.show]));
+      });
+      svg.dataset.inject = String(state.injecting);
+      svg.style.setProperty("--needle-y", needleY.toFixed(3) + "px");
+      svg.style.setProperty("--valve-x", (isPump ? (-12 * state.valve).toFixed(3) : 0) + "px");
+      svg.style.setProperty("--valve-y", (isPump ? 0 : valveY.toFixed(3)) + "px");
+      svg.style.setProperty("--actor-y", (13 * state.actor).toFixed(3) + "px");
+      svg.style.setProperty("--actor-scale", (1 + .155 * state.actor).toFixed(4));
+      svg.style.setProperty("--valve-spring-scale", (1 - Math.abs(valveY) / 42).toFixed(4));
+      svg.style.setProperty("--needle-spring-scale", (1 - Math.abs(needleY) / 66).toFixed(4));
+      svg.style.setProperty("--control-fill", pressureColor(state.pressure, fillColors));
+      svg.style.setProperty("--control-line", pressureColor(state.pressure, lineColors));
+      svg.style.setProperty("--flow-offset", (-360 * state.t).toFixed(1));
+      svg.style.setProperty("--spray-opacity", String(.42 + .58 * state.lift));
+      if (isPump) {
+        const { plunger, rocker } = camMotion(state.cam);
+        svg.style.setProperty("--plunger-y", plunger.toFixed(3) + "px");
+        svg.style.setProperty("--rocker-angle", rocker.toFixed(3) + "deg");
+        svg.style.setProperty("--cam-angle", (-state.cam).toFixed(3) + "deg");
+        svg.style.setProperty("--pump-spring-scale", (1 - plunger / 104).toFixed(4));
+        svg.style.setProperty("--pde-nozzle-spring-scale", (1 + needleY / 39).toFixed(4));
+        svg.style.setProperty("--pde-valve-spring-scale", (1 - 12 * state.valve / 36).toFixed(4));
+      }
+    }
+
+    function plotChart(chart, system) {
+      const from = 100;
+      const width = 246;
+      const lanes = [
+        { field: "on", bottom: 26, height: 13, css: "electrical-trace" },
+        { field: "pressure", bottom: 57, height: 19, css: "pressure-trace" },
+        { field: "lift", bottom: 87, height: 18, css: "needle-trace" }
+      ];
+      const samples = Array.from({ length: 201 }, (_, i) => sample(system, i / 200));
+      lanes.forEach(({ field, bottom, height, css }) => {
+        const path = samples.map((state, index) => {
+          const x = from + width * state.t;
+          const y = bottom - height * Number(state[field]);
+          return (index ? "L" : "M") + x.toFixed(2) + " " + y.toFixed(2);
+        }).join(" ");
+        chart.querySelector("." + css).setAttribute("d", path);
+      });
+    }
+
+    function setText(node, text) {
+      if (node.textContent !== text) node.textContent = text;
+    }
+
+    function pressureText(system, state) {
+      if (state.trend > .018) return "Steigt";
+      if (state.trend < -.018) return "Fällt";
+      if (system === "pde") {
+        if (state.pressure < .19) return "Niederdruck";
+        if (state.pressure > .75) return "Hochdruck";
+        return "Erhöhter Druck";
+      }
+      return state.pressure >= .97 ? "Raildruck" : "Unter Raildruck";
+    }
+
+    function bindLesson(panel) {
+      const system = panel.dataset.lesson;
+      const lesson = lessons[system];
+      const steps = lesson.steps;
+      const last = steps.length - 1;
+      const svg = panel.querySelector(".cutaway");
+      const count = panel.querySelector(".step-count");
+      const heading = panel.querySelector(".step-title");
+      const explanation = panel.querySelector(".step-text");
+      const valve = panel.querySelector("[data-readout='valve']");
+      const pressure = panel.querySelector("[data-readout='pressure']");
+      const injection = panel.querySelector("[data-readout='injection']");
+      const back = panel.querySelector("[data-action='back']");
+      const step = panel.querySelector("[data-action='step']");
+      const play = panel.querySelector("[data-action='play']");
+      const reset = panel.querySelector("[data-action='reset']");
+      const slider = panel.querySelector("input[type='range']");
+      const chart = panel.querySelector(".chart");
+      const cursor = chart.querySelector(".chart-cursor");
+      const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+      let time = 0;
+      let index = 0;
+      let renderedIndex = -1;
+      let frame = null;
+      let origin = 0;
+
+      panel.querySelector("[data-label='valve']").textContent = lesson.valveName;
+      panel.querySelector("[data-label='pressure']").textContent = lesson.pressureName;
+      chart.querySelector(".chart-pressure-label").textContent = lesson.pressureShort;
+      plotChart(chart, system);
+
+      function render() {
+        const state = sample(system, time);
+        const [point, part, title, description] = steps[index];
+        draw(svg, state, part);
+        if (index !== renderedIndex) {
+          count.textContent = "Schritt " + (index + 1) + " von " + steps.length;
+          heading.textContent = title;
+          explanation.textContent = description;
+          slider.setAttribute("aria-valuetext", count.textContent + " · " + title);
+          renderedIndex = index;
+        }
+        setText(valve, state.open ? "Offen" : "Geschlossen");
+        setText(pressure, pressureText(system, state));
+        setText(injection, state.injecting ? "Aktiv" : "Aus");
+        injection.parentElement.classList.toggle("injection-active", state.injecting);
+        back.disabled = index === 0 && time <= point;
+        step.disabled = index === last;
+        slider.value = Math.round(time * 1000);
+        slider.style.setProperty("--progress", (time * 100).toFixed(2) + "%");
+        cursor.setAttribute("transform", "translate(" + (100 + 246 * time).toFixed(2) + " 0)");
+      }
+
+      function seek(target) {
+        time = clamp(target);
+        const upcoming = steps.findIndex(([point]) => point > time + .000001);
+        index = upcoming < 0 ? last : upcoming - 1;
+        render();
+      }
+
+      function stop() {
+        if (frame === null) return;
+        cancelAnimationFrame(frame);
+        frame = null;
+        setText(play, "Automatisch abspielen");
+      }
+
+      function goTo(indexToSeek) {
+        stop();
+        seek(steps[clamp(indexToSeek, 0, last)][0]);
+      }
+
+      function advance(now) {
+        const target = clamp((now - origin) / 14500);
+        if (!motionPreference.matches) {
+          seek(target);
+        } else {
+          const next = steps.findIndex(([point]) => point > target);
+          const point = steps[next < 0 ? last : next - 1][0];
+          if (point > time) seek(point);
+        }
+        if (target >= 1) {
+          stop();
+          seek(1);
+          return;
+        }
+        frame = requestAnimationFrame(advance);
+      }
+
+      back.addEventListener("click", () => goTo(time - steps[index][0] > .002 ? index : index - 1));
+      step.addEventListener("click", () => goTo(index + 1));
+      reset.addEventListener("click", () => goTo(0));
+      slider.addEventListener("input", () => {
+        stop();
+        seek(Number(slider.value) / 1000);
+      });
+      play.addEventListener("click", () => {
+        if (frame !== null) {
+          stop();
+          return;
+        }
+        if (time >= 1) seek(0);
+        origin = performance.now() - time * 14500;
+        setText(play, "Wiedergabe pausieren");
+        frame = requestAnimationFrame(advance);
+      });
+
+      render();
+      return { panel, stop, svg };
+    }
+
+    const panels = Array.from(document.querySelectorAll("[data-lesson]"), bindLesson);
+    const tabs = Array.from(document.querySelectorAll("[role='tab']"));
+
+    function selectTab(selected) {
+      tabs.forEach((tab, i) => {
+        const active = selected === i;
+        tab.setAttribute("aria-selected", String(active));
+        tab.tabIndex = active ? 0 : -1;
+        panels[i].panel.hidden = !active;
+        if (!active) panels[i].stop();
+      });
+    }
+
+    tabs.forEach((tab, index) => {
+      tab.addEventListener("click", () => selectTab(index));
+      tab.addEventListener("keydown", event => {
+        const adjacent = {
+          ArrowRight: (index + 1) % tabs.length,
+          ArrowLeft: (index + tabs.length - 1) % tabs.length,
+          Home: 0,
+          End: tabs.length - 1
+        };
+        if (!Object.prototype.hasOwnProperty.call(adjacent, event.key)) return;
+        const next = adjacent[event.key];
+        event.preventDefault();
+        selectTab(next);
+        tabs[next].focus();
+      });
+    });
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) panels.forEach(lesson => lesson.stop());
+    });
+
+    const comparisons = {
+      solenoid: [
+        [0, "valve", "Ablauf geschlossen", "Der Raildruck im Steuerraum hält die Düsennadel geschlossen."],
+        [.23, "valve", "Ablauf öffnet", "Kraftstoff fließt aus dem Steuerraum in den Rücklauf."],
+        [.34, "pressure", "Steuerraumdruck sinkt", "Aus dem Steuerraum fließt mehr Kraftstoff ab, als aus dem Rail nachkommt."],
+        [.46, "needle", "Düsennadel hebt ab", "Raildruck an der Nadelschulter überwiegt und hebt die Nadel an."]
+      ],
+      pde: [
+        [.12, "valve", "Abfluss offen", "Der Pumpenkolben fördert bereits. Kraftstoff weicht in den Niederdruckkreis aus."],
+        [.25, "valve", "Abfluss schließt", "Das Magnetventil sperrt den Abfluss. Der Pumpenkolben bewegt sich weiter."],
+        [.34, "pressure", "Pumpenraumdruck steigt", "Der Pumpenkolben verdichtet den eingeschlossenen Kraftstoff."],
+        [.43, "needle", "Düsennadel hebt ab", "Der im Pumpenraum erzeugte Druck überwindet die Federkraft."]
+      ]
+    };
+    const compareButtons = Array.from(document.querySelectorAll("[data-compare]"));
+    const compareViews = Object.keys(comparisons).map(system => {
+      const source = panels.find(lesson => lesson.panel.dataset.lesson === system).svg;
+      const svg = source.cloneNode(true);
+      document.getElementById("compare-" + system).appendChild(svg);
+      return { system, svg, caption: document.getElementById("caption-" + system) };
+    });
+
+    function showComparison(phase) {
+      compareButtons.forEach((button, index) => button.setAttribute("aria-pressed", String(index === phase)));
+      compareViews.forEach(({ system, svg, caption }) => {
+        const [time, part, heading, explanation] = comparisons[system][phase];
+        draw(svg, sample(system, time), part);
+        const label = document.createElement("strong");
+        label.textContent = heading;
+        const detail = document.createElement("p");
+        detail.textContent = explanation;
+        caption.replaceChildren(label, detail);
+      });
+    }
+
+    compareButtons.forEach((button, i) => button.addEventListener("click", () => showComparison(i)));
+    showComparison(1);
+    const quiz = {
+      pressure: {
+        correct: "pump",
+        feedback: {
+          rail: "Das Rail puffert den Druck und verteilt den Kraftstoff. Die separate Hochdruckpumpe erzeugt den Druck.",
+          pump: "Die separate Hochdruckpumpe erzeugt den Druck und speist damit das Rail.",
+          injector: "Der Common-Rail-Injektor erhält bereits unter Hochdruck stehenden Kraftstoff über den Railanschluss."
+        }
+      },
+      piezo: {
+        correct: "servo",
+        feedback: {
+          needle: "Der Koppler bewegt das Servoventil. Erst der sinkende Steuerraumdruck lässt die Düsennadel abheben.",
+          pump: "Der Koppler sitzt im Injektor und überträgt den Piezoaktorhub auf das Servoventil.",
+          servo: "Der Koppler überträgt die Bewegung auf das Servoventil. Das Ventil öffnet den Ablauf aus dem Steuerraum."
+        }
+      },
+      trigger: {
+        correct: "close",
+        feedback: {
+          close: "Im eingeschlossenen Kraftstoff steigt der Druck durch den weiteren Kolbenhub. Dann hebt die Düsennadel ab.",
+          open: "Ein offener Abfluss verbindet den Pumpenraum mit dem Niederdruckkreis. Zum Druckaufbau muss der Abfluss schließen.",
+          stop: "Der Pumpenkolben muss weiterlaufen, damit der Druck im eingeschlossenen Kraftstoff steigt."
+        }
+      }
+    };
+
+    document.querySelectorAll("[data-quiz]").forEach(card => {
+      const question = quiz[card.dataset.quiz];
+      const buttons = Array.from(card.querySelectorAll("[data-answer]"));
+      const feedback = card.querySelector(".feedback");
+
+      buttons.forEach(button => button.addEventListener("click", () => {
+        const answer = button.dataset.answer;
+        const correct = answer === question.correct;
+        buttons.forEach(option => {
+          const current = option === button;
+          option.setAttribute("aria-pressed", String(current));
+          option.classList.toggle("correct", current && correct);
+          option.classList.toggle("incorrect", current && !correct);
+        });
+        feedback.classList.toggle("correct", correct);
+        feedback.classList.toggle("incorrect", !correct);
+        feedback.textContent = (correct ? "Richtig. " : "Überleg noch einmal. ") + question.feedback[answer];
+      }));
+    });
+  </script>
+</body>
+</html>

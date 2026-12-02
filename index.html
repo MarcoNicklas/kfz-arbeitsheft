@@ -26,6 +26,11 @@ main{padding:16px}
 button{font:inherit;cursor:pointer}
 .back{border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:8px;padding:6px 12px}
 .intro{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:18px}
+.classroom-link{display:block;margin-bottom:16px;padding:15px 16px;border:1px solid var(--line);border-left:6px solid var(--blue);border-radius:12px;background:var(--card);color:var(--ink);text-decoration:none}
+.classroom-link:hover{border-color:var(--blue)}
+.classroom-link:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.classroom-link strong{display:block;color:var(--blue);font-size:1.13rem}
+.classroom-link span{display:block;margin-top:.18rem;color:var(--muted)}
 .intro ol{margin:.4em 0 0 1.2em;padding:0}
 .chapter{margin:22px 0 8px;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .pagecard{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--accent);border-radius:12px;padding:14px 16px;margin-bottom:10px;color:var(--ink)}
@@ -1732,7 +1737,11 @@ function overview(){
   document.getElementById('backBtn').hidden = true;
   document.getElementById('title').textContent = 'Arbeitsheft-Check Kfz';
   document.getElementById('subtitle').textContent = 'Selbst erarbeiten – Hinweise nutzen – Lösung prüfen';
-  let html = `<div class="intro"><b>So arbeitest du:</b><ol>
+  let html = `<a class="classroom-link" href="klasse-11.html">
+    <strong>Kfz-Technik · 11. Klasse</strong>
+    <span>Alle verfügbaren Lernseiten und Arbeitsheft-Aufgaben für die 11. Klasse</span>
+  </a>
+  <div class="intro"><b>So arbeitest du:</b><ol>
     <li>Bearbeite die Aufgabe zuerst <b>allein im Arbeitsheft</b> (Fachkundebuch / Tabellenbuch nutzen).</li>
     <li>Dann öffnest du <b>Hinweis für Hinweis</b>.</li>
     <li>Erst wenn alle Hinweise offen sind, wird die <b>Lösung</b> freigeschaltet – vergleiche sie mit deiner Antwort.</li>
