@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <meta name="description" content="Lernseiten, Simulationen und Arbeitsheft-Aufgaben für den Kfz-Unterricht der 11. Klasse.">
-  <title>Kfz-Technik · 11. Klasse</title>
+  <meta name="description" content="Interaktive Lernseiten und Arbeitsheft-Aufgaben für den Kfz-Unterricht der 11. und 12. Klasse.">
+  <title>Kfz-Technik · 11. und 12. Klasse</title>
   <style>
     :root {
       color-scheme: light;
@@ -20,8 +20,8 @@
       background: var(--wash);
     }
     *, *::before, *::after { box-sizing: border-box; }
-    body, h1, h2, h3, p { margin: 0; }
-    h1, h2, h3 { line-height: 1.17; }
+    body, h1, h2, h3, h4, p { margin: 0; }
+    h1, h2, h3, h4 { line-height: 1.17; }
     a { color: var(--blue); text-underline-offset: .17em; }
     a:focus-visible { outline: 3px solid #2464d1; outline-offset: 3px; border-radius: .26rem; }
     .skip { position: absolute; z-index: 1; background: white; padding: .65rem; inset: .5rem auto auto .5rem; transform: translateY(-150%); }
@@ -43,12 +43,45 @@
     }
     h1 { font-size: clamp(2.07rem, 5vw, 3.6rem); font-weight: 785; letter-spacing: -.045em; }
     .intro p { margin-top: .55rem; font-size: clamp(.99rem, 1.8vw, 1.16rem); color: #dfebfb; }
-    .topics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1rem, 3.4vw, 2rem); align-items: start; }
-    .topics section { min-width: 0; }
-    h2 { font-size: clamp(1.48rem, 2.7vw, 2rem); letter-spacing: -.025em; margin-bottom: .75rem; }
-    h3 { font-size: .93rem; margin-bottom: .55rem; font-weight: 700; color: var(--muted); }
+    .grade-chooser { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+    .grade-card {
+      display: block;
+      padding: clamp(.85rem, 3vw, 1.45rem);
+      border: 1px solid var(--line);
+      border-top: 4px solid #315cca;
+      border-radius: .75rem;
+      background: white;
+      text-decoration: none;
+    }
+    .grade-card:hover { background: #e7effe; border-color: #9fb6e3; border-top-color: #315cca; }
+    .grade-card strong { display: block; font-size: clamp(1.17rem, 2.75vw, 1.7rem); line-height: 1.2; }
+    .grade-card span { display: block; margin-top: .35rem; color: var(--muted); font-size: .94rem; }
+    .grade-card:hover strong { text-decoration: underline; }
+    .grade-panel { display: none; margin-top: clamp(1.45rem, 4vw, 2.5rem); scroll-margin-top: 1rem; }
+    .grade-panel:target { display: block; }
+    .grade-heading {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: .25rem .75rem;
+      padding-bottom: .45rem;
+      margin-bottom: .85rem;
+      border-bottom: 1px solid var(--line);
+    }
+    .grade-heading a { display: inline-flex; min-height: 44px; align-items: center; font-weight: 650; }
+    h2 { font-size: clamp(1.7rem, 3.2vw, 2.4rem); letter-spacing: -.035em; }
+    .grade-panel h3 { font-size: clamp(1.22rem, 2.3vw, 1.55rem); margin-bottom: .8rem; }
+    .topics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(.9rem, 3.4vw, 1.65rem); align-items: start; }
+    .topics > div { min-width: 0; }
+    h4 { font-size: .95rem; margin-bottom: .55rem; font-weight: 700; color: var(--muted); }
+    main:has(#klasse-11:target) .grade-card[href="#klasse-11"],
+    main:has(#klasse-12:target) .grade-card[href="#klasse-12"] {
+      background: #e7effe;
+      border-color: #315cca;
+    }
     .features, .link-list { margin: 0; padding: 0; list-style: none; }
-    .features { display: grid; gap: .6rem; margin-bottom: 1.1rem; }
+    .features { display: grid; gap: .6rem; }
     .features a {
       display: block;
       padding: .88rem 1rem .86rem .93rem;
@@ -66,10 +99,9 @@
     .link-list li + li { border-top: 1px solid var(--line); }
     .link-list a { display: flex; align-items: center; min-height: 44px; padding: .48rem .93rem; font-weight: 620; }
     .link-list a:hover { background: #e7effe; }
-    .supplement { margin-top: 1rem; }
     @media (max-width: 700px) {
       .wrap { width: calc(100% - 1.7rem); }
-      .topics { grid-template-columns: 1fr; gap: 1.65rem; }
+      .topics { grid-template-columns: 1fr; gap: 1rem; }
     }
     @media (max-width: 380px) {
       .site-bar b, .site-bar a { font-size: .86rem; }
@@ -77,7 +109,7 @@
   </style>
 </head>
 <body>
-  <a class="skip" href="#themen">Zu den Themen</a>
+  <a class="skip" href="#jahrgang">Zur Jahrgangsauswahl</a>
   <header>
     <div class="wrap site-bar">
       <b>Kfz-Arbeitsheft</b>
@@ -85,63 +117,91 @@
     </div>
   </header>
 
-  <main class="wrap" id="themen">
+  <main class="wrap">
     <div class="intro">
-      <h1>Kfz-Technik · 11. Klasse</h1>
-      <p>Interaktive Lernseiten und Aufgaben zur Selbstkontrolle.</p>
+      <h1>Kfz-Technik</h1>
+      <p>Wähle deine Jahrgangsstufe.</p>
     </div>
 
-    <div class="topics">
-      <section aria-labelledby="motor">
-        <h2 id="motor">Motor und Kraftstoff</h2>
+    <nav id="jahrgang" class="grade-chooser" aria-label="Jahrgang auswählen">
+      <a class="grade-card" href="#klasse-11">
+        <strong>11. Klasse</strong>
+        <span>Motor und Kraftstoff</span>
+      </a>
+      <a class="grade-card" href="#klasse-12">
+        <strong>12. Klasse</strong>
+        <span>Komfort und Sicherheit</span>
+      </a>
+    </nav>
 
-        <ul class="features">
-          <li><a href="Diesel_Einspritzsysteme.html">
-            <strong>Diesel-Einspritzsysteme</strong>
-            <span>Common Rail mit Magnetventil und Piezoaktor sowie Pumpe-Düse im animierten Schnitt.</span>
-          </a></li>
-          <li><a href="luftmassenmesser.html">
-            <strong>Luftmassenmesser</strong>
-            <span>Messprinzip und Fehlersuche mit Simulationen und Selbstcheck.</span>
-          </a></li>
-        </ul>
+    <section class="grade-panel" id="klasse-11" aria-labelledby="titel-11" tabindex="-1">
+      <div class="grade-heading">
+        <h2 id="titel-11">11. Klasse</h2>
+        <a href="#jahrgang">Jahrgang wechseln</a>
+      </div>
+      <h3>Motor und Kraftstoff</h3>
 
-        <h3>Arbeitsheft-Aufgaben</h3>
-        <ul class="link-list">
-          <li><a href="./#ottokraftstoffe">Ottokraftstoffe</a></li>
-          <li><a href="./#gemischbildung-otto">Gemischbildung beim Ottomotor</a></li>
-          <li><a href="./#kraftstofffoerderung-1">Kraftstoffförderung – Fehlerbeispiel I</a></li>
-          <li><a href="./#kraftstofffoerderung-2">Kraftstoffförderung – Fehlerbeispiel II</a></li>
-          <li><a href="./#kraftstofffoerderung-3">Kraftstoffförderung – Fehlerbeispiel III</a></li>
-        </ul>
-      </section>
+      <div class="topics">
+        <div>
+          <h4>Interaktive Lernseiten</h4>
+          <ul class="features">
+            <li><a href="Diesel_Einspritzsysteme.html">
+              <strong>Diesel-Einspritzsysteme</strong>
+              <span>Common Rail mit Magnetventil und Piezoaktor sowie Pumpe-Düse im animierten Schnitt.</span>
+            </a></li>
+            <li><a href="luftmassenmesser.html">
+              <strong>Luftmassenmesser</strong>
+              <span>Messprinzip und Fehlersuche mit Simulationen und Selbstcheck.</span>
+            </a></li>
+          </ul>
+        </div>
 
-      <section aria-labelledby="komfort">
-        <h2 id="komfort">Komfort und Sicherheit</h2>
+        <div>
+          <h4>Arbeitsheft-Aufgaben</h4>
+          <ul class="link-list">
+            <li><a href="./#ottokraftstoffe">Ottokraftstoffe</a></li>
+            <li><a href="./#gemischbildung-otto">Gemischbildung beim Ottomotor</a></li>
+            <li><a href="./#kraftstofffoerderung-1">Kraftstoffförderung – Fehlerbeispiel I</a></li>
+            <li><a href="./#kraftstofffoerderung-2">Kraftstoffförderung – Fehlerbeispiel II</a></li>
+            <li><a href="./#kraftstofffoerderung-3">Kraftstoffförderung – Fehlerbeispiel III</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
 
-        <h3>Arbeitsheft-Aufgaben</h3>
-        <ul class="link-list">
-          <li><a href="./#lf9-klimaanlage">Klimaanlage</a></li>
-          <li><a href="./#lf9-klimaservice">Klimaservice</a></li>
-          <li><a href="./#lf9-airbag">Airbag und Gurtstraffer</a></li>
-          <li><a href="./#lf9-sitzbelegung">Sitzbelegungserkennung</a></li>
-          <li><a href="./#lf9-zentralverriegelung">Zentralverriegelung</a></li>
-          <li><a href="./#lf9-fensterheber">Fensterheber</a></li>
-          <li><a href="./#lf9-dwa">Diebstahlwarnanlage (DWA)</a></li>
-          <li><a href="./#lf9-schluessel">Schlüsselcodierung und Wegfahrsperre</a></li>
-          <li><a href="./#lf9-acc">Geschwindigkeits- und Abstandsregelanlage (ACC)</a></li>
-          <li><a href="./#lf9-spurhalte">Spurhalteassistent</a></li>
-        </ul>
+    <section class="grade-panel" id="klasse-12" aria-labelledby="titel-12" tabindex="-1">
+      <div class="grade-heading">
+        <h2 id="titel-12">12. Klasse</h2>
+        <a href="#jahrgang">Jahrgang wechseln</a>
+      </div>
+      <h3>Komfort und Sicherheit</h3>
 
-        <div class="supplement">
-          <h3>Interaktive Vertiefung</h3>
+      <div class="topics">
+        <div>
+          <h4>Arbeitsheft-Aufgaben</h4>
+          <ul class="link-list">
+            <li><a href="./#lf9-klimaanlage">Klimaanlage</a></li>
+            <li><a href="./#lf9-klimaservice">Klimaservice</a></li>
+            <li><a href="./#lf9-airbag">Airbag und Gurtstraffer</a></li>
+            <li><a href="./#lf9-sitzbelegung">Sitzbelegungserkennung</a></li>
+            <li><a href="./#lf9-zentralverriegelung">Zentralverriegelung</a></li>
+            <li><a href="./#lf9-fensterheber">Fensterheber</a></li>
+            <li><a href="./#lf9-dwa">Diebstahlwarnanlage (DWA)</a></li>
+            <li><a href="./#lf9-schluessel">Schlüsselcodierung und Wegfahrsperre</a></li>
+            <li><a href="./#lf9-acc">Geschwindigkeits- und Abstandsregelanlage (ACC)</a></li>
+            <li><a href="./#lf9-spurhalte">Spurhalteassistent</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Interaktive Vertiefung</h4>
           <ul class="link-list">
             <li><a href="https://marconicklas.github.io/kfz-klimaanlage/">Klimaanlage interaktiv</a></li>
             <li><a href="https://marconicklas.github.io/kfz-airbag/">Airbag und Rückhaltesysteme interaktiv</a></li>
           </ul>
         </div>
-      </section>
-    </div>
+      </div>
+    </section>
   </main>
 </body>
 </html>
